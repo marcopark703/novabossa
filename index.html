@@ -4,31 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#F7F5F0">
-<title>NOVABOSSA — 박형준 · Marco Park</title>
-<meta name="description" content="박형준(Marco Park)의 디지털 명함. 507미술관 실장으로서 만들고 있는 것들, 기록과 링크를 모았습니다.">
-<meta property="og:title" content="NOVABOSSA — 박형준 · Marco Park">
-<meta property="og:description" content="507미술관 실장. 전시기획, 디자인. 인쇄물과 사진, 작은 웹 도구들을 직접 만듭니다.">
+<meta name="theme-color" content="#F5F0E6">
+<title>NOVABOSSA — 현대판 책거리 · 디지털 서재</title>
+<meta name="description" content="박형준(Marco Park)의 디지털 서재. 책가도처럼 비대칭 책장 칸칸에 만드는 것들, 기록과 취향을 진열했습니다.">
+<meta property="og:title" content="NOVABOSSA — 현대판 책거리 · 디지털 서재">
+<meta property="og:description" content="507미술관 실장. 전시기획, 디자인. 책가도처럼 칸칸에 진열한 프로젝트와 기록.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23181715'/%3E%3Ccircle cx='47' cy='17' r='6' fill='%2372835F'/%3E%3Cpath d='M14 49V15h7.5L38 39V15h7v34h-7.5L21 25v24z' fill='%23F7F5F0'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2326211C'/%3E%3Ccircle cx='47' cy='17' r='6' fill='%23758168'/%3E%3Cpath d='M14 49V15h7.5L38 39V15h7v34h-7.5L21 25v24z' fill='%23F5F0E6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
     color-scheme: only light;
-    --paper: #F7F5F0;
-    --paper-deep: #EFEBE3;
-    --ink: #181715;
-    --muted: #6B665E;
-    --hair: #DDD8CE;
-    --accent: #4B5941;
-    --pad: clamp(22px, 5vw, 56px);
-    --maxw: 1120px;
+    --paper: #F5F0E6;
+    --paper-2: #EAE2D2;
+    --paper-hover: #EFE8D6;
+    --ink: #26211C;
+    --muted: #6A6255;
+    --hair: rgba(38, 33, 28, 0.28);
+    /* 1번 콘셉트에서 뽑은 미네랄 컬러 */
+    --olive: #758168;
+    --olive-deep: #4C5840;
+    --olive-light: #A7B09B;
+    --mustard: #CCA96A;
+    --mustard-light: #DFC99B;
+    --slate: #96A5AC;
+    --slate-light: #BAC6CB;
+    --walnut: #6C4D36;
+    --amber: #B87333;
+    --clay: #A65A42;
+    --blue: #8195A0;
+    --line: 2px;
+    --pad: clamp(16px, 2.1vw, 26px);
   }
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  *, *::before, *::after { box-sizing: border-box; }
 
   html {
+    color-scheme: only light;
     background-color: var(--paper);
     color: var(--ink);
     forced-color-adjust: none;
@@ -37,14 +50,15 @@
   }
 
   body {
+    margin: 0;
     background-color: var(--paper);
     color: var(--ink);
     forced-color-adjust: none;
     font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     font-size: 16px;
     font-weight: 400;
-    line-height: 1.65;
-    letter-spacing: -0.01em;
+    line-height: 1.6;
+    letter-spacing: -0.012em;
     word-break: keep-all;
     overflow-wrap: break-word;
     font-variant-numeric: tabular-nums;
@@ -57,361 +71,333 @@
   ::selection { background: var(--ink); color: var(--paper); }
 
   a { color: inherit; text-decoration: none; }
-  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--olive-deep); outline-offset: 3px; }
 
-  .wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--pad); }
+  .page {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: clamp(12px, 2vw, 26px) clamp(12px, 2.4vw, 32px) clamp(14px, 2vw, 24px);
+  }
 
-  /* ── Top bar ─────────────────────────────── */
-  .topbar {
+  /* ── Masthead ─────────────────────────────── */
+  .masthead {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding-top: 26px;
-    padding-bottom: 19px;
-    border-bottom: 1px solid var(--hair);
-  }
-  .top-note {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 11px;
+    gap: 12px;
+    padding: 2px 2px clamp(10px, 1.2vw, 15px);
+    font-size: clamp(9.5px, 0.86vw, 11px);
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
+    line-height: 1.3;
+    color: var(--muted);
     text-transform: uppercase;
+  }
+  .mast-left { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .masthead .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--olive); flex: none; }
+  .mast-right { white-space: nowrap; letter-spacing: 0.08em; }
+
+  /* ── Mounted screen ───────────────────────── */
+  .screen {
+    position: relative;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    padding: clamp(4px, 0.8vw, 9px);
+  }
+  .screen-shadow { display: none; }
+
+  /* ── Bookshelf grid (chaekgeori) ──────────── */
+  .shelf {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--line);
+    background: var(--ink);
+    border: var(--line) solid var(--ink);
+    grid-template-areas:
+      "name name"
+      "dispatch dispatch"
+      "soul soul"
+      "obd stone"
+      "nocan nocan"
+      "blog blog"
+      "photo photo"
+      "scent music"
+      "cycling cycling";
+  }
+
+  @media (min-width: 600px) {
+    .shelf {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-areas:
+        "name name name name"
+        "photo photo scent music"
+        "cycling cycling dispatch dispatch"
+        "soul soul soul obd"
+        "blog blog nocan stone";
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .shelf {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-areas:
+        "photo name name name name scent"
+        "cycling dispatch dispatch soul soul music"
+        "blog blog obd nocan nocan stone";
+    }
+  }
+
+  /* ── Compartments ─────────────────────────── */
+  .comp {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    background: var(--paper);
+    color: var(--ink);
+    container-type: inline-size;
+    transition: background-color 0.22s ease;
+  }
+  a.comp { cursor: pointer; }
+
+  .in {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    width: 100%;
+    padding: var(--pad);
+  }
+
+  .comp--link:hover,
+  .comp--link:focus-visible { background: var(--paper-hover); }
+  .comp--link:focus-visible { outline: 2px solid var(--olive-deep); outline-offset: -5px; }
+
+  .tag {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     line-height: 1.2;
     color: var(--muted);
-    white-space: nowrap;
+    text-transform: uppercase;
   }
-  .top-note .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent);
-    flex: none;
-  }
+  .tag-l { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .mark { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+  .mark--olive { background: var(--olive); }
+  .mark--clay { background: var(--clay); }
+  .mark--blue { background: var(--blue); }
 
-  /* ── Hero ────────────────────────────────── */
-  .hero { padding: clamp(42px, 6.6vw, 84px) 0 clamp(58px, 8vw, 100px); }
-
-  .wordmark {
-    display: block;
-    font-size: clamp(2.4rem, 14.35vw, 10.75rem);
-    font-weight: 800;
-    line-height: 0.84;
-    letter-spacing: -0.042em;
-    white-space: nowrap;
-  }
-
-  .hero-info {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: 18px clamp(28px, 5vw, 64px);
-    margin-top: clamp(22px, 3.4vw, 36px);
-    padding-top: clamp(20px, 2.8vw, 30px);
-    border-top: 1px solid var(--ink);
-  }
-
-  .who {
-    font-size: clamp(1.22rem, 2vw, 1.5rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.3;
-  }
-  .who .who-sep {
-    margin: 0 0.26em;
-    font-weight: 400;
-    color: var(--muted);
-  }
-  .who .who-en {
-    font-size: 0.86em;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    color: var(--muted);
-  }
-
-  .role {
-    margin-top: 7px;
-    font-size: clamp(0.96rem, 1.15vw, 1.05rem);
-    font-weight: 400;
-    line-height: 1.55;
-    letter-spacing: -0.008em;
-    color: var(--muted);
-  }
-  .role strong { font-weight: 600; color: var(--ink); }
-
-  .lede {
-    margin-top: 2px;
-    font-size: clamp(0.9rem, 1vw, 0.96rem);
-    line-height: 1.65;
-    color: var(--muted);
-  }
-
-  .hero-contact {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 1px;
-    text-align: right;
-  }
-  .hero-mail,
-  .hero-tel {
-    font-size: clamp(1rem, 1.45vw, 1.16rem);
-    font-weight: 500;
-    line-height: 1.6;
-    letter-spacing: -0.005em;
-    transition: color 0.18s ease, border-color 0.18s ease;
-  }
-  .hero-mail {
-    border-bottom: 1px dashed #BDB7AB;
-    padding-bottom: 1px;
-  }
-  .hero-mail:hover { color: var(--accent); border-color: var(--accent); }
-  .hero-tel { letter-spacing: 0.005em; }
-  .hero-tel:hover { color: var(--accent); }
-
-  .hero-foot {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 6px 24px;
-    margin-top: clamp(20px, 3vw, 30px);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    line-height: 1.5;
-    color: var(--muted);
-  }
-
-  /* ── Sections ────────────────────────────── */
-  .section { margin-bottom: clamp(64px, 8.5vw, 112px); }
-
-  .sec-head {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    padding-top: 15px;
-    border-top: 1px solid var(--ink);
-  }
-  .sec-num {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-    flex: none;
-  }
-  .sec-head h2 {
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: 0.085em;
-    line-height: 1.4;
-  }
-
-  /* ── Index rows (projects / links) ───────── */
-  .rows { display: flex; flex-direction: column; }
-
-  .row {
-    display: grid;
-    grid-template-columns: 42px minmax(0, 1fr) auto;
-    column-gap: clamp(10px, 2.4vw, 28px);
-    align-items: start;
-    padding: clamp(22px, 2.8vw, 31px) 0;
-    border-bottom: 1px solid var(--hair);
-  }
-  .row-idx {
-    padding-top: 0.62em;
-    font-size: 11.5px;
-    font-weight: 500;
-    letter-spacing: 0.07em;
-    color: var(--muted);
-    transition: color 0.2s ease;
-  }
-  .row-title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 0.42em;
-    font-size: clamp(1.34rem, 2.45vw, 1.86rem);
-    font-weight: 600;
-    line-height: 1.28;
-    letter-spacing: -0.028em;
-    transition: color 0.2s ease;
-  }
-  .row-arrow {
+  .go {
     display: inline-block;
-    font-size: 0.56em;
-    font-weight: 400;
+    flex: none;
+    font-size: 12.5px;
+    font-weight: 500;
     line-height: 1;
     color: var(--muted);
     transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s ease;
   }
-  .row-desc {
-    display: block;
-    margin-top: 8px;
-    max-width: 44em;
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 1.72;
-    color: var(--muted);
+  .comp--link:hover .go,
+  .comp--link:focus-visible .go { transform: translate(2px, -2px); color: var(--olive-deep); }
+
+  /* object illustration sits on the shelf line */
+  .art {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: flex-end;
+    justify-content: center;
+    padding: clamp(10px, 1.5vw, 20px) 0 clamp(11px, 1.5vw, 17px);
   }
-  .row-meta {
-    padding-top: 0.78em;
-    font-size: 11.5px;
-    font-weight: 500;
-    letter-spacing: 0.07em;
-    color: var(--muted);
-    white-space: nowrap;
-    text-align: right;
+  .art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    color: var(--ink);
+    transition: transform 0.34s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .comp--link:hover .art svg,
+  .comp--link:focus-visible .art svg { transform: translateY(-4px); }
+
+  .body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .ttl {
+    margin: 0;
+    font-size: clamp(1.1rem, 1.4vw, 1.32rem);
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    line-height: 1.24;
     transition: color 0.2s ease;
   }
-
-  .row:hover .row-title,
-  .row:hover .row-idx,
-  .row:hover .row-meta { color: var(--accent); }
-  .row:hover .row-arrow { transform: translate(3px, -3px); color: var(--accent); }
-
-  /* compact rows (blogs) */
-  .row--compact { padding: clamp(19px, 2.2vw, 25px) 0; }
-  .row--compact .row-title {
-    font-size: clamp(1.12rem, 1.7vw, 1.3rem);
-    font-weight: 500;
-    letter-spacing: -0.02em;
+  .comp--link:hover .ttl,
+  .comp--link:focus-visible .ttl { color: var(--olive-deep); }
+  .desc {
+    margin: 0;
+    font-size: clamp(12.8px, 1vw, 14px);
+    line-height: 1.62;
+    letter-spacing: -0.004em;
+    color: var(--muted);
   }
-  .row--compact .row-idx { padding-top: 0.5em; }
-  .row--compact .row-meta { padding-top: 0.62em; }
-  .row--compact .row-desc { margin-top: 6px; font-size: 14.5px; line-height: 1.68; }
 
-  /* ── Interesting grid ────────────────────── */
-  .grid-4 {
+  /* narrow pillars: tune inside small compartments via container query */
+  @container (max-width: 235px) {
+    .in { padding: 15px 14px 16px; }
+    .tag { font-size: 9px; letter-spacing: 0.1em; gap: 4px; }
+    .mark { width: 5px; height: 5px; }
+    .ttl { font-size: 1.03rem; }
+    .desc { font-size: 12.6px; line-height: 1.6; }
+    .art { padding: 8px 0 11px; }
+  }
+
+  /* ── Nameplate (현판) ─────────────────────── */
+  .comp--name .in {
+    justify-content: space-between;
+    gap: clamp(12px, 1.6vw, 22px);
+  }
+  .name-main { display: flex; flex-direction: column; gap: clamp(5px, 0.8vw, 9px); min-width: 0; }
+  .wm-row { display: flex; align-items: flex-end; gap: clamp(6px, 0.9vw, 11px); min-width: 0; }
+  .wordmark {
+    margin: 0;
+    font-size: clamp(2rem, 11.2vw, 3.4rem);
+    /* fill the nameplate compartment edge-to-edge (container query units) */
+    font-size: clamp(2rem, calc((100cqi - 2 * var(--pad) - 40px) / 5.9), 7rem);
+    font-weight: 800;
+    line-height: 0.84;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+  }
+  .seal {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: clamp(18px, 3vw, 40px);
-    row-gap: 30px;
-    padding-top: 28px;
-  }
-  .cell {
-    border-top: 1px solid var(--hair);
-    padding-top: 15px;
-  }
-  .cell-no {
-    display: block;
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    color: var(--muted);
-  }
-  .cell h3 {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 9px;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.012em;
-    line-height: 1.4;
-  }
-  .cell h3::before {
-    content: "";
-    width: 5px;
-    height: 5px;
-    background: var(--accent);
+    place-items: center;
     flex: none;
+    width: clamp(18px, 1.9vw, 24px);
+    aspect-ratio: 1;
+    margin-bottom: clamp(1px, 0.3vw, 4px);
+    border-radius: 1.5px;
+    background: var(--clay);
+    color: var(--paper);
+    font-size: clamp(10px, 1vw, 12.5px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
   }
-  .cell p {
-    margin-top: 9px;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1.74;
+  .name-rule { width: 42px; height: 2px; margin-top: clamp(3px, 0.5vw, 7px); background: var(--ink); }
+  .who {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+    font-size: clamp(1rem, 1.25vw, 1.16rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .who-en { font-size: 0.86em; font-weight: 400; letter-spacing: -0.005em; color: var(--muted); }
+  .role {
+    margin: 0;
+    font-size: clamp(0.86rem, 1vw, 0.95rem);
+    line-height: 1.5;
     color: var(--muted);
   }
-
-  /* ── Contact ─────────────────────────────── */
-  .contact { margin-bottom: clamp(48px, 6vw, 84px); }
-  .contact-card {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(6px, 1vw, 10px);
-    padding-top: clamp(22px, 3vw, 32px);
-  }
-  .contact-line {
+  .contact {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px 24px;
+    gap: 8px 22px;
+    padding-top: clamp(9px, 1.2vw, 14px);
+    border-top: 1px solid var(--hair);
   }
   .contact-mail,
   .contact-tel {
-    font-size: clamp(1.34rem, 4.2vw, 2.8rem);
-    font-weight: 500;
-    line-height: 1.2;
-    transition: color 0.2s ease, border-color 0.2s ease;
-  }
-  .contact-mail {
-    letter-spacing: -0.032em;
-    border-bottom: 1px solid var(--hair);
-    padding-bottom: 3px;
-  }
-  .contact-mail:hover { color: var(--accent); border-color: var(--accent); }
-  .contact-tel {
-    letter-spacing: -0.022em;
-    font-variant-numeric: tabular-nums;
-  }
-  .contact-tel:hover { color: var(--accent); }
-
-  .copy-btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 11px 17px 12px;
-    border: 1px solid var(--ink);
-    font-size: 12.5px;
+    gap: 7px;
+    font-size: clamp(0.92rem, 1.1vw, 1.04rem);
     font-weight: 600;
-    letter-spacing: 0.02em;
-    line-height: 1.3;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
     white-space: nowrap;
-    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    transition: color 0.18s ease, border-color 0.18s ease;
   }
-  .copy-btn:hover { background: var(--ink); color: var(--paper); }
-  .copy-btn svg { width: 13px; height: 13px; flex: none; }
+  .contact-mail {
+    padding-bottom: 2px;
+    border-bottom: 1.5px solid rgba(38, 33, 28, 0.32);
+  }
+  .contact-mail svg { width: 13px; height: 13px; flex: none; }
+  .contact-mail:hover { color: var(--olive-deep); border-color: var(--olive-deep); }
+  .contact-tel:hover { color: var(--olive-deep); }
 
-  .contact-sub {
+  /* ── Blog list ────────────────────────────── */
+  .blog-list {
+    list-style: none;
+    margin: 3px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .blog-list li { border-top: 1px solid var(--hair); }
+  .blog-list li:first-child { border-top: 0; }
+  .blog-list a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 10px;
+    align-items: baseline;
+    padding: 7px 0 6px;
+    transition: color 0.2s ease;
+  }
+  .blog-list li:first-child a { padding-top: 3px; }
+  .bl-t {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: clamp(0.88rem, 1vw, 0.98rem);
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .bl-d {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 1px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .blog-list .go { grid-column: 2; grid-row: 1; }
+  .blog-list a:hover .bl-t,
+  .blog-list a:hover .go,
+  .blog-list a:focus-visible .bl-t,
+  .blog-list a:focus-visible .go { color: var(--olive-deep); }
+  .blog-list a:hover .go,
+  .blog-list a:focus-visible .go { transform: translate(2px, -2px); }
+  .blog-list a:focus-visible { outline-offset: 0; }
+
+  /* ── Colophon ─────────────────────────────── */
+  .colophon {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px 24px;
-    margin-top: 22px;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-  }
-  .contact-sub .domain { letter-spacing: 0.02em; }
-
-  /* ── Footer ──────────────────────────────── */
-  .footer {
-    display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 12px;
-    padding-top: 20px;
-    padding-bottom: 34px;
-    border-top: 1px solid var(--hair);
-    font-size: 12px;
+    gap: 4px 20px;
+    padding: 12px 2px 0;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
     color: var(--muted);
   }
-  .footer .copyright { font-weight: 600; color: var(--ink); letter-spacing: 0.01em; }
-  .footer .foot-note { letter-spacing: 0.08em; }
+  .colophon .copyright { font-weight: 600; letter-spacing: 0.01em; color: var(--ink); }
 
-  /* ── Toast ───────────────────────────────── */
+  /* ── Toast ────────────────────────────────── */
   .toast {
     position: fixed;
     left: 50%;
-    bottom: clamp(20px, 4vw, 36px);
+    bottom: clamp(18px, 4vw, 34px);
     z-index: 50;
-    transform: translate(-50%, 10px);
     max-width: calc(100vw - 32px);
     padding: 11px 18px 12px;
     border-radius: 2px;
@@ -424,63 +410,16 @@
     text-align: center;
     opacity: 0;
     pointer-events: none;
+    transform: translate(-50%, 10px);
     transition: opacity 0.2s ease, transform 0.2s ease;
   }
   .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
-  /* ── Responsive ──────────────────────────── */
-  @media (max-width: 860px) {
-    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-
-  @media (max-width: 640px) {
-    .hero-info {
-      grid-template-columns: minmax(0, 1fr);
-      align-items: start;
-      gap: 20px;
-    }
-    .hero-contact {
-      align-items: flex-start;
-      text-align: left;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .topbar { padding-top: 22px; padding-bottom: 16px; }
-    .top-note { letter-spacing: 0.12em; }
-
-    .hero { padding-top: 36px; }
-
-    .who { font-size: 1.24rem; }
-    .role { font-size: 0.96rem; }
-    .lede { font-size: 0.9rem; }
-    .hero-mail, .hero-tel { font-size: 1.02rem; }
-    .hero-foot { font-size: 11.5px; }
-
-    .sec-head { gap: 10px; }
-    .sec-head h2 { font-size: 15.5px; letter-spacing: 0.075em; }
-
-    .row {
-      grid-template-columns: 30px minmax(0, 1fr);
-      column-gap: 10px;
-    }
-    .row-title { font-size: 1.26rem; }
-    .row-desc { font-size: 14.5px; }
-    .row-idx { padding-top: 0.55em; font-size: 11px; }
-    .row-meta {
-      grid-column: 2;
-      grid-row: 2;
-      padding-top: 0;
-      margin-top: 10px;
-      text-align: left;
-    }
-
-    .grid-4 { column-gap: 18px; row-gap: 26px; }
-    .cell p { font-size: 13.5px; line-height: 1.7; }
-
-    .contact-card { align-items: stretch; }
-    .contact-line { align-items: flex-start; }
-    .contact-sub { flex-direction: column; gap: 4px; }
+  @media (max-width: 599px) {
+    .masthead { padding-bottom: 9px; }
+    .screen { padding: 3px; }
+    .contact { gap: 7px 16px; }
+    .contact-mail, .contact-tel { font-size: 0.94rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -491,197 +430,564 @@
 </head>
 <body>
 
-<div class="wrap">
-  <header class="topbar">
-    <span class="top-note"><span class="dot" aria-hidden="true"></span>Portfolio &amp; Index</span>
-    <span class="top-note">2026</span>
+<div class="page">
+  <header class="masthead">
+    <span class="mast-left"><span class="dot" aria-hidden="true"></span>NOVABOSSA — 디지털 서재</span>
+    <span class="mast-right">현대판 책거리 · 2026</span>
   </header>
-</div>
 
-<main>
-  <!-- Hero / Digital card -->
-  <section class="hero" aria-labelledby="hero-name">
-    <div class="wrap">
-      <h1 class="wordmark" id="hero-name">NOVABOSSA</h1>
+  <div class="screen">
+    <main class="shelf">
 
-      <div class="hero-info">
-        <div class="identity">
-          <p class="who">박형준<span class="who-sep" aria-hidden="true">·</span><span class="who-en">Marco Park</span></p>
-          <p class="role"><strong>507미술관 실장</strong> · 전시기획, 디자인</p>
-          <p class="lede">인쇄물과 사진, 작은 웹 도구들을 직접 만듭니다.</p>
+      <!-- 00 · Nameplate -->
+      <section class="comp comp--name" style="grid-area: name" aria-labelledby="brand">
+        <div class="in">
+          <div class="tag">
+            <span class="tag-l"><i class="mark mark--clay" aria-hidden="true"></i>DIGITAL STUDY</span>
+            <span>NO. 00 — 2026</span>
+          </div>
+
+          <div class="name-main">
+            <div class="wm-row">
+              <h1 class="wordmark" id="brand">NOVABOSSA</h1>
+              <span class="seal" aria-hidden="true">N</span>
+            </div>
+            <div class="name-rule" aria-hidden="true"></div>
+            <p class="who"><span>박형준</span><span class="who-en">Marco Park</span></p>
+            <p class="role">507미술관 실장 · 전시기획, 디자인</p>
+          </div>
+
+          <div class="contact">
+            <button type="button" class="contact-mail" data-copy-email title="이메일 주소 복사" aria-label="이메일 주소 marco@novabossa.co.kr 복사">
+              <span>marco@novabossa.co.kr</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5.5" y="5.5" width="8" height="8" rx="1"></rect>
+                <path d="M10.5 5.5V2.5h-8v8h3"></path>
+              </svg>
+            </button>
+            <a class="contact-tel" href="tel:0504-0800-1177" aria-label="전화 걸기 0504-0800-1177">0504-0800-1177</a>
+          </div>
         </div>
+      </section>
 
-        <div class="hero-contact">
-          <button type="button" class="hero-mail" data-copy-email title="이메일 주소 복사" aria-label="이메일 주소 marco@novabossa.co.kr 복사">marco@novabossa.co.kr</button>
-          <a class="hero-tel" href="tel:0504-0800-1177" aria-label="전화 걸기 0504-0800-1177">0504-0800-1177</a>
-        </div>
-      </div>
+      <!-- ── PROJECT ─────────────────────────── -->
 
-      <div class="hero-foot">
-        <span>Anseong / Seoul</span>
-        <span>novabossa.co.kr</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 01 Project -->
-  <section class="section" id="projects" aria-labelledby="sec-projects">
-    <div class="wrap">
-      <header class="sec-head">
-        <span class="sec-num">01</span>
-        <h2 id="sec-projects">PROJECT</h2>
-      </header>
-
-      <div class="rows">
-        <a class="row" href="https://marcopark703.github.io/global-dispatch/" target="_blank" rel="noopener noreferrer">
-          <span class="row-idx" aria-hidden="true">01</span>
-          <span class="row-body">
-            <span class="row-title">The Global Dispatch <span class="row-arrow" aria-hidden="true">↗</span></span>
-            <span class="row-desc">매일 아침 글로벌 화제·예측시장을 쉽게 풀어 모으는 디지털 아카이브</span>
-          </span>
-          <span class="row-meta">2026 · Publishing</span>
-        </a>
-
-        <a class="row" href="https://marcopark703.github.io/OBD2/" target="_blank" rel="noopener noreferrer">
-          <span class="row-idx" aria-hidden="true">02</span>
-          <span class="row-body">
-            <span class="row-title">OBD // DASH <span class="row-arrow" aria-hidden="true">↗</span></span>
-            <span class="row-desc">야간·주행 중 한눈에 보는 차량 OBD2 웹 대시보드</span>
-          </span>
-          <span class="row-meta">2026 · Web App</span>
-        </a>
-
-        <a class="row" href="https://marcopark703.github.io/NOCAN/sound.html" target="_blank" rel="noopener noreferrer">
-          <span class="row-idx" aria-hidden="true">03</span>
-          <span class="row-body">
-            <span class="row-title">NOCAN Sound Studio <span class="row-arrow" aria-hidden="true">↗</span></span>
-            <span class="row-desc">주행 소음·풍절음을 완화하는 브라운 노이즈 마스킹 스튜디오</span>
-          </span>
-          <span class="row-meta">2026 · Audio</span>
-        </a>
-
-        <a class="row" href="https://github.com/marcopark703/stone_manager" target="_blank" rel="noopener noreferrer">
-          <span class="row-idx" aria-hidden="true">04</span>
-          <span class="row-body">
-            <span class="row-title">STONE Manager <span class="row-arrow" aria-hidden="true">↗</span></span>
-            <span class="row-desc">팬택 스카이 스톤(SL-100) 무선 스피커 제어 안드로이드 앱</span>
-          </span>
-          <span class="row-meta">2026 · Android</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 Blog -->
-  <section class="section" id="blog" aria-labelledby="sec-blog">
-    <div class="wrap">
-      <header class="sec-head">
-        <span class="sec-num">02</span>
-        <h2 id="sec-blog">BLOG</h2>
-      </header>
-
-      <div class="rows">
-        <a class="row row--compact" href="https://marcopark.tistory.com/" target="_blank" rel="noopener noreferrer">
-          <span class="row-idx" aria-hidden="true">01</span>
-          <span class="row-body">
-            <span class="row-title">marcopark.tistory.com <span class="row-arrow" aria-hidden="true">↗</span></span>
-            <span class="row-desc">자동차·정비·오디오를 직접 겪어 보고 쓰는 기록</span>
-          </span>
-          <span class="row-meta">Blog</span>
-        </a>
-
-        <a class="row row--compact" href="https://tokkico.tistory.com/" target="_blank" rel="noopener noreferrer">
-          <span class="row-idx" aria-hidden="true">02</span>
-          <span class="row-body">
-            <span class="row-title">tokkico.tistory.com <span class="row-arrow" aria-hidden="true">↗</span></span>
-            <span class="row-desc">조향·기기·자잘한 실험 메모 보관고</span>
-          </span>
-          <span class="row-meta">Blog</span>
-        </a>
-
-        <a class="row row--compact" href="https://github.com/marcopark703" target="_blank" rel="noopener noreferrer">
-          <span class="row-idx" aria-hidden="true">03</span>
-          <span class="row-body">
-            <span class="row-title">GitHub @marcopark703 <span class="row-arrow" aria-hidden="true">↗</span></span>
-            <span class="row-desc">공개 저장소 및 실험실</span>
-          </span>
-          <span class="row-meta">GitHub</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 Interesting -->
-  <section class="section" id="interesting" aria-labelledby="sec-interesting">
-    <div class="wrap">
-      <header class="sec-head">
-        <span class="sec-num">03</span>
-        <h2 id="sec-interesting">INTERESTING</h2>
-      </header>
-
-      <div class="grid-4">
-        <article class="cell">
-          <span class="cell-no">01</span>
-          <h3>Photo</h3>
-          <p>Canon 5D Mark II · Sony a6400. 가끔 들고 나가 찍고 직접 보정합니다.</p>
-        </article>
-        <article class="cell">
-          <span class="cell-no">02</span>
-          <h3>Cycling</h3>
-          <p>잘 타진 못해도 바람 맞으며 천천히 오래 타는 걸 좋아합니다.</p>
-        </article>
-        <article class="cell">
-          <span class="cell-no">03</span>
-          <h3>Music &amp; Drums</h3>
-          <p>음악 듣는 시간이 길고, 예전엔 직장인밴드에서 드럼을 쳤습니다.</p>
-        </article>
-        <article class="cell">
-          <span class="cell-no">04</span>
-          <h3>Scent</h3>
-          <p>꽃향보다 흙·나무 계열 자연향을 좋아해 룸스프레이를 직접 섞습니다.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 Contact -->
-  <section class="contact" id="contact" aria-labelledby="sec-contact">
-    <div class="wrap">
-      <header class="sec-head">
-        <span class="sec-num">04</span>
-        <h2 id="sec-contact">CONTACT</h2>
-      </header>
-
-      <div class="contact-card">
-        <div class="contact-line">
-          <a class="contact-mail" href="mailto:marco@novabossa.co.kr">marco@novabossa.co.kr</a>
-          <button type="button" class="copy-btn" data-copy-email aria-label="이메일 주소 복사">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-              <rect x="5.5" y="5.5" width="8" height="8"></rect>
-              <path d="M10.5 5.5V2.5h-8v8h3"></path>
+      <!-- 01 The Global Dispatch -->
+      <a class="comp comp--link" style="grid-area: dispatch" href="https://marcopark703.github.io/global-dispatch/" target="_blank" rel="noopener noreferrer">
+        <div class="in">
+          <div class="tag">
+            <span class="tag-l"><i class="mark mark--olive" aria-hidden="true"></i>PROJECT · 01</span>
+            <span class="go" aria-hidden="true">↗</span>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 150 120" style="max-width:196px" focusable="false">
+              <g stroke="#26211C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <!-- back sheet -->
+                <g transform="rotate(3 80 61)">
+                  <rect x="31" y="20" width="98" height="82" rx="1.5" fill="#E3D8C2"/>
+                  <line x1="42" y1="29" x2="100" y2="29" stroke-width="1" opacity=".55"/>
+                  <line x1="42" y1="35" x2="84" y2="35" stroke-width="1" opacity=".55"/>
+                  <line x1="42" y1="41" x2="110" y2="41" stroke-width="1" opacity=".55"/>
+                  <line x1="42" y1="47" x2="92" y2="47" stroke-width="1" opacity=".55"/>
+                </g>
+                <!-- front sheet -->
+                <rect x="20" y="30" width="92" height="76" rx="1.5" fill="#FBF6EA"/>
+                <!-- edition tag -->
+                <rect x="95" y="35" width="10" height="9" fill="#A65A42" stroke-width="1.1"/>
+                <!-- headline block -->
+                <rect x="28" y="38" width="55" height="9" rx="1" fill="#758168" stroke="none"/>
+                <line x1="28" y1="53" x2="104" y2="53" stroke-width="1.5"/>
+                <line x1="28" y1="60" x2="104" y2="60" stroke-width="1"/>
+                <line x1="28" y1="66" x2="86" y2="66" stroke-width="1"/>
+                <!-- picture block: 황토 해 + 올리브 언덕 -->
+                <rect x="28" y="73" width="34" height="25" rx="1" fill="#BAC6CB" stroke-width="1.2"/>
+                <circle cx="36" cy="80" r="3.2" fill="#CCA96A" stroke="none"/>
+                <path d="M29.5 96.5 L37 88 L44 93 L52 84 L60.5 94 V96.5 Z" fill="#758168" stroke="none"/>
+                <rect x="28" y="73" width="34" height="25" rx="1" fill="none" stroke-width="1.2"/>
+                <!-- columns -->
+                <line x1="68" y1="75" x2="104" y2="75" stroke-width="1"/>
+                <line x1="68" y1="81" x2="101" y2="81" stroke-width="1"/>
+                <line x1="68" y1="87" x2="104" y2="87" stroke-width="1"/>
+                <line x1="68" y1="93" x2="94" y2="93" stroke-width="1"/>
+                <line x1="68" y1="99" x2="88" y2="99" stroke-width="1"/>
+                <!-- terracotta rule -->
+                <line x1="28" y1="102" x2="62" y2="102" stroke="#A65A42" stroke-width="2"/>
+              </g>
             </svg>
-            <span>이메일 복사</span>
-          </button>
+          </div>
+          <div class="body">
+            <h2 class="ttl">The Global Dispatch</h2>
+            <p class="desc">매일 아침 글로벌 화제·예측시장을 쉽게 풀어 모은 디지털 아카이브</p>
+          </div>
         </div>
-        <div class="contact-line">
-          <a class="contact-tel" href="tel:0504-0800-1177" aria-label="전화 걸기 0504-0800-1177">0504-0800-1177</a>
+      </a>
+
+      <!-- 02 SUNDAY SOUL -->
+      <a class="comp comp--link" style="grid-area: soul" href="https://marcopark703.github.io/global-dispatch/#2026-12-19-soul" target="_blank" rel="noopener noreferrer">
+        <div class="in">
+          <div class="tag">
+            <span class="tag-l"><i class="mark mark--olive" aria-hidden="true"></i>PROJECT · 02</span>
+            <span class="go" aria-hidden="true">↗</span>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 120 132" style="max-width:160px" focusable="false">
+              <g stroke="#26211C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <!-- back page -->
+                <g transform="rotate(4 74 59)">
+                  <rect x="46" y="10" width="56" height="98" rx="1.5" fill="#E3D8C2"/>
+                  <rect x="52" y="17" width="32" height="7" fill="#DFC99B" stroke="none"/>
+                  <line x1="52" y1="32" x2="94" y2="32" stroke-width="1" opacity=".55"/>
+                  <line x1="52" y1="38" x2="88" y2="38" stroke-width="1" opacity=".55"/>
+                  <line x1="52" y1="44" x2="92" y2="44" stroke-width="1" opacity=".55"/>
+                  <rect x="52" y="52" width="38" height="30" fill="#BAC6CB" stroke-width="1" opacity=".85"/>
+                  <line x1="52" y1="92" x2="94" y2="92" stroke-width="1" opacity=".55"/>
+                  <line x1="52" y1="98" x2="84" y2="98" stroke-width="1" opacity=".55"/>
+                </g>
+                <!-- front cover -->
+                <rect x="26" y="22" width="58" height="98" rx="1.5" fill="#FBF6EA"/>
+                <!-- masthead: 테라코타 + 머스터드 -->
+                <rect x="31" y="28" width="34" height="11" rx="1" fill="#A65A42"/>
+                <rect x="65" y="28" width="14" height="11" rx="1" fill="#CCA96A"/>
+                <g stroke="#F5EFE2" stroke-width="1.7">
+                  <line x1="35" y1="33.5" x2="46" y2="33.5"/>
+                  <line x1="49" y1="33.5" x2="61" y2="33.5"/>
+                </g>
+                <line x1="31" y1="43" x2="79" y2="43" stroke-width="1"/>
+                <!-- medallion -->
+                <circle cx="55" cy="64" r="13.5" fill="#CCA96A"/>
+                <circle cx="55" cy="64" r="9" fill="none" stroke="#F5EFE2" stroke-width="1.7"/>
+                <circle cx="55" cy="64" r="3" fill="#6C4D36" stroke="none"/>
+                <!-- deck -->
+                <line x1="32" y1="82" x2="78" y2="82" stroke-width="1.4"/>
+                <line x1="38" y1="86" x2="72" y2="86" stroke-width="1" opacity=".7"/>
+                <!-- photo box: 청록 슬레이트 + 인물 -->
+                <rect x="36" y="90" width="38" height="24" fill="#BAC6CB" stroke-width="1.3"/>
+                <circle cx="55" cy="99" r="4.2" fill="#F5EFE2" stroke-width="1.1"/>
+                <path d="M46 113 C48 104.5 62 104.5 64 113 Z" fill="#6F8A8C" stroke-width="1.1"/>
+              </g>
+            </svg>
+          </div>
+          <div class="body">
+            <h2 class="ttl">SUNDAY SOUL</h2>
+            <p class="desc">주말 별책부록 — 70~80년대 주간지 풍 연예·가십</p>
+          </div>
         </div>
-      </div>
+      </a>
 
-      <div class="contact-sub">
-        <span class="domain">novabossa.co.kr</span>
-        <span>Anseong / Seoul</span>
-      </div>
-    </div>
-  </section>
-</main>
+      <!-- 03 OBD // DASH -->
+      <a class="comp comp--link" style="grid-area: obd" href="https://marcopark703.github.io/OBD2/" target="_blank" rel="noopener noreferrer">
+        <div class="in">
+          <div class="tag">
+            <span class="tag-l"><i class="mark mark--olive" aria-hidden="true"></i>PROJECT · 03</span>
+            <span class="go" aria-hidden="true">↗</span>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 120 120" style="max-width:140px" focusable="false">
+              <g stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="60" cy="62" r="42" fill="#2E2A26" stroke="#26211C" stroke-width="1.6"/>
+                <circle cx="60" cy="62" r="34" fill="#F5EFE2" stroke="#26211C" stroke-width="1.6"/>
+                <circle cx="60" cy="62" r="29.5" fill="none" stroke="#D8CFBB" stroke-width="1"/>
+                <!-- redline arc on the bezel -->
+                <path d="M94.3 48.1 A37 37 0 0 1 86.2 88.2" fill="none" stroke="#A65A42" stroke-width="4"/>
+                <!-- ticks: olive (left/top) & mustard (right) -->
+                <g stroke="#758168" stroke-width="2">
+                  <line x1="60" y1="31" x2="60" y2="37"/>
+                  <line x1="42.7" y1="36.3" x2="46.0" y2="41.3"/>
+                  <line x1="31.3" y1="50.4" x2="36.8" y2="52.6"/>
+                  <line x1="29.6" y1="67.9" x2="35.4" y2="66.8"/>
+                  <line x1="38.1" y1="83.9" x2="42.3" y2="79.7"/>
+                </g>
+                <g stroke="#CCA96A" stroke-width="2">
+                  <line x1="77.3" y1="36.3" x2="74.0" y2="41.3"/>
+                  <line x1="88.7" y1="50.4" x2="83.2" y2="52.6"/>
+                  <line x1="90.4" y1="67.9" x2="84.6" y2="66.8"/>
+                  <line x1="81.9" y1="83.9" x2="77.7" y2="79.7"/>
+                </g>
+                <!-- needle -->
+                <line x1="54" y1="70" x2="77.5" y2="36.5" stroke="#A65A42" stroke-width="2.8"/>
+                <circle cx="60" cy="62" r="4.8" fill="#26211C"/>
+                <circle cx="60" cy="62" r="1.8" fill="#F5EFE2"/>
+                <!-- odometer -->
+                <rect x="42" y="75" width="36" height="14" rx="2" fill="#DFC99B" stroke="#26211C" stroke-width="1.4"/>
+                <line x1="47" y1="82" x2="73" y2="82" stroke="#26211C" stroke-width="1.2" stroke-dasharray="2 3.4"/>
+              </g>
+            </svg>
+          </div>
+          <div class="body">
+            <h2 class="ttl">OBD // DASH</h2>
+            <p class="desc">야간·주행용 차량 OBD2 웹 대시보드</p>
+          </div>
+        </div>
+      </a>
 
-<footer class="wrap">
-  <div class="footer">
-    <span class="copyright">© NOVABOSSA</span>
-    <span class="foot-note">박형준 · Marco Park</span>
+      <!-- 04 NOCAN Sound Studio -->
+      <a class="comp comp--link" style="grid-area: nocan" href="https://marcopark703.github.io/NOCAN/sound.html" target="_blank" rel="noopener noreferrer">
+        <div class="in">
+          <div class="tag">
+            <span class="tag-l"><i class="mark mark--olive" aria-hidden="true"></i>PROJECT · 04</span>
+            <span class="go" aria-hidden="true">↗</span>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 190 110" style="max-width:250px" focusable="false">
+              <g stroke-linecap="round">
+                <line x1="16" y1="55" x2="182" y2="55" stroke="#26211C" stroke-width="0.9" opacity=".3"/>
+                <g stroke-width="5" fill="none">
+                  <line x1="24" y1="49" x2="24" y2="61" stroke="#A7B09B"/>
+                  <line x1="35" y1="41" x2="35" y2="69" stroke="#758168"/>
+                  <line x1="46" y1="31" x2="46" y2="79" stroke="#758168"/>
+                  <line x1="57" y1="44" x2="57" y2="66" stroke="#96A5AC"/>
+                  <line x1="68" y1="25" x2="68" y2="85" stroke="#CCA96A"/>
+                  <line x1="79" y1="36" x2="79" y2="74" stroke="#DFC99B"/>
+                  <line x1="90" y1="47" x2="90" y2="63" stroke="#96A5AC"/>
+                  <line x1="101" y1="23" x2="101" y2="87" stroke="#26211C"/>
+                  <line x1="112" y1="34" x2="112" y2="76" stroke="#758168"/>
+                  <line x1="123" y1="42" x2="123" y2="68" stroke="#A7B09B"/>
+                  <line x1="134" y1="30" x2="134" y2="80" stroke="#CCA96A"/>
+                  <line x1="145" y1="21" x2="145" y2="89" stroke="#A65A42"/>
+                  <line x1="156" y1="38" x2="156" y2="72" stroke="#6C4D36"/>
+                  <line x1="167" y1="28" x2="167" y2="82" stroke="#96A5AC"/>
+                  <line x1="178" y1="44" x2="178" y2="66" stroke="#BAC6CB"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="body">
+            <h2 class="ttl">NOCAN Sound Studio</h2>
+            <p class="desc">주행 소음·풍절음을 완화하는 브라운 노이즈 마스킹 스튜디오</p>
+          </div>
+        </div>
+      </a>
+
+      <!-- 05 STONE Manager -->
+      <a class="comp comp--link" style="grid-area: stone" href="https://github.com/marcopark703/stone_manager" target="_blank" rel="noopener noreferrer">
+        <div class="in">
+          <div class="tag">
+            <span class="tag-l"><i class="mark mark--olive" aria-hidden="true"></i>PROJECT · 05</span>
+            <span class="go" aria-hidden="true">↗</span>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 120 120" style="max-width:140px" focusable="false">
+              <g stroke="#26211C" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M28 103 Q60 110 92 103" fill="none" stroke-width="1.2" opacity=".35"/>
+                <circle cx="60" cy="56" r="38" fill="#AEA48F" stroke-width="1.6"/>
+                <circle cx="60" cy="56" r="32" fill="#E6DDCA" stroke-width="1.2"/>
+                <g fill="none" stroke="#8A806D" stroke-width="1.9" stroke-dasharray="0.1 5.2">
+                  <circle cx="60" cy="56" r="27"/>
+                  <circle cx="60" cy="56" r="21"/>
+                  <circle cx="60" cy="56" r="15"/>
+                  <circle cx="60" cy="56" r="9.5"/>
+                </g>
+                <circle cx="60" cy="56" r="5" fill="#CFC4AE" stroke-width="1.2"/>
+                <circle cx="60" cy="56" r="1.9" fill="#758168" stroke="none"/>
+                <path d="M83.4 30 A35 35 0 0 1 94.2 63.3" fill="none" stroke="#758168" stroke-width="3.4"/>
+                <line x1="43" y1="93" x2="43" y2="98" stroke-width="2"/>
+                <line x1="77" y1="93" x2="77" y2="98" stroke-width="2"/>
+              </g>
+            </svg>
+          </div>
+          <div class="body">
+            <h2 class="ttl">STONE Manager</h2>
+            <p class="desc">팬택 스카이 스톤 무선 스피커 제어 앱</p>
+          </div>
+        </div>
+      </a>
+
+      <!-- ── BLOG ────────────────────────────── -->
+      <section class="comp comp--blog" style="grid-area: blog" aria-labelledby="ttl-blog">
+        <div class="in">
+          <div class="tag">
+            <span class="tag-l"><i class="mark mark--blue" aria-hidden="true"></i>BLOG</span>
+            <span>LINKS</span>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 160 116" style="max-width:155px" focusable="false">
+              <g stroke="#26211C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 108 H132" fill="none" stroke-width="1" opacity=".3"/>
+                <!-- bottom book: olive -->
+                <rect x="16" y="88" width="104" height="15" rx="2.5" fill="#758168"/>
+                <rect x="27" y="91.5" width="87" height="8" fill="#F5EFE2" stroke-width="1.2"/>
+                <line x1="34" y1="95.5" x2="58" y2="95.5" stroke-width="1" opacity=".55"/>
+                <!-- second book: walnut -->
+                <rect x="26" y="73" width="88" height="15" rx="2.5" fill="#6C4D36"/>
+                <rect x="36" y="76.5" width="72" height="8" fill="#F5EFE2" stroke-width="1.2"/>
+                <line x1="43" y1="80.5" x2="66" y2="80.5" stroke-width="1" opacity=".55"/>
+                <!-- third book: slate -->
+                <rect x="14" y="58" width="100" height="15" rx="2.5" fill="#96A5AC"/>
+                <rect x="31" y="61.5" width="77" height="8" fill="#F5EFE2" stroke-width="1.2"/>
+                <rect x="19" y="61" width="8" height="9" rx="1" fill="#CCA96A" stroke-width="1.1"/>
+                <line x1="38" y1="65.5" x2="60" y2="65.5" stroke-width="1" opacity=".55"/>
+                <!-- bookmark ribbon: terracotta -->
+                <path d="M78 58 V84 L83 79.5 L88 84 V58" fill="#A65A42" stroke-width="1.3"/>
+                <!-- top notebook: mustard -->
+                <rect x="30" y="43" width="74" height="15" rx="2.5" fill="#CCA96A"/>
+                <rect x="41" y="46.5" width="57" height="8" fill="#F5EFE2" stroke-width="1.2"/>
+                <line x1="48" y1="50.5" x2="72" y2="50.5" stroke-width="1" opacity=".55"/>
+                <!-- pen -->
+                <g fill="none">
+                  <path d="M125 103 L141 37" stroke="#26211C" stroke-width="5.4"/>
+                  <path d="M125 103 L141 37" stroke="#6C4D36" stroke-width="2.6"/>
+                  <path d="M137.5 51 L144.1 52.6" stroke="#CCA96A" stroke-width="3"/>
+                  <path d="M124.2 102.5 L125.6 94.3 L130.8 97.2 Z" fill="#26211C" stroke-width="1.2"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="body">
+            <h2 class="ttl" id="ttl-blog">Blog</h2>
+            <ul class="blog-list">
+              <li>
+                <a href="https://marcopark.tistory.com/" target="_blank" rel="noopener noreferrer">
+                  <span class="bl-t">marcopark.tistory.com</span>
+                  <span class="go" aria-hidden="true">↗</span>
+                  <span class="bl-d">자동차·정비·오디오 기록</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://tokkico.tistory.com/" target="_blank" rel="noopener noreferrer">
+                  <span class="bl-t">tokkico.tistory.com</span>
+                  <span class="go" aria-hidden="true">↗</span>
+                  <span class="bl-d">조향·기기·실험 메모</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/marcopark703" target="_blank" rel="noopener noreferrer">
+                  <span class="bl-t">GitHub @marcopark703</span>
+                  <span class="go" aria-hidden="true">↗</span>
+                  <span class="bl-d">공개 저장소 · 실험실</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── INTERESTING ─────────────────────── -->
+
+      <!-- 01 Photo -->
+      <article class="comp comp--interest" style="grid-area: photo" aria-labelledby="ttl-photo">
+        <div class="in">
+          <div class="tag">
+            <span class="tag-l"><i class="mark mark--clay" aria-hidden="true"></i>INTERESTING · 01</span>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 140 110" style="max-width:178px" focusable="false">
+              <g stroke="#26211C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <!-- leather strap loops -->
+                <g fill="none">
+                  <path d="M18 46 C4 52 4 70 14 84" stroke-width="7"/>
+                  <path d="M18 46 C4 52 4 70 14 84" stroke="#6C4D36" stroke-width="4"/>
+                  <path d="M122 46 C136 52 136 70 126 84" stroke-width="7"/>
+                  <path d="M122 46 C136 52 136 70 126 84" stroke="#6C4D36" stroke-width="4"/>
+                </g>
+                <!-- prism hump -->
+                <path d="M52 40 L59 25 H81 L88 40 Z" fill="#D9D3C5"/>
+                <rect x="61" y="28" width="18" height="7" rx="1.2" fill="#F5F0E6" stroke-width="1.2"/>
+                <!-- top dials -->
+                <rect x="28" y="34" width="18" height="6.5" rx="1.5" fill="#EDE7DA" stroke-width="1.4"/>
+                <rect x="97" y="32" width="15" height="8" rx="2" fill="#CCA96A" stroke-width="1.4"/>
+                <!-- body: silver top plate + charcoal leatherette -->
+                <rect x="16" y="40" width="108" height="50" rx="6" fill="#D3CCBD"/>
+                <path d="M16 56 H124 V84 Q124 90 118 90 H22 Q16 90 16 84 Z" fill="#2E2A26"/>
+                <!-- brass strap lugs -->
+                <rect x="13" y="42" width="8" height="9" rx="2" fill="#B87333" stroke-width="1.4"/>
+                <rect x="119" y="42" width="8" height="9" rx="2" fill="#B87333" stroke-width="1.4"/>
+                <!-- viewfinder lamp + window -->
+                <circle cx="108" cy="49" r="3.2" fill="#DFC99B" stroke-width="1.2"/>
+                <rect x="24" y="46" width="10" height="4" rx="1.5" fill="#F5EFE2" stroke-width="1.2"/>
+                <!-- lens -->
+                <circle cx="70" cy="64" r="23" fill="#96A5AC"/>
+                <circle cx="70" cy="64" r="18" fill="#EDE7DA" stroke-width="1.2"/>
+                <circle cx="70" cy="64" r="14.5" fill="#2E4352" stroke-width="1.4"/>
+                <circle cx="70" cy="64" r="8" fill="#1E2E38" stroke="none"/>
+                <path d="M60.1 60.4 A10.5 10.5 0 0 1 73.6 54.1" fill="none" stroke="#BAC6CB" stroke-width="2.2"/>
+                <circle cx="77.4" cy="71.4" r="2" fill="#BAC6CB" stroke="none"/>
+                <!-- shelf shadow -->
+                <path d="M34 99 H106" fill="none" stroke-width="1" opacity=".3"/>
+              </g>
+            </svg>
+          </div>
+          <div class="body">
+            <h2 class="ttl" id="ttl-photo">Photo</h2>
+            <p class="desc">Canon 5D Mark II · Sony a6400. 가끔 들고 나가 찍고 직접 보정합니다.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 Cycling -->
+      <article class="comp comp--interest" style="grid-area: cycling" aria-labelledby="ttl-cycling">
+        <div class="in">
+          <div class="tag">
+            <span class="tag-l"><i class="mark mark--clay" aria-hidden="true"></i>INTERESTING · 02</span>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 160 112" style="max-width:210px" focusable="false">
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 106 H142" stroke="#26211C" stroke-width="1" opacity=".3"/>
+                <!-- wheels -->
+                <circle cx="40" cy="78" r="22" stroke="#26211C" stroke-width="2.4"/>
+                <circle cx="118" cy="78" r="22" stroke="#26211C" stroke-width="2.4"/>
+                <circle cx="40" cy="78" r="17" stroke="#96A5AC" stroke-width="2"/>
+                <circle cx="118" cy="78" r="17" stroke="#96A5AC" stroke-width="2"/>
+                <g stroke="#96A5AC" stroke-width="1" opacity=".85">
+                  <line x1="40" y1="61" x2="40" y2="95"/>
+                  <line x1="23" y1="78" x2="57" y2="78"/>
+                  <line x1="28" y1="66" x2="52" y2="90"/>
+                  <line x1="52" y1="66" x2="28" y2="90"/>
+                  <line x1="118" y1="61" x2="118" y2="95"/>
+                  <line x1="101" y1="78" x2="135" y2="78"/>
+                  <line x1="106" y1="66" x2="130" y2="90"/>
+                  <line x1="130" y1="66" x2="106" y2="90"/>
+                </g>
+                <circle cx="40" cy="78" r="3.2" fill="#26211C"/>
+                <circle cx="118" cy="78" r="3.2" fill="#26211C"/>
+                <!-- frame casing -->
+                <g stroke="#26211C" stroke-width="6.2">
+                  <line x1="40" y1="78" x2="74" y2="78"/>
+                  <line x1="74" y1="78" x2="64" y2="42"/>
+                  <line x1="40" y1="78" x2="64" y2="42"/>
+                  <line x1="64" y1="42" x2="104" y2="40"/>
+                  <line x1="104" y1="40" x2="74" y2="78"/>
+                  <line x1="104" y1="40" x2="118" y2="78"/>
+                </g>
+                <!-- frame colour -->
+                <g stroke-width="3.4">
+                  <line x1="40" y1="78" x2="74" y2="78" stroke="#758168"/>
+                  <line x1="74" y1="78" x2="64" y2="42" stroke="#758168"/>
+                  <line x1="40" y1="78" x2="64" y2="42" stroke="#758168"/>
+                  <line x1="64" y1="42" x2="104" y2="40" stroke="#758168"/>
+                  <line x1="104" y1="40" x2="74" y2="78" stroke="#758168"/>
+                  <line x1="104" y1="40" x2="118" y2="78" stroke="#96A5AC"/>
+                </g>
+                <!-- seat post + saddle (walnut) -->
+                <line x1="64" y1="42" x2="61" y2="35" stroke="#26211C" stroke-width="5"/>
+                <line x1="64" y1="42" x2="61" y2="35" stroke="#B7AD9B" stroke-width="2.4"/>
+                <path d="M49 36 Q61 31 73 36 L71 40 L51 40 Z" fill="#6C4D36" stroke="#26211C" stroke-width="1.6"/>
+                <!-- stem + handlebar tape (walnut) -->
+                <line x1="104" y1="40" x2="101" y2="29" stroke="#26211C" stroke-width="5"/>
+                <line x1="104" y1="40" x2="101" y2="29" stroke="#B7AD9B" stroke-width="2.4"/>
+                <path d="M89 30 H111 Q116 30 116 36" stroke="#26211C" stroke-width="5.2"/>
+                <path d="M89 30 H111 Q116 30 116 36" stroke="#6C4D36" stroke-width="2.6"/>
+                <path d="M89 30 Q85 31 85 36" stroke="#26211C" stroke-width="5.2"/>
+                <path d="M89 30 Q85 31 85 36" stroke="#6C4D36" stroke-width="2.6"/>
+                <!-- crank + pedal -->
+                <circle cx="74" cy="78" r="6.5" fill="#DFC99B" stroke="#26211C" stroke-width="1.5"/>
+                <line x1="74" y1="78" x2="86" y2="88" stroke="#26211C" stroke-width="1.8"/>
+                <line x1="80" y1="90" x2="93" y2="87" stroke="#26211C" stroke-width="3"/>
+              </g>
+            </svg>
+          </div>
+          <div class="body">
+            <h2 class="ttl" id="ttl-cycling">Cycling</h2>
+            <p class="desc">바람 맞으며 천천히, 오래.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 Music & Drums -->
+      <article class="comp comp--interest" style="grid-area: music" aria-labelledby="ttl-music">
+        <div class="in">
+          <div class="tag">
+            <span class="tag-l"><i class="mark mark--clay" aria-hidden="true"></i>INTERESTING · 03</span>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 130 128" style="max-width:148px" focusable="false">
+              <g stroke="#26211C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <!-- vinyl -->
+                <circle cx="46" cy="78" r="38" fill="#2B2723"/>
+                <g fill="none" stroke="#5C554C" stroke-width="1.1">
+                  <circle cx="46" cy="78" r="33"/>
+                  <circle cx="46" cy="78" r="28"/>
+                  <circle cx="46" cy="78" r="23"/>
+                  <circle cx="46" cy="78" r="18"/>
+                </g>
+                <!-- sheen -->
+                <path d="M17 62 A32 32 0 0 1 29 50" fill="none" stroke="#96A5AC" stroke-width="2.6"/>
+                <path d="M22 55 A30 30 0 0 1 31 47" fill="none" stroke="#F5F0E6" stroke-width="1.2" opacity=".75"/>
+                <path d="M68 99 A33 33 0 0 0 78 86" fill="none" stroke="#96A5AC" stroke-width="2" opacity=".65"/>
+                <!-- label -->
+                <circle cx="46" cy="78" r="14.5" fill="#F5EFE2" stroke-width="1.5"/>
+                <circle cx="46" cy="78" r="10.5" fill="none" stroke="#A65A42" stroke-width="2.6"/>
+                <circle cx="46" cy="78" r="2.6" fill="#26211C" stroke="none"/>
+                <!-- drumsticks -->
+                <g fill="none">
+                  <path d="M93 25 L124 112" stroke-width="5.6"/>
+                  <path d="M93 25 L124 112" stroke="#CCA96A" stroke-width="3"/>
+                  <path d="M104 21 L82 114" stroke-width="5.6"/>
+                  <path d="M104 21 L82 114" stroke="#CCA96A" stroke-width="3"/>
+                </g>
+                <circle cx="92" cy="21" r="4.6" fill="#DFC99B" stroke-width="1.5"/>
+                <circle cx="105" cy="17" r="4.6" fill="#DFC99B" stroke-width="1.5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="body">
+            <h2 class="ttl" id="ttl-music">Music &amp; Drums</h2>
+            <p class="desc">듣는 음악, 예전 직장인밴드에서 치던 드럼.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 Scent -->
+      <article class="comp comp--interest" style="grid-area: scent" aria-labelledby="ttl-scent">
+        <div class="in">
+          <div class="tag">
+            <span class="tag-l"><i class="mark mark--clay" aria-hidden="true"></i>INTERESTING · 04</span>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 90 132" style="max-width:106px" focusable="false">
+              <defs>
+                <linearGradient id="amberGlass" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#D39150"/>
+                  <stop offset=".45" stop-color="#B87333"/>
+                  <stop offset="1" stop-color="#96591F"/>
+                </linearGradient>
+              </defs>
+              <g stroke="#26211C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <!-- walnut dropper bulb -->
+                <path d="M37 25 C35 12 42 5 45 5 C48 5 55 12 53 25 Z" fill="#6C4D36"/>
+                <path d="M41 22 C40.5 15 42.5 10 45 8.5" fill="none" stroke="#A0795A" stroke-width="1.1"/>
+                <!-- ribbed collar -->
+                <rect x="31" y="24" width="28" height="10" rx="2" fill="#6C4D36"/>
+                <g fill="none" stroke="#A0795A" stroke-width="1">
+                  <line x1="37" y1="25" x2="37" y2="33"/>
+                  <line x1="45" y1="25" x2="45" y2="33"/>
+                  <line x1="53" y1="25" x2="53" y2="33"/>
+                </g>
+                <!-- glass neck -->
+                <rect x="36" y="34" width="18" height="12" fill="#B87333"/>
+                <!-- amber glass body -->
+                <path d="M36 46 C36 53 24 54 24 64 L24 110 Q24 121 35 121 H55 Q66 121 66 110 L66 64 C66 54 54 53 54 46 Z" fill="url(#amberGlass)"/>
+                <!-- glass highlights -->
+                <path d="M29.5 66 C29.5 60 33 57.5 37 56.5" fill="none" stroke="#E6B67C" stroke-width="1.7"/>
+                <path d="M29.5 72 V106" fill="none" stroke="#E6B67C" stroke-width="2.2" opacity=".55"/>
+                <path d="M61 68 V110" fill="none" stroke="#7A4517" stroke-width="1.4" opacity=".7"/>
+                <!-- pipette -->
+                <line x1="45" y1="46" x2="45" y2="108" stroke="#5E3714" stroke-width="1.6"/>
+                <circle cx="45" cy="111" r="2.6" fill="#5E3714" stroke="none"/>
+                <!-- cream label -->
+                <rect x="31" y="78" width="28" height="24" rx="1" fill="#F5EFE2" stroke-width="1.4"/>
+                <line x1="36" y1="85" x2="54" y2="85" stroke-width="1.1"/>
+                <line x1="36" y1="90" x2="50" y2="90" stroke-width="1.1"/>
+                <circle cx="37.6" cy="96" r="1.7" fill="#758168" stroke="none"/>
+                <line x1="42" y1="96" x2="53" y2="96" stroke-width="1.1"/>
+              </g>
+            </svg>
+          </div>
+          <div class="body">
+            <h2 class="ttl" id="ttl-scent">Scent</h2>
+            <p class="desc">자연향 룸스프레이 직접&nbsp;조향.</p>
+          </div>
+        </div>
+      </article>
+
+    </main>
   </div>
-</footer>
+
+  <footer class="colophon">
+    <span>novabossa.co.kr</span>
+    <span class="copyright">© NOVABOSSA — 박형준 · Marco Park</span>
+  </footer>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
