@@ -8,6 +8,8 @@
 ## 구성
 
 - `index.html` — 페이지 전체가 들어 있는 단일 파일입니다. 스타일과 동작도 이 파일 안에 있습니다. (외부 의존: Pretendard 웹폰트 CDN 하나)
+- `scent.html` — 「Essenza di Marco · 향 노트」 페이지. 스타일은 `index.html`과 같은 팔레트·폰트 토큰을 씁니다.
+- `assets/` — `scent.html`에 쓰는 최적화 이미지(레시피 그림, 4711 사진).
 - `.nojekyll` — GitHub Pages에서 Jekyll 처리를 건너뛰게 하는 빈 파일입니다.
 - `CNAME` — GitHub Pages 커스텀 도메인(`novabossa.co.kr`) 한 줄이 든 파일입니다.
 
