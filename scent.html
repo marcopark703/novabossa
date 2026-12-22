@@ -6,13 +6,17 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#F5F0E6">
 <title>Essenza di Marco · 향 노트 — NOvaBOssA</title>
-<meta name="description" content="직접 섞어 만든 천연 보태니컬 미스트 Essenza di Marco. 조향 노트와 레시피 그림, 그리고 그 향의 이야기.">
+<meta name="description" content="시판 탈취제의 인공향이 머리아파 직접 만들어 쓰는 천연 보태니컬 미스트 Essenza di Marco. 짧은 소개와 레시피 그림.">
 <meta property="og:title" content="Essenza di Marco · 향 노트 — NOvaBOssA">
-<meta property="og:description" content="직접 섞어 만든 천연 보태니컬 미스트 Essenza di Marco의 조향 노트">
+<meta property="og:description" content="서늘한 숲의 숨결, 직접 만들어 쓰는 천연 보태니컬 미스트 Essenza di Marco">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://novabossa.co.kr/scent.html">
-<meta property="og:image" content="https://novabossa.co.kr/assets/essenza-di-marco-recipe.jpg">
+<meta property="og:image" content="https://novabossa.co.kr/assets/essenza-di-marco-bottle.jpg">
+<meta property="og:image:width" content="864">
+<meta property="og:image:height" content="1152">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Essenza di Marco · 향 노트 — NOvaBOssA">
+<meta name="twitter:image" content="https://novabossa.co.kr/assets/essenza-di-marco-bottle.jpg">
 <link rel="canonical" href="https://novabossa.co.kr/scent.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2326211C'/%3E%3Ccircle cx='47' cy='17' r='6' fill='%23758168'/%3E%3Cpath d='M14 49V15h7.5L38 39V15h7v34h-7.5L21 25v24z' fill='%23F5F0E6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -22,21 +26,12 @@
     color-scheme: only light;
     --paper: #F5F0E6;
     --paper-2: #EAE2D2;
-    --paper-hover: #EFE8D6;
     --ink: #26211C;
     --muted: #6A6255;
     --hair: rgba(38, 33, 28, 0.28);
     --olive: #758168;
     --olive-deep: #4C5840;
-    --olive-light: #A7B09B;
-    --mustard: #CCA96A;
-    --mustard-light: #DFC99B;
-    --slate: #96A5AC;
-    --walnut: #6C4D36;
-    --amber: #B87333;
     --clay: #A65A42;
-    --blue: #8195A0;
-    --pad: clamp(16px, 2.1vw, 26px);
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -145,7 +140,6 @@
   .tag-l { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
   .mark { width: 6px; height: 6px; border-radius: 50%; flex: none; }
   .mark--clay { background: var(--clay); }
-  .mark--olive { background: var(--olive); }
 
   /* ── Title ────────────────────────────────── */
   .head { padding-top: clamp(14px, 2vw, 20px); }
@@ -166,10 +160,32 @@
     letter-spacing: -0.018em;
     color: var(--muted);
   }
-  .head-rule {
-    height: 2px;
-    margin: clamp(20px, 3vw, 32px) 0 0;
-    background: var(--ink);
+
+  /* ── Hero photo ───────────────────────────── */
+  .hero-photo {
+    margin: clamp(20px, 3vw, 32px) auto 0;
+    max-width: 620px;
+  }
+  .hero-photo a, .hero a {
+    display: block;
+    border: 1.5px solid var(--ink);
+    background: var(--paper-2);
+    padding: clamp(5px, 0.9vw, 9px);
+    cursor: zoom-in;
+  }
+  .hero-photo img, .hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: opacity 0.2s ease;
+  }
+  .hero-photo a:hover img, .hero a:hover img { opacity: 0.94; }
+  .hint {
+    margin: 10px 0 0;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--muted);
   }
 
   /* ── Sections ─────────────────────────────── */
@@ -208,57 +224,32 @@
 
   p { margin: 0 0 1em; max-width: 34em; }
   p:last-child { margin-bottom: 0; }
-  .lead { font-size: clamp(1.02rem, 1.6vw, 1.1rem); }
+  .lead { font-size: clamp(1.04rem, 1.7vw, 1.14rem); line-height: 1.85; }
 
-  /* ── Hero visual (Essenza di Marco) ───────── */
+  /* ── Blog link ────────────────────────────── */
+  .blog-row { margin-top: clamp(18px, 2.6vw, 26px); }
+  .blog-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    padding: 10px 18px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+  .blog-link:hover { background: var(--ink); color: var(--paper); }
+  .blog-link .arr { transform: translateY(-0.06em); }
+
+  /* ── Recipe figure ────────────────────────── */
   .hero {
     margin: 0;
-    max-width: 600px;
+    max-width: 560px;
     margin-inline: auto;
-  }
-  .hero a {
-    display: block;
-    border: 1.5px solid var(--ink);
-    background: var(--paper-2);
-    padding: clamp(5px, 0.9vw, 9px);
-    cursor: zoom-in;
-  }
-  .hero img {
-    display: block;
-    width: 100%;
-    height: auto;
-    transition: opacity 0.2s ease;
-  }
-  .hero a:hover img { opacity: 0.94; }
-  .hint {
-    margin: 10px 0 0;
-    text-align: center;
-    font-size: 12.5px;
-    line-height: 1.5;
-    color: var(--muted);
-  }
-
-  /* 향 병 사진이 준비되면 히어로 자리에 얹을 사진 틀 */
-  .hero-photo {
-    max-width: 600px;
-    margin: 0 auto clamp(18px, 2.6vw, 26px);
-    border: 1.5px solid var(--ink);
-    background: var(--paper-2);
-    padding: clamp(5px, 0.9vw, 9px);
-  }
-  .hero-photo img { display: block; width: 100%; height: auto; }
-
-  /* ── Story 1: quote ───────────────────────── */
-  .quote {
-    margin: clamp(14px, 2.2vw, 22px) 0 clamp(14px, 2.2vw, 22px);
-    padding: 2px 0 2px clamp(14px, 2vw, 20px);
-    border-left: 3px solid var(--olive-deep);
-    font-size: clamp(1.25rem, 3.6vw, 1.7rem);
-    font-weight: 700;
-    line-height: 1.45;
-    letter-spacing: -0.028em;
-    color: var(--ink);
-    word-break: keep-all;
   }
 
   /* ── Side note: 4711 ──────────────────────── */
@@ -266,23 +257,20 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(14px, 2.4vw, 24px);
-    align-items: start;
+    align-items: center;
   }
   @media (min-width: 760px) {
-    .aside { grid-template-columns: 190px minmax(0, 1fr); }
+    .aside { grid-template-columns: 150px minmax(0, 1fr); }
   }
   .thumb {
-    max-width: 190px;
+    margin: 0;
+    max-width: 150px;
     border: 1.5px solid var(--ink);
     background: var(--paper-2);
     padding: 4px;
   }
   .thumb img { display: block; width: 100%; height: auto; }
-  @media (max-width: 759px) {
-    .thumb { max-width: 150px; }
-  }
   .aside .copy p { max-width: 32em; font-size: 0.96rem; }
-  .aside .copy p:first-child { margin-top: 0; }
 
   /* ── Lightbox ─────────────────────────────── */
   .lb {
@@ -377,48 +365,41 @@
           <span>Essenza di Marco</span>
         </div>
         <h1 class="title">Essenza di Marco</h1>
-        <p class="sub">직접 섞어 만든 천연 보태니컬 미스트 — 나만의 조향 레시피</p>
-        <div class="head-rule" aria-hidden="true"></div>
+        <p class="sub">서늘한 숲의 숨결, 직접 만들어 쓰는 천연 보태니컬 미스트</p>
       </header>
 
-      <!-- HERO: Essenza di Marco 메인 비주얼.
-           병 사진이 준비되면 아래 figure.recipe 대신(또는 위에) 이 틀에 얹는다:
-           <figure class="hero-photo"><img src="./assets/essenza-di-marco-bottle.jpg" alt="Essenza di Marco 병"></figure> -->
-      <section class="sec" aria-label="Essenza di Marco 레시피 그림">
-        <figure class="hero">
-          <a href="./assets/essenza-di-marco-recipe.jpg" data-lightbox aria-label="Essenza di Marco 레시피 그림 크게 보기">
-            <img src="./assets/essenza-di-marco-recipe.jpg" alt="Essenza di Marco 보태니컬 미스트 레시피 그림" width="900" height="1612">
-          </a>
-          <figcaption class="hint">그림을 누르면 크게 볼 수 있다.</figcaption>
-        </figure>
+      <figure class="hero-photo">
+        <a href="./assets/essenza-di-marco-bottle.jpg" data-lightbox aria-label="Essenza di Marco 병 사진 크게 보기">
+          <img src="./assets/essenza-di-marco-bottle.jpg" alt="Essenza di Marco 천연 보태니컬 미스트 병" width="864" height="1152" fetchpriority="high">
+        </a>
+        <figcaption class="hint">사진을 누르면 크게 볼 수 있다.</figcaption>
+      </figure>
+
+      <section class="sec" aria-label="소개">
+        <p class="lead">시판 탈취제의 인공향이 머리아파 직접 만들어 쓰는 룸스프레이. 자기 전에 베개에 뿌려 두고 누우면, 그늘진 나무숲 속 풀밭 같은 느낌이다.</p>
+        <p class="lead">지속력은 짧지만 순간 기분 전환용으로 꽤 괜찮다. 이런 결을 좋아한다면 아래 레시피로 한번 만들어 써 보셔도 좋다.</p>
+        <div class="blog-row">
+          <a class="blog-link" href="https://tokkico.tistory.com/53" target="_blank" rel="noopener">블로그에서 원문 보기 <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
       </section>
 
       <section class="sec" aria-labelledby="s1">
         <div class="sec-head">
           <span class="num" aria-hidden="true">01</span>
-          <h2 id="s1">외숙모의 한줄 평</h2>
+          <h2 id="s1">그림으로 보는 레시피</h2>
         </div>
-
-        <p>음식점을 하셔서 코가 유독 예민한 외숙모가 Essenza di Marco를 맡아 보시더니 한마디 하셨다.</p>
-        <blockquote class="quote">“향 괜찮다. 한약 냄새도 나네?”</blockquote>
-        <p>샐러리 씨드 팅크처와 패출리가 만드는 따뜻하고 씁쓸한 허브·뿌리 결을 단번에 짚으신 거다.</p>
+        <figure class="hero">
+          <a href="./assets/essenza-di-marco-recipe.jpg" data-lightbox aria-label="Essenza di Marco 레시피 그림 크게 보기">
+            <img src="./assets/essenza-di-marco-recipe.jpg" alt="Essenza di Marco 보태니컬 미스트 레시피 그림" width="900" height="1612" loading="lazy">
+          </a>
+          <figcaption class="hint">그림을 누르면 크게 볼 수 있다.</figcaption>
+        </figure>
       </section>
 
       <section class="sec" aria-labelledby="s2">
         <div class="sec-head">
           <span class="num" aria-hidden="true">02</span>
-          <h2 id="s2">어떤 향인가</h2>
-        </div>
-
-        <p>베르가못으로 문을 열고, 프랑킨센스 세라타가 가운데를 잡는다. 바닥은 샌달우드와 샐러리 씨드 팅크처가 받치고, 여기에 베티버와 패출리를 더해 뿌리 쪽을 두껍게 잡았다.</p>
-        <p>알코올에 향을 풀고 정제수를 더해 가볍게 섞는다. 어두운 유리병에 담아, 그늘에 두고 2주 넘게 숙성시켜 쓴다.</p>
-        <p>정확한 배합은 위 그림에 정리해 두었다. 레시피는 아직 손보는 중이다.</p>
-      </section>
-
-      <section class="sec" aria-labelledby="s3">
-        <div class="sec-head">
-          <span class="num" aria-hidden="true">03</span>
-          <h2 id="s3">비슷한 결을 찾아서 <span class="aside-note">— 여담</span></h2>
+          <h2 id="s2">비슷한 결을 찾아서 <span class="aside-note">— 여담</span></h2>
         </div>
 
         <div class="aside">
@@ -427,8 +408,7 @@
           </figure>
 
           <div class="copy">
-            <p>친구가 독일 뮐러(Müller)에서 사다 준 4711 Acqua Colonia — Yuzu &amp; Cedarwood. 상큼한 유자에 시더우드가 받쳐 주는 괜찮은 향이었지만, 기대했던 우디함은 조금 가벼웠다.</p>
-            <p>여기에 패출리, 베티버를 베이스로 더하고 샐러리 씨드 팅크처를 살짝 얹어 봤더니, Essenza di Marco와 거의 똑같은 결이 나왔다.</p>
+            <p>독일 뮐러에서 친구가 사 온 4711 유자 &amp; 시더우드에 패출리·베티버·샐러리 씨드 팅크처를 더해 봤더니, 이 향과 거의 같은 결이 나왔다.</p>
           </div>
         </div>
       </section>
@@ -441,19 +421,25 @@
   </footer>
 </div>
 
-<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="레시피 그림 크게 보기" hidden>
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
   <button type="button" class="lb-close" aria-label="닫기">×</button>
-  <img src="./assets/essenza-di-marco-recipe.jpg" alt="Essenza di Marco 보태니컬 미스트 레시피 그림">
+  <img src="./assets/essenza-di-marco-bottle.jpg" alt="" id="lightbox-img">
 </div>
 
 <script>
 (function () {
   var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
   var closeBtn = lb.querySelector('.lb-close');
   var links = document.querySelectorAll('[data-lightbox]');
 
   function open(e) {
     if (e) e.preventDefault();
+    var link = e.currentTarget;
+    var src = link.getAttribute('href');
+    var img = link.querySelector('img');
+    if (src) lbImg.src = src;
+    lbImg.alt = img ? img.alt : '';
     lb.hidden = false;
     lb.classList.add('is-on');
     document.body.style.overflow = 'hidden';
