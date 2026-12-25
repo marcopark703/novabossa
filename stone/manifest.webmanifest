@@ -1,0 +1,14 @@
+{
+  "name": "STONE Manager",
+  "short_name": "STONE",
+  "description": "팬택 스카이 스톤(SL-100) 무선 스피커 · 무드등 컨트롤러",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F1E8",
+  "theme_color": "#F5F1E8",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

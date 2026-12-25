@@ -1,0 +1,1352 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F1E8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>STONE Manager — SL-100</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F5F1E8;
+    --paper-2: #EDE7DA;
+    --card: #FAF7F0;
+    --ink: #26211C;
+    --muted: #6E6558;
+    --hair: rgba(38, 33, 28, 0.16);
+    --hair-strong: rgba(38, 33, 28, 0.34);
+    --sage: #758168;
+    --sage-soft: rgba(117, 129, 104, 0.16);
+    --brass: #C29B56;
+    --brass-deep: #8C6B32;
+    --brass-grad: radial-gradient(circle at 35% 30%, #E7CA88 0%, #C29B56 58%, #8F6D34 100%);
+    --lamp: #F5B257;
+    --lamp-rgb: 245, 178, 87;
+    --ok: #5B7A5E;
+    --warn: #B87333;
+    --bad: #A94B43;
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); }
+  body {
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-height: 100dvh;
+    padding: max(18px, env(safe-area-inset-top)) 16px max(34px, env(safe-area-inset-bottom));
+    background:
+      radial-gradient(circle at 50% 0%, rgba(var(--lamp-rgb), 0.11), transparent 48%),
+      var(--paper);
+    transition: background 0.45s ease;
+  }
+  html.is-overlay, html.is-overlay body { overflow: hidden !important; overscroll-behavior: none; }
+
+  .shell {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 2px 12px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .brand { min-width: 0; }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.1;
+  }
+  .brand-sub {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(38, 33, 28, 0.28);
+    display: inline-block;
+    flex: none;
+  }
+  .dot.ok { background: var(--ok); box-shadow: 0 0 0 3px rgba(91,122,94,.2); }
+  .dot.busy { background: var(--brass); animation: pulse 1s infinite alternate; }
+  @keyframes pulse { from { opacity: .45; } to { opacity: 1; } }
+
+  .top-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+  .pill-btn {
+    appearance: none;
+    border: 1px solid var(--hair-strong);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 999px;
+    height: 38px;
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background .18s ease, border-color .18s ease, transform .14s ease;
+  }
+  .pill-btn:hover:not(:disabled) { background: #FFFDF8; border-color: var(--ink); }
+  .pill-btn:active:not(:disabled) { transform: scale(.97); }
+  .pill-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .pill-btn.connected { border-color: var(--ok); color: #365038; background: rgba(91,122,94,.1); }
+
+  .power-btn {
+    appearance: none;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: 1.5px solid var(--hair-strong);
+    background: var(--card);
+    color: var(--muted);
+    cursor: pointer;
+    display: grid; place-items: center;
+    transition: all .2s ease;
+  }
+  .power-btn.on {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #F6E2B0;
+    box-shadow: 0 4px 12px rgba(38, 33, 28, 0.22);
+  }
+  .power-btn svg { width: 18px; height: 18px; }
+
+  .bat-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    border: 1px solid var(--hair);
+    background: rgba(255,255,255,.45);
+    border-radius: 999px;
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+
+  /* Toast / Status Notice */
+  .notice {
+    display: none;
+    font-size: 12.5px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--hair);
+    background: var(--card);
+    color: var(--ink);
+  }
+  .notice.show { display: block; }
+  .notice.warn { border-color: rgba(184,115,51,.45); background: #FAF1E4; color: #6E441A; }
+  .notice.bad { border-color: rgba(169,75,67,.45); background: #F9EAE8; color: #7B2D26; }
+
+  /* Main Responsive Grid */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 820px) {
+    .main-grid {
+      grid-template-columns: minmax(330px, 1.02fr) minmax(360px, 1.15fr);
+      align-items: start;
+      gap: 20px;
+    }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--hair);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .card-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Color Wheel + Real SL-100 Centerpiece */
+  .wheel-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px 18px;
+    gap: 14px;
+  }
+  .wheel-wrap {
+    position: relative;
+    width: min(300px, 76vw);
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+    touch-action: none;
+    user-select: none;
+  }
+  .wheel-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 50%;
+    cursor: crosshair;
+  }
+  .wheel-inner {
+    position: absolute;
+    width: 68%;
+    height: 68%;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(var(--lamp-rgb), 0.36) 0%, rgba(var(--lamp-rgb), 0.08) 54%, transparent 74%),
+      var(--paper);
+    border: 1px solid var(--hair);
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    transition: background .25s ease, opacity .25s ease;
+  }
+  .wheel-inner.off { opacity: 0.48; filter: grayscale(0.6); }
+  .stone-svg {
+    width: 66%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 8px 14px rgba(var(--lamp-rgb), 0.28));
+    transition: filter .25s ease;
+  }
+  .wheel-thumb {
+    position: absolute;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--lamp);
+    border: 3px solid #FFFDF9;
+    box-shadow: 0 2px 10px rgba(38, 33, 28, 0.32), 0 0 0 1px rgba(38, 33, 28, 0.22);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition: box-shadow .18s ease;
+  }
+  .wheel-caption {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+    padding: 0 4px;
+  }
+  .color-readout {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .swatch {
+    width: 13px; height: 13px; border-radius: 50%;
+    background: var(--lamp);
+    border: 1px solid rgba(38,33,28,.25);
+  }
+
+  /* Quick Swatches */
+  .swatches {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .sw-btn {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(38,33,28,.2);
+    cursor: pointer;
+    padding: 0;
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .sw-btn:hover { transform: scale(1.1); border-color: var(--ink); }
+
+  /* Right column stack */
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+
+  /* Mode chips */
+  .mode-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+  }
+  @media (max-width: 400px) {
+    .mode-row { grid-template-columns: repeat(3, 1fr); }
+  }
+  .mode-btn {
+    appearance: none;
+    border: 1px solid var(--hair);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 11px 6px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .16s ease;
+    text-align: center;
+  }
+  .mode-btn:hover { border-color: var(--hair-strong); background: #FFFDF8; }
+  .mode-btn[aria-pressed="true"] {
+    background: var(--sage-soft);
+    border-color: var(--sage);
+    color: #36412D;
+    box-shadow: inset 0 0 0 1px rgba(117,129,104,.22);
+  }
+
+  /* Brass Sliders */
+  .slider-group { display: flex; flex-direction: column; gap: 16px; }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .slider-val {
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  input[type="range"].brass {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--paper-2);
+    border: 1px solid var(--hair);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"].brass::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--brass-grad);
+    border: 1.5px solid rgba(38, 33, 28, 0.35);
+    box-shadow: 0 2px 6px rgba(38, 33, 28, 0.22);
+    cursor: pointer;
+  }
+  input[type="range"].brass::-moz-range-thumb {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--brass-grad);
+    border: 1.5px solid rgba(38, 33, 28, 0.35);
+    box-shadow: 0 2px 6px rgba(38, 33, 28, 0.22);
+    cursor: pointer;
+  }
+
+  /* Sleep & Sunrise Duo Cards */
+  .duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 440px) {
+    .duo { grid-template-columns: 1fr; }
+  }
+  .ritual-card {
+    background: var(--paper);
+    border: 1px solid var(--hair);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ritual-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ritual-name { font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .ritual-desc { font-size: 11.5px; color: var(--muted); line-height: 1.45; margin: 0; }
+  .chip-row { display: flex; gap: 5px; flex-wrap: wrap; }
+  .chip {
+    appearance: none;
+    border: 1px solid var(--hair);
+    background: var(--card);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 5px 9px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .chip[aria-pressed="true"] {
+    border-color: var(--brass-deep);
+    background: rgba(194,155,86,.18);
+    color: var(--ink);
+  }
+  .time-input {
+    appearance: none;
+    border: 1px solid var(--hair-strong);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 6px 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .action-sm {
+    appearance: none;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: auto;
+  }
+  .action-sm.alt {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--hair-strong);
+  }
+  .action-sm:active { transform: scale(.98); }
+
+  /* Collapsible Extras (1차안) */
+  details.extras {
+    background: var(--card);
+    border: 1px solid var(--hair);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  details.extras summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 15px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.extras summary::-webkit-details-marker { display: none; }
+  details.extras summary::after {
+    content: "＋";
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  details.extras[open] summary::after { content: "－"; }
+  .extras-body {
+    border-top: 1px solid var(--hair);
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .extra-block h3 {
+    margin: 0 0 8px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .btn-wrap { display: flex; gap: 7px; flex-wrap: wrap; }
+  .soft-btn {
+    appearance: none;
+    border: 1px solid var(--hair);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 11px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .soft-btn:hover { border-color: var(--hair-strong); background: #FFFDF8; }
+  .soft-btn.danger { color: var(--bad); border-color: rgba(169,75,67,.35); }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 8px;
+  }
+  .info-tile {
+    background: var(--paper);
+    border: 1px solid var(--hair);
+    border-radius: 12px;
+    padding: 9px 11px;
+  }
+  .info-k { font-size: 10.5px; color: var(--muted); letter-spacing: .06em; }
+  .info-v { font-size: 13px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  pre.log {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #1C1916;
+    color: #E5DED0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    max-height: 160px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  .foot {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    padding: 4px 0 2px;
+  }
+  .foot b { color: var(--ink); letter-spacing: .08em; }
+
+  /* Fullscreen Night Overlay (Sleep Dimming / Sunrise Wake) */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: #0D0A08;
+    color: #F2E4CE;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 32px 20px;
+    text-align: center;
+    transition: background 1.2s ease;
+  }
+  .overlay.show { display: flex; }
+  .overlay-clock {
+    font-size: clamp(3rem, 12vw, 5.4rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .overlay-meta { font-size: 14px; color: rgba(242,228,206,.75); }
+  .overlay-lamp {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,175,90,.85) 0%, rgba(255,110,45,.2) 55%, transparent 75%);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .overlay-exit {
+    appearance: none;
+    border: 1px solid rgba(242,228,206,.35);
+    background: rgba(255,255,255,.06);
+    color: #F2E4CE;
+    border-radius: 999px;
+    padding: 11px 22px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <h1>STONE</h1>
+      <div class="brand-sub">
+        <span class="dot" id="connDot"></span>
+        <span id="connLabel">연결 안 됨</span>
+        <span class="bat-badge" id="phoneBat" hidden>📱 --%</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="pill-btn" id="btnConnect" type="button">연결하기</button>
+      <button class="power-btn on" id="btnPower" type="button" aria-label="무드등 전원" title="무드등 전원 ON/OFF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 3v8"/>
+          <path d="M6.8 6.8a8 8 0 1 0 10.4 0"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="notice" id="notice"></div>
+
+  <!-- Main Grid -->
+  <main class="main-grid">
+    <!-- Left: Color Wheel + Real SL-100 -->
+    <section class="card wheel-card" aria-label="컬러 휠">
+      <div class="wheel-wrap" id="wheelWrap">
+        <canvas class="wheel-canvas" id="wheelCanvas" width="360" height="360"></canvas>
+        <div class="wheel-inner" id="wheelInner">
+          <svg class="stone-svg" viewBox="0 0 120 120" focusable="false">
+            <defs>
+              <linearGradient id="stKnob" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#E6C987"/>
+                <stop offset="55%" stop-color="#C09A53"/>
+                <stop offset="100%" stop-color="#8C6B32"/>
+              </linearGradient>
+            </defs>
+            <g stroke="#26211C" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="16,80 56,102 104,80 64,60" fill="#26211C" stroke="none" opacity=".1"/>
+              <polygon points="20,44 58,64 58,96 20,76" fill="#EFE8D8" stroke-width="1.5"/>
+              <polygon points="58,64 100,44 100,76 58,96" fill="#DFD5C0" stroke-width="1.5"/>
+              <polygon id="stCollarL" points="20,37 58,57 58,64 20,44" fill="#F5B257" fill-opacity=".86" stroke-width="1.25"/>
+              <polygon id="stCollarR" points="58,57 100,37 100,44 58,64" fill="#D99440" fill-opacity=".88" stroke-width="1.25"/>
+              <polygon id="stTop" points="20,37 62,17 100,37 58,57" fill="#F7C983" fill-opacity=".9" stroke-width="1.5"/>
+              <ellipse cx="60" cy="37" rx="22" ry="11.2" fill="#EFE8D8" stroke="#26211C" stroke-width="1.35"/>
+              <ellipse cx="60" cy="36.3" rx="19.5" ry="9.7" fill="#E6DDCA" stroke="#9C927E" stroke-width=".75"/>
+              <circle cx="39" cy="63" r="1.4" fill="#26211C" stroke="none"/>
+              <ellipse cx="39" cy="76.5" rx="8.8" ry="10.2" fill="url(#stKnob)" stroke-width="1.5"/>
+              <line x1="35.5" y1="68.5" x2="42.5" y2="84.5" stroke="#5A431C" stroke-width="1.35" opacity=".7"/>
+              <g fill="#26211C" stroke="none" opacity=".55">
+                <circle cx="66" cy="66" r="1"/><circle cx="72" cy="63" r="1"/><circle cx="78" cy="60" r="1"/><circle cx="84" cy="57" r="1"/><circle cx="90" cy="54" r="1"/>
+                <circle cx="66" cy="72" r="1"/><circle cx="72" cy="69" r="1"/><circle cx="78" cy="66" r="1"/><circle cx="84" cy="63" r="1"/><circle cx="90" cy="60" r="1"/>
+                <circle cx="66" cy="78" r="1"/><circle cx="72" cy="75" r="1"/><circle cx="78" cy="72" r="1"/><circle cx="84" cy="69" r="1"/><circle cx="90" cy="66" r="1"/>
+                <circle cx="66" cy="84" r="1"/><circle cx="72" cy="81" r="1"/><circle cx="78" cy="78" r="1"/><circle cx="84" cy="75" r="1"/><circle cx="90" cy="72" r="1"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="wheel-thumb" id="wheelThumb"></div>
+      </div>
+
+      <div class="swatches" aria-label="추천 색상">
+        <button class="sw-btn" type="button" data-rgb="255,190,115" style="background:#FFBE73" title="따뜻한 호박"></button>
+        <button class="sw-btn" type="button" data-rgb="255,232,200" style="background:#FFE8C8" title="웜화이트"></button>
+        <button class="sw-btn" type="button" data-rgb="240,126,104" style="background:#F07E68" title="석양 코랄"></button>
+        <button class="sw-btn" type="button" data-rgb="126,192,168" style="background:#7EC0A8" title="세이지 민트"></button>
+        <button class="sw-btn" type="button" data-rgb="118,162,238" style="background:#76A2EE" title="밤하늘 블루"></button>
+        <button class="sw-btn" type="button" data-rgb="178,142,226" style="background:#B28EE2" title="라벤더"></button>
+      </div>
+
+      <div class="wheel-caption">
+        <span>휠을 드래그하면 단색 RGB가 바로 바뀌어요</span>
+        <span class="color-readout"><span class="swatch"></span><span id="hexOut">#F5B257</span></span>
+      </div>
+    </section>
+
+    <!-- Right: Modes, Sliders, Sleep/Sunrise -->
+    <section class="stack">
+      <div class="card">
+        <div class="card-title"><span>내장 조명 패턴</span><span id="modeHint">캔들</span></div>
+        <div class="mode-row" id="modeRow" role="group" aria-label="조명 패턴">
+          <button class="mode-btn" type="button" data-mode="1" aria-pressed="false">단색</button>
+          <button class="mode-btn" type="button" data-mode="2" aria-pressed="true">캔들</button>
+          <button class="mode-btn" type="button" data-mode="3" aria-pressed="false">오로라</button>
+          <button class="mode-btn" type="button" data-mode="4" aria-pressed="false">파도</button>
+          <button class="mode-btn" type="button" data-mode="5" aria-pressed="false">반딧불</button>
+        </div>
+      </div>
+
+      <div class="card slider-group">
+        <div>
+          <div class="slider-head">
+            <label for="rngBright">밝기</label>
+            <span class="slider-val" id="valBright">80%</span>
+          </div>
+          <input class="brass" id="rngBright" type="range" min="1" max="100" value="80">
+        </div>
+        <div>
+          <div class="slider-head">
+            <label for="rngVol">스톤 볼륨</label>
+            <span class="slider-val" id="valVol">15 / 30</span>
+          </div>
+          <input class="brass" id="rngVol" type="range" min="0" max="30" value="15">
+        </div>
+      </div>
+
+      <div class="duo">
+        <div class="ritual-card">
+          <div class="ritual-top">
+            <span class="ritual-name">🌙 수면 디밍</span>
+          </div>
+          <p class="ritual-desc">호박빛 → 딥레드 → 꺼짐으로 서서히 어두워져요.</p>
+          <div class="chip-row" id="sleepChips">
+            <button class="chip" type="button" data-min="15" aria-pressed="false">15분</button>
+            <button class="chip" type="button" data-min="30" aria-pressed="true">30분</button>
+            <button class="chip" type="button" data-min="45" aria-pressed="false">45분</button>
+            <button class="chip" type="button" data-min="60" aria-pressed="false">60분</button>
+          </div>
+          <button class="action-sm" id="btnSleepStart" type="button">수면 디밍 시작</button>
+        </div>
+
+        <div class="ritual-card">
+          <div class="ritual-top">
+            <span class="ritual-name">🌅 일출 기상</span>
+            <input class="time-input" id="wakeTime" type="time" value="07:00" aria-label="기상 시각">
+          </div>
+          <p class="ritual-desc">기상 10분 전부터 램프가 밝아지고 잔잔한 기상음이 울려요.</p>
+          <div class="chip-row" id="wakeChips">
+            <button class="chip" type="button" data-ramp="5" aria-pressed="false">5분 전</button>
+            <button class="chip" type="button" data-ramp="10" aria-pressed="true">10분 전</button>
+            <button class="chip" type="button" data-ramp="15" aria-pressed="false">15분 전</button>
+          </div>
+          <button class="action-sm alt" id="btnWakeStart" type="button">거치대 대기 켜기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Collapsible Extras (1차안) -->
+  <details class="extras" id="extrasPanel">
+    <summary>기타 효과 · 기기 정보</summary>
+    <div class="extras-body">
+      <div class="extra-block">
+        <h3>웰컴 라이팅</h3>
+        <div class="btn-wrap">
+          <button class="soft-btn" type="button" data-welcome="1">네온사인</button>
+          <button class="soft-btn" type="button" data-welcome="2">반딧불</button>
+          <button class="soft-btn" type="button" data-welcome="3">스타카</button>
+        </div>
+      </div>
+
+      <div class="extra-block">
+        <h3>알람 라이팅 7색</h3>
+        <div class="btn-wrap">
+          <button class="soft-btn" type="button" data-alert="1">기본</button>
+          <button class="soft-btn" type="button" data-alert="2">레드</button>
+          <button class="soft-btn" type="button" data-alert="3">옐로우</button>
+          <button class="soft-btn" type="button" data-alert="4">그린</button>
+          <button class="soft-btn" type="button" data-alert="5">블루</button>
+          <button class="soft-btn" type="button" data-alert="6">퍼플</button>
+          <button class="soft-btn" type="button" data-alert="7">레인보우</button>
+        </div>
+      </div>
+
+      <div class="extra-block">
+        <h3>기기 상태</h3>
+        <div class="info-grid">
+          <div class="info-tile"><div class="info-k">기기 이름</div><div class="info-v" id="infoName">-</div></div>
+          <div class="info-tile"><div class="info-k">펌웨어</div><div class="info-v" id="infoFw">-</div></div>
+          <div class="info-tile"><div class="info-k">신호(RSSI)</div><div class="info-v" id="infoRssi">-</div></div>
+          <div class="info-tile"><div class="info-k">스톤 전원/DC</div><div class="info-v" id="infoDc">-</div></div>
+          <div class="info-tile"><div class="info-k">스톤 배터리*</div><div class="info-v" id="infoStoneBat">-</div></div>
+          <div class="info-tile"><div class="info-k">내 폰 배터리</div><div class="info-v" id="infoPhoneBat">-</div></div>
+        </div>
+        <div style="margin-top:8px;font-size:11px;color:var(--muted);">* 스톤은 상시 전원 연결 시 배터리 수치가 고정값일 수 있어요.</div>
+        <div class="btn-wrap" style="margin-top:10px;">
+          <button class="soft-btn" id="btnRefreshInfo" type="button">상태 새로 읽기</button>
+          <button class="soft-btn danger" id="btnDisconnect" type="button">블루투스 연결 해제</button>
+        </div>
+      </div>
+
+      <div class="extra-block">
+        <h3>연결 로그</h3>
+        <pre class="log" id="logBox">대기 중...</pre>
+      </div>
+    </div>
+  </details>
+
+  <footer class="foot">
+    <b>STONE Manager</b> · v1.0 — SKY STONE SL-100 · Web Serial PWA
+  </footer>
+</div>
+
+<!-- Night Overlay for Sleep Dimming & Sunrise Wake -->
+<div class="overlay" id="overlay">
+  <div class="overlay-lamp" id="ovLamp"></div>
+  <div class="overlay-clock" id="ovClock">00:00</div>
+  <div class="overlay-meta" id="ovMeta">수면 디밍 진행 중</div>
+  <button class="overlay-exit" id="btnOvExit" type="button">나가기</button>
+</div>
+
+<script>
+(() => {
+  const GAIA_UUID = '00001107-d102-11e1-9b23-00025b00a5a5';
+  const SPP_UUID  = '00001101-0000-1000-8000-00805f9b34fb';
+  const VENDOR_PT = 0x5054;
+  const MODE_NAMES = { 1:'단색', 2:'캔들', 3:'오로라', 4:'파도', 5:'반딧불' };
+  const PREF_KEY = 'stone_manager_pwa_v1';
+
+  const $ = id => document.getElementById(id);
+  const state = {
+    power: true,
+    mode: 2,
+    brightness: 80,
+    volume: 15,
+    rgb: [245, 178, 87],
+    hue: 35,
+    sleepMin: 30,
+    wakeTime: '07:00',
+    wakeRamp: 10
+  };
+
+  // Load saved prefs
+  try {
+    const saved = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
+    Object.assign(state, saved);
+  } catch {}
+  function savePrefs() {
+    try { localStorage.setItem(PREF_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  // Serial state
+  let port = null, reader = null, writer = null, keepReading = false, connecting = false;
+  let rxBuf = new Uint8Array(0);
+  const logs = [];
+  function log(msg) {
+    const t = new Date().toTimeString().slice(0, 8);
+    logs.unshift(`[${t}] ${msg}`);
+    if (logs.length > 60) logs.pop();
+    $('logBox').textContent = logs.join('\n');
+  }
+  function showNotice(msg, kind = '') {
+    const el = $('notice');
+    if (!msg) { el.className = 'notice'; el.textContent = ''; return; }
+    el.className = 'notice show' + (kind ? ' ' + kind : '');
+    el.textContent = msg;
+  }
+
+  function hex(arr) {
+    return Array.from(arr).map(b => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+  }
+  function frame(vendor, cmd, payload = []) {
+    const out = new Uint8Array(8 + payload.length);
+    out[0] = 0xFF; out[1] = 0x01; out[2] = 0x00; out[3] = payload.length;
+    out[4] = (vendor >> 8) & 0xFF; out[5] = vendor & 0xFF;
+    out[6] = (cmd >> 8) & 0xFF;    out[7] = cmd & 0xFF;
+    out.set(payload, 8);
+    return out;
+  }
+
+  function rgbToHex([r, g, b]) {
+    return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).toUpperCase().padStart(2, '0')).join('');
+  }
+  function hslToRgb(h, s, l) {
+    const c = (1 - Math.abs(2 * l - 1)) * s;
+    const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+    const m = l - c / 2;
+    let r=0,g=0,b=0;
+    if (h < 60) { r=c; g=x; }
+    else if (h < 120) { r=x; g=c; }
+    else if (h < 180) { g=c; b=x; }
+    else if (h < 240) { g=x; b=c; }
+    else if (h < 300) { r=x; b=c; }
+    else { r=c; b=x; }
+    return [Math.round((r+m)*255), Math.round((g+m)*255), Math.round((b+m)*255)];
+  }
+  function rgbToHue([r, g, b]) {
+    r/=255; g/=255; b/=255;
+    const max=Math.max(r,g,b), min=Math.min(r,g,b), d=max-min;
+    if (!d) return 35;
+    let h = max===r ? ((g-b)/d)%6 : max===g ? (b-r)/d+2 : (r-g)/d+4;
+    return (h*60 + 360) % 360;
+  }
+
+  // Update visual UI
+  function applyLampVisual() {
+    const [r, g, b] = state.rgb;
+    const hx = rgbToHex(state.rgb);
+    document.documentElement.style.setProperty('--lamp', hx);
+    document.documentElement.style.setProperty('--lamp-rgb', `${r}, ${g}, ${b}`);
+    $('hexOut').textContent = hx;
+    $('stTop').setAttribute('fill', `rgba(${r},${g},${b},0.92)`);
+    $('stCollarL').setAttribute('fill', `rgba(${r},${g},${b},0.86)`);
+    $('stCollarR').setAttribute('fill', `rgba(${Math.round(r*0.84)},${Math.round(g*0.84)},${Math.round(b*0.84)},0.88)`);
+    $('wheelInner').classList.toggle('off', !state.power);
+    $('btnPower').classList.toggle('on', state.power);
+    $('modeHint').textContent = state.power ? (MODE_NAMES[state.mode] || '단색') : '꺼짐';
+    document.querySelectorAll('#modeRow .mode-btn').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(Number(btn.dataset.mode) === state.mode));
+    });
+    $('rngBright').value = state.brightness;
+    $('valBright').textContent = `${state.brightness}%`;
+    $('rngVol').value = state.volume;
+    $('valVol').textContent = `${state.volume} / 30`;
+    document.querySelectorAll('#sleepChips .chip').forEach(c => {
+      c.setAttribute('aria-pressed', String(Number(c.dataset.min) === state.sleepMin));
+    });
+    document.querySelectorAll('#wakeChips .chip').forEach(c => {
+      c.setAttribute('aria-pressed', String(Number(c.dataset.ramp) === state.wakeRamp));
+    });
+    $('wakeTime').value = state.wakeTime;
+    positionThumb();
+  }
+
+  // Draw crisp Color Wheel Ring
+  const canvas = $('wheelCanvas');
+  const ctx = canvas.getContext('2d');
+  function drawWheel() {
+    const size = canvas.width, cx = size/2, cy = size/2;
+    const outer = size * 0.485, inner = size * 0.375;
+    ctx.clearRect(0, 0, size, size);
+    for (let deg = 0; deg < 360; deg++) {
+      const a0 = (deg - 0.8) * Math.PI / 180;
+      const a1 = (deg + 0.8) * Math.PI / 180;
+      ctx.beginPath();
+      ctx.arc(cx, cy, (outer + inner)/2, a0, a1);
+      ctx.strokeStyle = `hsl(${deg}, 88%, 64%)`;
+      ctx.lineWidth = outer - inner;
+      ctx.stroke();
+    }
+    // Delicate ink outlines matching 책거리
+    ctx.beginPath(); ctx.arc(cx, cy, outer, 0, Math.PI*2);
+    ctx.strokeStyle = 'rgba(38,33,28,0.22)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, inner, 0, Math.PI*2);
+    ctx.strokeStyle = 'rgba(38,33,28,0.22)'; ctx.lineWidth = 2; ctx.stroke();
+  }
+  function positionThumb() {
+    const wrap = $('wheelWrap');
+    const rect = wrap.getBoundingClientRect();
+    const r = (rect.width || 280) * 0.43;
+    const rad = state.hue * Math.PI / 180;
+    const x = 50 + (r * Math.cos(rad) / (rect.width || 280)) * 100;
+    const y = 50 + (r * Math.sin(rad) / (rect.width || 280)) * 100;
+    $('wheelThumb').style.left = `${x}%`;
+    $('wheelThumb').style.top = `${y}%`;
+  }
+  drawWheel();
+
+  // Drag Color Wheel
+  let dragging = false, lastColorSend = 0;
+  function handleWheelPointer(e) {
+    const rect = $('wheelWrap').getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = e.clientX - cx, dy = e.clientY - cy;
+    let deg = Math.atan2(dy, dx) * 180 / Math.PI;
+    if (deg < 0) deg += 360;
+    state.hue = deg;
+    state.rgb = hslToRgb(deg, 0.85, 0.62);
+    state.mode = 1;
+    state.power = true;
+    applyLampVisual();
+    savePrefs();
+    const now = Date.now();
+    if (now - lastColorSend >= 90) {
+      lastColorSend = now;
+      sendRunMood();
+    }
+  }
+  canvas.addEventListener('pointerdown', e => {
+    dragging = true;
+    canvas.setPointerCapture(e.pointerId);
+    handleWheelPointer(e);
+  });
+  canvas.addEventListener('pointermove', e => { if (dragging) handleWheelPointer(e); });
+  canvas.addEventListener('pointerup', e => {
+    if (!dragging) return;
+    dragging = false;
+    handleWheelPointer(e);
+    sendRunMood();
+  });
+  window.addEventListener('resize', positionThumb);
+
+  // Serial helpers
+  function setConnUI(status, label) {
+    $('connDot').className = 'dot' + (status ? ' ' + status : '');
+    $('connLabel').textContent = label;
+    const btn = $('btnConnect');
+    if (status === 'ok') {
+      btn.textContent = '연결됨';
+      btn.classList.add('connected');
+      btn.disabled = false;
+    } else if (status === 'busy') {
+      btn.textContent = '연결 중...';
+      btn.classList.remove('connected');
+      btn.disabled = true;
+    } else {
+      btn.textContent = '연결하기';
+      btn.classList.remove('connected');
+      btn.disabled = false;
+    }
+  }
+
+  async function sendCmd(label, cmd, payload = [], quiet = false) {
+    if (!writer) return false;
+    const pkt = frame(VENDOR_PT, cmd, payload);
+    try {
+      await writer.write(pkt);
+      if (!quiet) log(`TX ${label}: ${hex(pkt)}`);
+      return true;
+    } catch (e) {
+      log(`TX 오류 [${label}]: ${e.message || e}`);
+      return false;
+    }
+  }
+  function sendRunMood(quiet = false) {
+    const [r, g, b] = state.rgb;
+    return sendCmd(`RUN(${MODE_NAMES[state.mode]} ${state.brightness}%)`, 0x0212,
+      [state.brightness, state.mode, r, g, b], quiet);
+  }
+  function sendStopMood() { return sendCmd('STOP_MOOD', 0x0213, []); }
+
+  function parsePacket(pkt) {
+    if (pkt.length < 8) return;
+    const vendor = (pkt[4] << 8) | pkt[5];
+    const cmdId = (pkt[6] << 8) | pkt[7];
+    const isAck = (cmdId & 0x8000) !== 0;
+    const cmd = cmdId & 0x7FFF;
+    const raw = pkt.slice(8);
+    const payload = isAck ? raw.slice(1) : raw;
+    if (vendor !== VENDOR_PT) return;
+    if (isAck && raw[0] !== 0) return;
+
+    const str = () => new TextDecoder().decode(payload).replace(/\0+$/, '').trim();
+    if (cmd === 0x0451 && payload.length) $('infoName').textContent = str() || 'STONE';
+    else if (cmd === 0x0452 && payload.length) $('infoFw').textContent = str() || '-';
+    else if (cmd === 0x0454 && payload.length) {
+      const rssi = payload[0] > 127 ? payload[0] - 256 : payload[0];
+      $('infoRssi').textContent = `${rssi} dBm`;
+    } else if (cmd === 0x0455 && payload.length) {
+      $('infoStoneBat').textContent = `${payload[0]}%`;
+    } else if (cmd === 0x0456 && payload.length) {
+      $('infoDc').textContent = payload[0] ? '전원 연결됨' : '배터리 사용';
+    } else if (cmd === 0x0401 && payload.length) {
+      state.volume = Math.max(0, Math.min(30, payload[0]));
+      applyLampVisual();
+    }
+  }
+
+  async function readLoop() {
+    keepReading = true;
+    try {
+      while (port && port.readable && keepReading) {
+        reader = port.readable.getReader();
+        try {
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            if (!value || !value.length) continue;
+            const merged = new Uint8Array(rxBuf.length + value.length);
+            merged.set(rxBuf); merged.set(value, rxBuf.length);
+            rxBuf = merged;
+            while (rxBuf.length >= 8) {
+              const sof = rxBuf.indexOf(0xFF);
+              if (sof < 0) { rxBuf = new Uint8Array(0); break; }
+              if (sof > 0) rxBuf = rxBuf.slice(sof);
+              if (rxBuf.length < 8) break;
+              const len = 8 + rxBuf[3] + ((rxBuf[2] & 1) ? 1 : 0);
+              if (rxBuf.length < len) break;
+              const pkt = rxBuf.slice(0, len);
+              rxBuf = rxBuf.slice(len);
+              parsePacket(pkt);
+            }
+          }
+        } finally {
+          reader.releaseLock();
+          reader = null;
+        }
+      }
+    } catch (e) {
+      if (keepReading) log(`RX 종료: ${e.message || e}`);
+    }
+  }
+
+  async function disconnect() {
+    keepReading = false;
+    try { if (reader) { await reader.cancel(); reader.releaseLock(); reader = null; } } catch {}
+    try { if (writer) { writer.releaseLock(); writer = null; } } catch {}
+    try { if (port) { await port.close(); port = null; } } catch {}
+    setConnUI('', '연결 안 됨');
+  }
+
+  async function openPort(targetPort) {
+    connecting = true;
+    setConnUI('busy', '스톤 연결 중...');
+    showNotice('');
+    try {
+      await Promise.race([
+        targetPort.open({ baudRate: 115200 }),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('OPEN_TIMEOUT')), 12000))
+      ]);
+      port = targetPort;
+      writer = port.writable.getWriter();
+      setConnUI('ok', '스톤 연결됨');
+      log('port.open() 성공 ✅');
+      readLoop();
+      refreshInfo();
+    } catch (e) {
+      port = null; writer = null;
+      setConnUI('', '연결 안 됨');
+      if (e && e.message === 'OPEN_TIMEOUT') {
+        showNotice('스톤 연결 응답이 늦어지고 있어요. 탭을 닫고 스톤 전원을 껐다 켠 뒤 다시 시도해 주세요.', 'warn');
+        log('port.open() 12초 타임아웃');
+      } else {
+        showNotice(`연결에 실패했어요: ${e.message || e}`, 'bad');
+        log(`연결 오류 [${e.name}]: ${e.message || e}`);
+      }
+    } finally {
+      connecting = false;
+    }
+  }
+
+  async function connectUser() {
+    if (connecting) return;
+    if (!('serial' in navigator)) {
+      showNotice('이 브라우저는 Web Serial(Bluetooth)을 지원하지 않아요. 안드로이드·PC 크롬 또는 엣지로 열어 주세요.', 'warn');
+      return;
+    }
+    if (port) {
+      // Already connected → offer quick toggle to extras
+      $('extrasPanel').open = true;
+      $('extrasPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+    let nextPort = null;
+    try {
+      nextPort = await navigator.serial.requestPort({
+        filters: [{ bluetoothServiceClassId: GAIA_UUID }],
+        allowedBluetoothServiceClassIds: [GAIA_UUID, SPP_UUID]
+      });
+    } catch (e) {
+      if (e && e.name === 'NotFoundError') {
+        log('포트 선택 취소됨');
+        return;
+      }
+      showNotice(`기기 선택 오류: ${e.message || e}`, 'bad');
+      return;
+    }
+    await openPort(nextPort);
+  }
+
+  async function refreshInfo() {
+    if (!writer) return;
+    await sendCmd('GET_NAME', 0x0451, [], true);
+    await sendCmd('GET_FW', 0x0452, [], true);
+    await sendCmd('GET_RSSI', 0x0454, [], true);
+    await sendCmd('GET_STONE_BAT', 0x0455, [], true);
+    await sendCmd('GET_DC', 0x0456, [], true);
+    await sendCmd('GET_VOL', 0x0401, [], true);
+  }
+
+  // Phone battery
+  if (navigator.getBattery) {
+    navigator.getBattery().then(bat => {
+      const upd = () => {
+        const pct = Math.round(bat.level * 100);
+        const txt = `📱 ${pct}%${bat.charging ? ' ⚡' : ''}`;
+        $('phoneBat').textContent = txt;
+        $('phoneBat').hidden = false;
+        $('infoPhoneBat').textContent = `${pct}%${bat.charging ? ' (충전 중)' : ''}`;
+      };
+      upd();
+      bat.addEventListener('levelchange', upd);
+      bat.addEventListener('chargingchange', upd);
+    }).catch(() => {});
+  }
+
+  // Events
+  $('btnConnect').addEventListener('click', connectUser);
+  $('btnDisconnect').addEventListener('click', async () => {
+    await disconnect();
+    log('연결 해제 완료');
+    showNotice('블루투스 연결을 안전하게 해제했어요.');
+  });
+  $('btnRefreshInfo').addEventListener('click', refreshInfo);
+
+  $('btnPower').addEventListener('click', () => {
+    state.power = !state.power;
+    applyLampVisual(); savePrefs();
+    if (state.power) sendRunMood(); else sendStopMood();
+  });
+
+  document.querySelectorAll('#modeRow .mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.mode = Number(btn.dataset.mode);
+      state.power = true;
+      applyLampVisual(); savePrefs();
+      sendRunMood();
+    });
+  });
+
+  document.querySelectorAll('.sw-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.rgb = btn.dataset.rgb.split(',').map(Number);
+      state.hue = rgbToHue(state.rgb);
+      state.mode = 1;
+      state.power = true;
+      applyLampVisual(); savePrefs();
+      sendRunMood();
+    });
+  });
+
+  let bTimer = 0, vTimer = 0;
+  $('rngBright').addEventListener('input', e => {
+    state.brightness = Number(e.target.value);
+    state.power = true;
+    $('valBright').textContent = `${state.brightness}%`;
+    savePrefs();
+    clearTimeout(bTimer);
+    bTimer = setTimeout(() => sendRunMood(true), 60);
+  });
+  $('rngVol').addEventListener('input', e => {
+    state.volume = Number(e.target.value);
+    $('valVol').textContent = `${state.volume} / 30`;
+    savePrefs();
+    clearTimeout(vTimer);
+    vTimer = setTimeout(() => sendCmd(`VOL(${state.volume})`, 0x0201, [state.volume], true), 60);
+  });
+
+  document.querySelectorAll('[data-welcome]').forEach(b => {
+    b.addEventListener('click', () => sendCmd(`WELCOME_${b.dataset.welcome}`, 0x0242, [Number(b.dataset.welcome)]));
+  });
+  document.querySelectorAll('[data-alert]').forEach(b => {
+    b.addEventListener('click', () => sendCmd(`ALERT_${b.dataset.alert}`, 0x0222, [2, Number(b.dataset.alert)]));
+  });
+
+  // Sleep Dimming & Sunrise Wake
+  document.querySelectorAll('#sleepChips .chip').forEach(c => {
+    c.addEventListener('click', () => { state.sleepMin = Number(c.dataset.min); applyLampVisual(); savePrefs(); });
+  });
+  document.querySelectorAll('#wakeChips .chip').forEach(c => {
+    c.addEventListener('click', () => { state.wakeRamp = Number(c.dataset.ramp); applyLampVisual(); savePrefs(); });
+  });
+  $('wakeTime').addEventListener('change', () => {
+    if (/^\d{2}:\d{2}$/.test($('wakeTime').value)) { state.wakeTime = $('wakeTime').value; savePrefs(); }
+  });
+
+  let ritualTimer = null, audioCtx = null;
+  function stopRitual() {
+    if (ritualTimer) { clearInterval(ritualTimer); ritualTimer = null; }
+    if (audioCtx) { try { audioCtx.close(); } catch {} audioCtx = null; }
+    $('overlay').classList.remove('show');
+    document.documentElement.classList.remove('is-overlay');
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+  function fmtClock(d) {
+    return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  }
+  function playGentleChime() {
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'sine'; o.frequency.value = 528;
+      g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + 1.5);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 6);
+      o.connect(g).connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + 6.2);
+    } catch {}
+  }
+
+  $('btnSleepStart').addEventListener('click', () => {
+    stopRitual();
+    const totalMs = state.sleepMin * 60 * 1000;
+    const start = Date.now();
+    $('overlay').classList.add('show');
+    document.documentElement.classList.add('is-overlay');
+    $('overlay').style.background = '#120C08';
+    const step = () => {
+      const p = Math.min(1, (Date.now() - start) / totalMs);
+      const left = Math.max(0, Math.ceil((totalMs - (Date.now() - start)) / 60000));
+      $('ovClock').textContent = fmtClock(new Date());
+      $('ovMeta').textContent = p >= 1 ? '수면 디밍 완료 · 램프 꺼짐' : `수면 디밍 · ${left}분 남음`;
+      const br = Math.max(1, Math.round(state.brightness * (1 - p)));
+      const r = Math.round(255 - p * 45);
+      const g = Math.round(145 * Math.pow(1 - p, 1.4));
+      const b = Math.round(52 * Math.pow(1 - p, 2));
+      $('ovLamp').style.opacity = String(Math.max(0.06, 1 - p));
+      if (writer) {
+        if (p >= 1) { sendStopMood(); state.power = false; applyLampVisual(); clearInterval(ritualTimer); ritualTimer = null; }
+        else sendCmd('DIM', 0x0212, [br, 1, r, g, b], true);
+      } else if (p >= 1) {
+        clearInterval(ritualTimer); ritualTimer = null;
+      }
+    };
+    step();
+    ritualTimer = setInterval(step, 4000);
+  });
+
+  $('btnWakeStart').addEventListener('click', () => {
+    stopRitual();
+    const [hh, mm] = state.wakeTime.split(':').map(Number);
+    const target = new Date();
+    target.setHours(hh, mm, 0, 0);
+    if (target.getTime() <= Date.now()) target.setDate(target.getDate() + 1);
+    const rampMs = state.wakeRamp * 60 * 1000;
+    let chimed = false;
+    $('overlay').classList.add('show');
+    document.documentElement.classList.add('is-overlay');
+    if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    const step = () => {
+      const now = Date.now();
+      const remain = target.getTime() - now;
+      $('ovClock').textContent = fmtClock(new Date());
+      if (remain > rampMs) {
+        $('ovMeta').textContent = `일출 대기 · ${state.wakeTime} (${state.wakeRamp}분 전 시작)`;
+        $('overlay').style.background = '#090706';
+        $('ovLamp').style.opacity = '0.08';
+      } else {
+        const p = Math.min(1, Math.max(0, 1 - remain / rampMs));
+        $('ovMeta').textContent = remain <= 0 ? '좋은 아침이에요!' : `일출 중 · ${Math.round(p*100)}%`;
+        const br = Math.max(3, Math.round(p * 100));
+        const r = 255;
+        const g = Math.round(90 + p * 145);
+        const b = Math.round(35 + p * 165);
+        $('overlay').style.background = `rgb(${Math.round(14+p*78)}, ${Math.round(9+p*52)}, ${Math.round(7+p*26)})`;
+        $('ovLamp').style.opacity = String(0.18 + p * 0.82);
+        if (writer) sendCmd('SUNRISE', 0x0212, [br, 1, r, g, b], true);
+        if (p >= 0.98 && !chimed) { chimed = true; playGentleChime(); }
+      }
+    };
+    step();
+    ritualTimer = setInterval(step, 5000);
+  });
+
+  $('btnOvExit').addEventListener('click', stopRitual);
+
+  // Release RFCOMM cleanly on tab close/reload
+  window.addEventListener('beforeunload', () => {
+    keepReading = false;
+    try { if (writer) writer.releaseLock(); } catch {}
+    try { if (reader) reader.cancel(); } catch {}
+    try { if (port) port.close(); } catch {}
+  });
+
+  // Check previously authorized ports
+  if ('serial' in navigator) {
+    navigator.serial.getPorts().then(ports => {
+      if (ports && ports.length) log(`이전에 허용된 포트 ${ports.length}개 감지됨 (연결하기 버튼 클릭)`);
+    }).catch(() => {});
+  } else {
+    showNotice('이 브라우저는 Web Serial(Bluetooth)을 지원하지 않아요. 안드로이드·PC 크롬 또는 엣지를 사용해 주세요.', 'warn');
+  }
+
+  // Register SW
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  applyLampVisual();
+})();
+</script>
+</body>
+</html>
