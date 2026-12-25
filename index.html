@@ -224,7 +224,32 @@
     transition: transform 0.34s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .comp--link:hover .art svg,
-  .comp--link:focus-visible .art svg { transform: translateY(-4px); }
+  .comp--link:focus-visible .art svg,
+  .comp--link:hover .quiet-medallion,
+  .comp--link:focus-visible .quiet-medallion { transform: translateY(-4px); }
+
+  .quiet-medallion {
+    position: relative;
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    border: 1.7px solid var(--ink);
+    background: radial-gradient(circle at 38% 32%, #FAF6EC 0%, #EFE8D8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    margin: 0 auto;
+    box-shadow: 0 7px 10px -8px rgba(38, 33, 28, 0.32);
+    transition: transform 0.34s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .quiet-medallion img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 50%;
+  }
 
   .body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
   .ttl {
@@ -629,8 +654,10 @@
             <span class="tag-l"><i class="mark mark--olive" aria-hidden="true"></i>PROJECT · 04</span>
             <span class="go" aria-hidden="true">↗</span>
           </div>
-          <div class="art" aria-hidden="true">
-            <img src="./assets/quiet-seal.png?v=1" alt="" style="width:104px;height:104px;object-fit:contain;display:block;margin:0 auto;opacity:.92;" loading="eager">
+          <div class="art" aria-hidden="true" style="align-items:center;min-height:132px;">
+            <div class="quiet-medallion">
+              <img src="./assets/quiet-seal.png?v=1" alt="" loading="eager">
+            </div>
           </div>
           <div class="body">
             <h2 class="ttl">QUIET</h2>
@@ -646,7 +673,7 @@
             <span class="tag-l"><i class="mark mark--olive" aria-hidden="true"></i>PROJECT · 05</span>
             <span class="go" aria-hidden="true">↗</span>
           </div>
-          <div class="art" aria-hidden="true">
+          <div class="art" aria-hidden="true" style="align-items:center;min-height:132px;">
             <svg viewBox="0 0 120 120" style="max-width:146px" focusable="false">
               <defs>
                 <linearGradient id="stMoodTop" x1="0" y1="0" x2="1" y2="1">
@@ -702,7 +729,7 @@
           </div>
           <div class="body">
             <h2 class="ttl">STONE Manager</h2>
-            <p class="desc">팬택 스카이 스톤 무선 스피커 제어 앱</p>
+            <p class="desc">팬택 스카이 스톤 무선 스피커 제어</p>
           </div>
         </div>
       </a>
