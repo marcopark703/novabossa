@@ -148,6 +148,7 @@
   }
   function setConnected(on) {
     cmdBtns.forEach(b => b.disabled = !on);
+    ['btnGaia','btnSpp','btnAny'].forEach(id => { $(id).disabled = on; });
   }
   function hex(arr) {
     return Array.from(arr).map(b => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
@@ -203,8 +204,8 @@
   }
 
   async function connect(mode) {
+    let nextPort = null;
     try {
-      await disconnect();
       let opts = {};
       if (mode === 'gaia') {
         opts = {
@@ -220,21 +221,45 @@
         opts = { allowedBluetoothServiceClassIds: [GAIA_UUID, SPP_UUID] };
       }
       log(`requestPort(${mode}) 호출...`);
-      port = await navigator.serial.requestPort(opts);
-      const info = port.getInfo ? port.getInfo() : {};
+      // 새 포트를 고르기 전에는 기존 연결을 끊지 않음 (취소 보호)
+      nextPort = await navigator.serial.requestPort(opts);
+      const info = nextPort.getInfo ? nextPort.getInfo() : {};
       log(`포트 선택됨: ${JSON.stringify(info)}`);
-      await port.open({ baudRate: 115200 });
+
+      await disconnect();
+      port = nextPort;
+      await Promise.race([
+        port.open({ baudRate: 115200 }),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('OPEN_TIMEOUT')), 5000))
+      ]);
       writer = port.writable.getWriter();
       setConnected(true);
       setStatus('스톤 연결 성공! 아래 제어 버튼을 눌러 보세요', true);
       log('port.open() 성공 ✅');
       readLoop();
     } catch (e) {
+      if (e && e.name === 'NotFoundError') {
+        log('포트 선택 취소됨 (기존 상태 유지)');
+        return;
+      }
+      if (e && e.message === 'OPEN_TIMEOUT') {
+        setStatus('포트 응답 시간 초과 — 스톤을 껐다 켜고 다시 연결해 주세요', false);
+        log('port.open() 5초 타임아웃: 이전 RFCOMM 연결이 아직 정리 중일 수 있어요. 탭 닫기 → 스톤 재부팅 후 재시도하세요.');
+        await disconnect();
+        return;
+      }
       setConnected(false);
       setStatus('연결 실패 — 아래 로그를 확인해 주세요', false);
       log(`연결 오류 [${e.name}]: ${e.message || e}`);
     }
   }
+
+  window.addEventListener('beforeunload', () => {
+    keepReading = false;
+    try { if (writer) writer.releaseLock(); } catch {}
+    try { if (reader) reader.cancel(); } catch {}
+    try { if (port) port.close(); } catch {}
+  });
 
   async function disconnect() {
     keepReading = false;
