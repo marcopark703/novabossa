@@ -91,6 +91,31 @@
   </div>
 
   <div class="card">
+    <div class="label">3 · CSR8670 DSP 사운드 테스트 (vendor 0x000A)</div>
+    <div class="row">
+      <button id="btnEq0" disabled>EQ 0</button>
+      <button id="btnEq1" disabled>EQ 1</button>
+    </div>
+    <div class="row">
+      <button id="btnEq2" disabled>EQ 2</button>
+      <button id="btnEq3" disabled>EQ 3</button>
+    </div>
+    <div class="row">
+      <button id="btnEq4" disabled>EQ 4</button>
+      <button id="btnEq5" disabled>EQ 5</button>
+    </div>
+    <div class="row">
+      <button class="primary" id="btnBassOn" disabled>🔊 베이스부스트 ON</button>
+      <button id="btnBassOff" disabled>베이스부스트 OFF</button>
+    </div>
+    <div class="row">
+      <button class="primary" id="btn3dOn" disabled>🎧 3D 입체감 ON</button>
+      <button id="btn3dOff" disabled>3D 입체감 OFF</button>
+    </div>
+    <p class="hint">※ 음악을 스톤으로 틀어 놓은 상태에서 누르시면 바로 차이를 들을 수 있어요. (응답 <code>00</code>=성공, <code>01</code>=미지원)</p>
+  </div>
+
+  <div class="card">
     <div class="label">TX / RX 로그</div>
     <pre id="log">대기 중...</pre>
   </div>
@@ -101,10 +126,12 @@
   const GAIA_UUID = '00001107-d102-11e1-9b23-00025b00a5a5';
   const SPP_UUID  = '00001101-0000-1000-8000-00805f9b34fb';
   const VENDOR_PT = 0x5054;
+  const VENDOR_CSR = 0x000A;
+  const ACK_MAP = { 0:'SUCCESS ✅', 1:'NOT_SUPPORTED ❌', 2:'NOT_AUTH', 3:'NO_RES', 4:'AUTHING', 5:'INVALID_PARAM', 6:'BAD_STATE' };
 
   const $ = id => document.getElementById(id);
   const dot = $('dot'), statusText = $('statusText'), envText = $('envText'), logEl = $('log');
-  const cmdBtns = [$('btnCandle'), $('btnBlue'), $('btnOff'), $('btnInfo'), $('btnClose')];
+  const cmdBtns = ['btnCandle','btnBlue','btnOff','btnInfo','btnClose','btnEq0','btnEq1','btnEq2','btnEq3','btnEq4','btnEq5','btnBassOn','btnBassOff','btn3dOn','btn3dOff'].map($);
 
   let port = null, reader = null, writer = null, keepReading = false;
   const lines = [];
@@ -155,7 +182,15 @@
           while (true) {
             const { value, done } = await reader.read();
             if (done) break;
-            if (value && value.length) log(`RX (${value.length}B): ${hex(value)}`);
+            if (value && value.length) {
+              let extra = '';
+              if (value.length >= 9 && value[0] === 0xFF && (value[6] & 0x80)) {
+                const st = value[8];
+                const cmd = ((value[6] & 0x7F) << 8) | value[7];
+                extra = ` → CMD 0x${cmd.toString(16).toUpperCase().padStart(4,'0')} ACK=${ACK_MAP[st] || st}`;
+              }
+              log(`RX (${value.length}B): ${hex(value)}${extra}`);
+            }
           }
         } finally {
           reader.releaseLock();
@@ -209,9 +244,9 @@
     setConnected(false);
   }
 
-  async function send(label, cmd, payload = []) {
+  async function sendVendor(vendor, label, cmd, payload = []) {
     if (!writer) return;
-    const pkt = frame(VENDOR_PT, cmd, payload);
+    const pkt = frame(vendor, cmd, payload);
     try {
       await writer.write(pkt);
       log(`TX ${label}: ${hex(pkt)}`);
@@ -219,6 +254,8 @@
       log(`TX 오류 [${label}]: ${e.message || e}`);
     }
   }
+  const send = (label, cmd, payload = []) => sendVendor(VENDOR_PT, label, cmd, payload);
+  const sendCsr = (label, cmd, payload = []) => sendVendor(VENDOR_CSR, label, cmd, payload);
 
   $('btnGaia').addEventListener('click', () => connect('gaia'));
   $('btnSpp').addEventListener('click', () => connect('spp'));
@@ -235,6 +272,13 @@
     await send('GET_DEVICENAME', 0x0451, []);
     await send('GET_BATTERYLEVEL', 0x0455, []);
   });
+  [0,1,2,3,4,5].forEach(n => {
+    $('btnEq' + n).addEventListener('click', () => sendCsr(`CSR_EQ_${n}`, 0x0214, [n]));
+  });
+  $('btnBassOn').addEventListener('click', () => sendCsr('CSR_BASS_ON', 0x0215, [1]));
+  $('btnBassOff').addEventListener('click', () => sendCsr('CSR_BASS_OFF', 0x0215, [0]));
+  $('btn3dOn').addEventListener('click', () => sendCsr('CSR_3D_ON', 0x0216, [1]));
+  $('btn3dOff').addEventListener('click', () => sendCsr('CSR_3D_OFF', 0x0216, [0]));
 })();
 </script>
 </body>
