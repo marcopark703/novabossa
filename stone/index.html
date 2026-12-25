@@ -157,7 +157,36 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px 0 22px;
+    padding: 34px 0 22px;
+  }
+  .charge-badge {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    display: none;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(250, 247, 240, 0.92);
+    border: 1px solid rgba(122, 138, 114, 0.48);
+    box-shadow: 0 4px 12px rgba(38, 33, 28, 0.12);
+    color: #35412C;
+    font-size: 11.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: chargePulse 2.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .charge-badge.show { display: inline-flex; }
+  @keyframes chargePulse {
+    0%, 100% { box-shadow: 0 4px 12px rgba(38, 33, 28, 0.12), 0 0 0 0 rgba(122, 138, 114, 0.25); }
+    50% { box-shadow: 0 4px 14px rgba(38, 33, 28, 0.14), 0 0 0 5px rgba(122, 138, 114, 0.0); }
   }
   .hero-glow {
     position: absolute;
@@ -615,6 +644,7 @@
   <section class="tab-pane active" id="pane-control">
     <div class="hero" id="hero">
       <div class="hero-stage">
+        <div class="charge-badge" id="chargeBadge"></div>
         <div class="hero-glow"></div>
         <img class="hero-img" src="./stone_speaker.png?v=1" alt="팬택 스카이 스톤 SL-100">
       </div>
@@ -764,8 +794,8 @@
         <button class="chip" type="button" data-ramp="15" aria-pressed="false">15분 전</button>
       </div>
       <div class="timer-row">
-        <span style="font-size:13.5px;font-weight:600;">도달 시 기상음</span>
-        <button class="mini-pill on" id="pillWakeChime" type="button" aria-label="기상음 켜기/끄기" aria-pressed="true"></button>
+        <span style="font-size:13.5px;font-weight:600;">기상 시각 알림음</span>
+        <button class="mini-pill on" id="pillWakeChime" type="button" aria-label="기상 시각 알림음 켜기/끄기" aria-pressed="true"></button>
       </div>
       <p class="timer-note">기상 전부터 스톤 무드등만 0% → 100% 따뜻한 아침빛으로 켜져요. (탭을 열어 두시면 작동해요)</p>
       <button class="action-btn alt" id="btnWakeStart" type="button">일출 기상 예약 켜기</button>
@@ -775,7 +805,7 @@
   <!-- Tab 4: 기기 -->
   <section class="tab-pane" id="pane-device">
     <div class="card">
-      <div class="card-title"><span>배터리 · 상태</span><span>v1.3</span></div>
+      <div class="card-title"><span>배터리 · 상태</span><span>v1.4</span></div>
       <div class="info-grid">
         <div class="info-tile"><div class="info-k">내 폰 배터리</div><div class="info-v" id="infoPhoneBat">-</div></div>
         <div class="info-tile"><div class="info-k">스톤 배터리*</div><div class="info-v" id="infoStoneBat">-</div></div>
@@ -1088,12 +1118,20 @@
     await sendCmd('GET_VOL', 0x0401, [], true);
   }
 
-  // Phone Battery
+  // Phone Battery & Hero Charging Pad Badge
   if (navigator.getBattery) {
     navigator.getBattery().then(bat => {
       const upd = () => {
         const pct = Math.round(bat.level * 100);
-        $('infoPhoneBat').textContent = `${pct}%${bat.charging ? ' (충전 중)' : ''}`;
+        const isChg = Boolean(bat.charging);
+        $('infoPhoneBat').textContent = `${pct}%${isChg ? (pct >= 100 ? ' (완충)' : ' (충전 중)') : ''}`;
+        const badge = $('chargeBadge');
+        if (isChg) {
+          badge.textContent = pct >= 100 ? '⚡ 100% 완충' : `⚡ ${pct}% 충전 중`;
+          badge.classList.add('show');
+        } else {
+          badge.classList.remove('show');
+        }
       };
       upd();
       bat.addEventListener('levelchange', upd);
@@ -1196,7 +1234,7 @@
         stopSleep('수면 디밍 완료 · 스톤 소등');
         return;
       }
-      $('subSleep').textContent = `${left}분 남음 · 스톤 ${br}%`;
+      $('subSleep').textContent = `${left}분 남음 · 밝기 ${br}%`;
       $('btnSleepStart').textContent = `수면 디밍 중지 (${left}분 남음)`;
       const r=Math.round(255-p*45), g=Math.round(145*Math.pow(1-p,1.4)), b=Math.round(52*Math.pow(1-p,2));
       if (writer) sendCmd('DIM', 0x0212, [br,1,r,g,b], true);
@@ -1221,13 +1259,13 @@
       } else {
         const p = Math.min(1, Math.max(0, 1 - remain/rampMs));
         const br=Math.max(3,Math.round(p*100)), r=255, g=Math.round(90+p*145), b=Math.round(35+p*165);
-        $('subWake').textContent = remain<=0 ? '일출 완료 · 스톤 100%' : `일출 중 · 스톤 ${br}%`;
-        $('btnWakeStart').textContent = remain<=0 ? '일출 기상 완료 (닫기)' : `일출 중 · 취소 (${br}%)`;
+        $('subWake').textContent = remain<=0 ? '일출 완료 · 밝기 100%' : `일출 중 · 밝기 ${br}%`;
+        $('btnWakeStart').textContent = remain<=0 ? '일출 기상 완료 (닫기)' : `일출 중 · 취소 (밝기 ${br}%)`;
         if (writer) sendCmd('SUNRISE', 0x0212, [br,1,r,g,b], true);
         if (p>=0.98 && !chimed) {
           chimed = true;
           if (state.wakeChime !== false) playChime();
-          log('일출 기상 도달 · 스톤 100%');
+          log('일출 기상 도달 · 밝기 100%');
         }
       }
     };
