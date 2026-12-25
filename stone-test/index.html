@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>STONE SL-100 · Web Serial Test</title>
+<style>
+  :root {
+    --bg: #0c0e12; --card: #151921; --line: rgba(255,255,255,.1);
+    --text: #eef1f6; --muted: #93a0b5; --accent: #7ec8b8; --warn: #f0b36b; --bad: #f07b7b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px 16px 40px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  h1 { margin: 0; font-size: 19px; letter-spacing: .04em; }
+  .sub { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 14px;
+  }
+  .status {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; }
+  .dot.ok { background: var(--accent); box-shadow: 0 0 10px rgba(126,200,184,.7); }
+  .dot.bad { background: var(--bad); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .row.one { grid-template-columns: 1fr; }
+  button {
+    appearance: none; border: 1px solid var(--line); border-radius: 12px;
+    background: rgba(255,255,255,.05); color: var(--text);
+    padding: 13px 12px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+  }
+  button.primary { background: rgba(126,200,184,.16); border-color: rgba(126,200,184,.45); color: #d8f5ee; }
+  button.warn { background: rgba(240,179,107,.14); border-color: rgba(240,179,107,.4); color: #fce3be; }
+  button:disabled { opacity: .38; cursor: not-allowed; }
+  .label { font-size: 11px; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+  pre {
+    margin: 0; padding: 10px; border-radius: 10px;
+    background: #080a0d; border: 1px solid rgba(255,255,255,.06);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px; color: #c7d4e6; white-space: pre-wrap; word-break: break-all;
+    max-height: 280px; overflow-y: auto;
+  }
+  .hint { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <h1>STONE SL-100 · Web Serial Test</h1>
+    <p class="sub">안드로이드 크롬에서 APK 없이 스톤(BT Classic RFCOMM/GAIA)이 잡히는지 확인하는 1분 테스트 페이지</p>
+  </div>
+
+  <div class="card">
+    <div class="status"><span class="dot" id="dot"></span><span id="statusText">상태 확인 중...</span></div>
+    <p class="hint" id="envText"></p>
+  </div>
+
+  <div class="card">
+    <div class="label">1 · 블루투스 연결</div>
+    <div class="row one">
+      <button class="primary" id="btnGaia">GAIA UUID로 스톤 연결 (00001107)</button>
+    </div>
+    <div class="row">
+      <button id="btnSpp">SPP UUID (00001101)</button>
+      <button id="btnAny">필터 없이 전체 보기</button>
+    </div>
+    <div class="row one">
+      <button id="btnClose" disabled>연결 해제</button>
+    </div>
+    <p class="hint">※ 먼저 폰 블루투스 설정에서 스톤(STONE)이 페어링돼 있어야 해요.</p>
+  </div>
+
+  <div class="card">
+    <div class="label">2 · 하드웨어 제어 테스트</div>
+    <div class="row">
+      <button class="warn" id="btnCandle" disabled>🕯️ 캔들 켜기</button>
+      <button id="btnBlue" disabled>🔵 블루 단색 켜기</button>
+    </div>
+    <div class="row">
+      <button id="btnOff" disabled>램프 끄기</button>
+      <button id="btnInfo" disabled>이름/배터리 읽기</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">TX / RX 로그</div>
+    <pre id="log">대기 중...</pre>
+  </div>
+</div>
+
+<script>
+(() => {
+  const GAIA_UUID = '00001107-d102-11e1-9b23-00025b00a5a5';
+  const SPP_UUID  = '00001101-0000-1000-8000-00805f9b34fb';
+  const VENDOR_PT = 0x5054;
+
+  const $ = id => document.getElementById(id);
+  const dot = $('dot'), statusText = $('statusText'), envText = $('envText'), logEl = $('log');
+  const cmdBtns = [$('btnCandle'), $('btnBlue'), $('btnOff'), $('btnInfo'), $('btnClose')];
+
+  let port = null, reader = null, writer = null, keepReading = false;
+  const lines = [];
+
+  function log(msg) {
+    const t = new Date().toTimeString().slice(0, 8);
+    lines.unshift(`[${t}] ${msg}`);
+    if (lines.length > 80) lines.pop();
+    logEl.textContent = lines.join('\n');
+  }
+  function setStatus(text, ok) {
+    statusText.textContent = text;
+    dot.className = 'dot' + (ok === true ? ' ok' : ok === false ? ' bad' : '');
+  }
+  function setConnected(on) {
+    cmdBtns.forEach(b => b.disabled = !on);
+  }
+  function hex(arr) {
+    return Array.from(arr).map(b => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+  }
+  function frame(vendor, cmd, payload = []) {
+    const out = new Uint8Array(8 + payload.length);
+    out[0] = 0xFF; out[1] = 0x01; out[2] = 0x00; out[3] = payload.length;
+    out[4] = (vendor >> 8) & 0xFF; out[5] = vendor & 0xFF;
+    out[6] = (cmd >> 8) & 0xFF;    out[7] = cmd & 0xFF;
+    out.set(payload, 8);
+    return out;
+  }
+
+  const ua = navigator.userAgent;
+  const hasSerial = 'serial' in navigator;
+  envText.textContent = `Web Serial 지원: ${hasSerial ? '예 ✅' : '아니오 ❌'} · ${ua.match(/Chrome\/[\d.]+/)?.[0] || 'Chrome 아님'}`;
+  if (!hasSerial) {
+    setStatus('이 브라우저는 Web Serial API를 지원하지 않아요.', false);
+    $('btnGaia').disabled = $('btnSpp').disabled = $('btnAny').disabled = true;
+    log('navigator.serial 없음. 안드로이드 크롬 최신 버전으로 열어 주세요.');
+  } else {
+    setStatus('Web Serial 사용 가능 — 아래 버튼으로 연결해 보세요', null);
+    log('준비 완료. 페어링된 스톤을 선택하세요.');
+  }
+
+  async function readLoop() {
+    keepReading = true;
+    try {
+      while (port && port.readable && keepReading) {
+        reader = port.readable.getReader();
+        try {
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            if (value && value.length) log(`RX (${value.length}B): ${hex(value)}`);
+          }
+        } finally {
+          reader.releaseLock();
+          reader = null;
+        }
+      }
+    } catch (e) {
+      log(`RX 종료/오류: ${e.message || e}`);
+    }
+  }
+
+  async function connect(mode) {
+    try {
+      await disconnect();
+      let opts = {};
+      if (mode === 'gaia') {
+        opts = {
+          filters: [{ bluetoothServiceClassId: GAIA_UUID }],
+          allowedBluetoothServiceClassIds: [GAIA_UUID, SPP_UUID]
+        };
+      } else if (mode === 'spp') {
+        opts = {
+          filters: [{ bluetoothServiceClassId: SPP_UUID }],
+          allowedBluetoothServiceClassIds: [SPP_UUID, GAIA_UUID]
+        };
+      } else {
+        opts = { allowedBluetoothServiceClassIds: [GAIA_UUID, SPP_UUID] };
+      }
+      log(`requestPort(${mode}) 호출...`);
+      port = await navigator.serial.requestPort(opts);
+      const info = port.getInfo ? port.getInfo() : {};
+      log(`포트 선택됨: ${JSON.stringify(info)}`);
+      await port.open({ baudRate: 115200 });
+      writer = port.writable.getWriter();
+      setConnected(true);
+      setStatus('스톤 연결 성공! 아래 제어 버튼을 눌러 보세요', true);
+      log('port.open() 성공 ✅');
+      readLoop();
+    } catch (e) {
+      setConnected(false);
+      setStatus('연결 실패 — 아래 로그를 확인해 주세요', false);
+      log(`연결 오류 [${e.name}]: ${e.message || e}`);
+    }
+  }
+
+  async function disconnect() {
+    keepReading = false;
+    try { if (reader) { await reader.cancel(); reader.releaseLock(); reader = null; } } catch {}
+    try { if (writer) { writer.releaseLock(); writer = null; } } catch {}
+    try { if (port) { await port.close(); port = null; } } catch {}
+    setConnected(false);
+  }
+
+  async function send(label, cmd, payload = []) {
+    if (!writer) return;
+    const pkt = frame(VENDOR_PT, cmd, payload);
+    try {
+      await writer.write(pkt);
+      log(`TX ${label}: ${hex(pkt)}`);
+    } catch (e) {
+      log(`TX 오류 [${label}]: ${e.message || e}`);
+    }
+  }
+
+  $('btnGaia').addEventListener('click', () => connect('gaia'));
+  $('btnSpp').addEventListener('click', () => connect('spp'));
+  $('btnAny').addEventListener('click', () => connect('any'));
+  $('btnClose').addEventListener('click', async () => {
+    await disconnect();
+    setStatus('연결 해제됨', null);
+    log('연결을 닫았어요.');
+  });
+  $('btnCandle').addEventListener('click', () => send('CANDLE', 0x0212, [80, 2, 255, 160, 70]));
+  $('btnBlue').addEventListener('click', () => send('SOLID_BLUE', 0x0212, [80, 1, 70, 140, 255]));
+  $('btnOff').addEventListener('click', () => send('LAMP_OFF', 0x0213, []));
+  $('btnInfo').addEventListener('click', async () => {
+    await send('GET_DEVICENAME', 0x0451, []);
+    await send('GET_BATTERYLEVEL', 0x0455, []);
+  });
+})();
+</script>
+</body>
+</html>
