@@ -647,22 +647,56 @@
             <span class="go" aria-hidden="true">↗</span>
           </div>
           <div class="art" aria-hidden="true">
-            <svg viewBox="0 0 120 120" style="max-width:140px" focusable="false">
+            <svg viewBox="0 0 120 120" style="max-width:146px" focusable="false">
+              <defs>
+                <linearGradient id="stMoodTop" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#D7E5DE" stop-opacity=".95"/>
+                  <stop offset="55%" stop-color="#9EB8AB" stop-opacity=".92"/>
+                  <stop offset="100%" stop-color="#758168" stop-opacity=".9"/>
+                </linearGradient>
+                <linearGradient id="stKnob" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E6C987"/>
+                  <stop offset="55%" stop-color="#C09A53"/>
+                  <stop offset="100%" stop-color="#8C6B32"/>
+                </linearGradient>
+              </defs>
               <g stroke="#26211C" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M28 103 Q60 110 92 103" fill="none" stroke-width="1.2" opacity=".35"/>
-                <circle cx="60" cy="56" r="38" fill="#AEA48F" stroke-width="1.6"/>
-                <circle cx="60" cy="56" r="32" fill="#E6DDCA" stroke-width="1.2"/>
-                <g fill="none" stroke="#8A806D" stroke-width="1.9" stroke-dasharray="0.1 5.2">
-                  <circle cx="60" cy="56" r="27"/>
-                  <circle cx="60" cy="56" r="21"/>
-                  <circle cx="60" cy="56" r="15"/>
-                  <circle cx="60" cy="56" r="9.5"/>
+                <!-- Soft ground shadow -->
+                <polygon points="16,80 56,102 104,80 64,60" fill="#26211C" stroke="none" opacity=".09"/>
+
+                <!-- Left front body (white cube face with knob) -->
+                <polygon points="20,44 58,64 58,96 20,76" fill="#EFE8D8" stroke-width="1.5"/>
+                <!-- Right side body (slightly shaded with speaker holes) -->
+                <polygon points="58,64 100,44 100,76 58,96" fill="#DFD5C0" stroke-width="1.5"/>
+
+                <!-- Translucent 8mm mood-lamp collar (front & right) -->
+                <polygon points="20,37 58,57 58,64 20,44" fill="#B5CEC1" fill-opacity=".9" stroke-width="1.25"/>
+                <polygon points="58,57 100,37 100,44 58,64" fill="#8AA698" fill-opacity=".92" stroke-width="1.25"/>
+                <!-- Subtle light slit above knob -->
+                <path d="M31,45 Q39,51 47,53.5" fill="none" stroke="#F7FCF9" stroke-width="1.6" opacity=".9"/>
+
+                <!-- Translucent mood-lamp top face -->
+                <polygon points="20,37 62,17 100,37 58,57" fill="url(#stMoodTop)" stroke-width="1.5"/>
+
+                <!-- Round Qi wireless charging pad centered on top -->
+                <ellipse cx="60" cy="37" rx="22" ry="11.2" fill="#EFE8D8" stroke="#26211C" stroke-width="1.35"/>
+                <ellipse cx="60" cy="36.3" rx="19.5" ry="9.7" fill="#E6DDCA" stroke="#9C927E" stroke-width=".75"/>
+
+                <!-- Small status LED dot above the wheel knob -->
+                <circle cx="38.5" cy="56.5" r="1.4" fill="#5D7465" stroke="none"/>
+
+                <!-- Iconic brass rotary volume knob protruding from front-left face -->
+                <ellipse cx="38.5" cy="70.8" rx="9.8" ry="11.2" transform="rotate(-24 38.5 70.8)" fill="#7A5D2A" stroke="#26211C" stroke-width="1.2"/>
+                <ellipse cx="35.8" cy="71.6" rx="9.2" ry="10.6" transform="rotate(-24 35.8 71.6)" fill="url(#stKnob)" stroke="#26211C" stroke-width="1.3"/>
+                <line x1="33.5" y1="62.2" x2="38.1" y2="80.9" stroke="#F5E2B4" stroke-width=".9" opacity=".55"/>
+
+                <!-- Minimalist speaker grille holes on right side face -->
+                <g fill="#6E6659" stroke="none" opacity=".72">
+                  <circle cx="67" cy="68" r="1.15"/><circle cx="72.5" cy="65.4" r="1.15"/><circle cx="78" cy="62.8" r="1.15"/><circle cx="83.5" cy="60.2" r="1.15"/><circle cx="89" cy="57.6" r="1.15"/><circle cx="94.5" cy="55" r="1.15"/>
+                  <circle cx="67" cy="73.2" r="1.15"/><circle cx="72.5" cy="70.6" r="1.15"/><circle cx="78" cy="68" r="1.15"/><circle cx="83.5" cy="65.4" r="1.15"/><circle cx="89" cy="62.8" r="1.15"/><circle cx="94.5" cy="60.2" r="1.15"/>
+                  <circle cx="67" cy="78.4" r="1.15"/><circle cx="72.5" cy="75.8" r="1.15"/><circle cx="78" cy="73.2" r="1.15"/><circle cx="83.5" cy="70.6" r="1.15"/><circle cx="89" cy="68" r="1.15"/><circle cx="94.5" cy="65.4" r="1.15"/>
+                  <circle cx="67" cy="83.6" r="1.15"/><circle cx="72.5" cy="81" r="1.15"/><circle cx="78" cy="78.4" r="1.15"/><circle cx="83.5" cy="75.8" r="1.15"/><circle cx="89" cy="73.2" r="1.15"/><circle cx="94.5" cy="70.6" r="1.15"/>
                 </g>
-                <circle cx="60" cy="56" r="5" fill="#CFC4AE" stroke-width="1.2"/>
-                <circle cx="60" cy="56" r="1.9" fill="#758168" stroke="none"/>
-                <path d="M83.4 30 A35 35 0 0 1 94.2 63.3" fill="none" stroke="#758168" stroke-width="3.4"/>
-                <line x1="43" y1="93" x2="43" y2="98" stroke-width="2"/>
-                <line x1="77" y1="93" x2="77" y2="98" stroke-width="2"/>
               </g>
             </svg>
           </div>
