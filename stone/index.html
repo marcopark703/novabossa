@@ -794,8 +794,8 @@
         <button class="chip" type="button" data-ramp="15" aria-pressed="false">15분 전</button>
       </div>
       <div class="timer-row">
-        <span style="font-size:13.5px;font-weight:600;">기상 시각 알림음</span>
-        <button class="mini-pill on" id="pillWakeChime" type="button" aria-label="기상 시각 알림음 켜기/끄기" aria-pressed="true"></button>
+        <span style="font-size:13.5px;font-weight:600;">기본 알람소리 (차임벨)</span>
+        <button class="mini-pill on" id="pillWakeChime" type="button" aria-label="기본 알람소리 켜기/끄기" aria-pressed="true"></button>
       </div>
       <p class="timer-note">기상 전부터 스톤 무드등만 0% → 100% 따뜻한 아침빛으로 켜져요. (탭을 열어 두시면 작동해요)</p>
       <button class="action-btn alt" id="btnWakeStart" type="button">일출 기상 예약 켜기</button>
@@ -805,7 +805,7 @@
   <!-- Tab 4: 기기 -->
   <section class="tab-pane" id="pane-device">
     <div class="card">
-      <div class="card-title"><span>배터리 · 상태</span><span>v1.4</span></div>
+      <div class="card-title"><span>배터리 · 상태</span><span>v1.5</span></div>
       <div class="info-grid">
         <div class="info-tile"><div class="info-k">내 폰 배터리</div><div class="info-v" id="infoPhoneBat">-</div></div>
         <div class="info-tile"><div class="info-k">스톤 배터리*</div><div class="info-v" id="infoStoneBat">-</div></div>
@@ -823,7 +823,7 @@
     </div>
 
     <div class="card">
-      <div class="card-title"><span>연결 로그</span></div>
+      <div class="card-title"><span>연결 로그</span><button class="soft-btn" id="btnCopyLog" type="button" style="padding:3px 9px;font-size:11px;border-radius:8px;">복사</button></div>
       <pre class="log" id="logBox">대기 중...</pre>
     </div>
   </section>
@@ -890,7 +890,7 @@
   function log(msg) {
     const t = new Date().toTimeString().slice(0, 8);
     logs.unshift(`[${t}] ${msg}`);
-    if (logs.length > 60) logs.pop();
+    if (logs.length > 100) logs.pop();
     $('logBox').textContent = logs.join('\n');
   }
   function showNotice(msg, kind = '') {
@@ -1017,6 +1017,8 @@
     const vendor=(pkt[4]<<8)|pkt[5], cmdId=(pkt[6]<<8)|pkt[7];
     const isAck=(cmdId&0x8000)!==0, cmd=cmdId&0x7FFF, raw=pkt.slice(8);
     const payload = isAck ? raw.slice(1) : raw;
+    // Log incoming event & info packets for wireless charging / protocol debugging
+    log(`RX v=0x${vendor.toString(16).toUpperCase().padStart(4,'0')} cmd=0x${cmdId.toString(16).toUpperCase().padStart(4,'0')}: ${hex(pkt)}`);
     if (vendor !== VENDOR_PT || (isAck && raw[0] !== 0)) return;
     const str = () => new TextDecoder().decode(payload).replace(/\0+$/, '').trim();
     if (cmd===0x0451 && payload.length) $('infoName').textContent = str() || 'STONE';
@@ -1144,6 +1146,12 @@
   $('btnConnectDev').addEventListener('click', connectUser);
   $('btnRefreshInfo').addEventListener('click', refreshInfo);
   $('btnDisconnect').addEventListener('click', async () => { await disconnect(); log('연결 해제 완료'); });
+  $('btnCopyLog').addEventListener('click', () => {
+    const text = $('logBox').textContent || '';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => { $('btnCopyLog').textContent = '복사됨'; setTimeout(() => { $('btnCopyLog').textContent = '복사'; }, 1400); }).catch(() => {});
+    }
+  });
   $('btnPower').addEventListener('click', () => {
     state.power = !state.power; applyUI(); savePrefs();
     if (state.power) sendRunMood(); else sendStopMood();
