@@ -343,36 +343,8 @@
   .mini-pill.on { background: var(--sage); border-color: var(--sage); }
   .mini-pill.on::after { transform: translateX(18px); }
   .ritual-mini-title { font-size: 14px; font-weight: 600; }
-  .ritual-mini-sub { font-size: 11.5px; color: var(--muted); }
-
-  /* Calm inline ritual status strip (replaces black fullscreen overlay) */
-  .live-strip {
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 14px;
-    border-radius: 14px;
-    border: 1px solid rgba(122, 138, 114, 0.45);
-    background: #F2F5EE;
-    color: #35412C;
-    font-size: 12.5px;
-  }
-  .live-strip.show { display: flex; }
-  .live-strip-txt { min-width: 0; font-weight: 500; }
-  .live-strip-stop {
-    appearance: none;
-    border: 1px solid rgba(53, 65, 44, 0.28);
-    background: #FAFBF8;
-    color: #35412C;
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    flex: none;
-  }
+  .ritual-mini-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ritual-mini.is-active .ritual-mini-sub { color: #3D4A35; font-weight: 500; }
 
   /* Generic Card */
   .card {
@@ -638,10 +610,6 @@
   </header>
 
   <div class="notice" id="notice"></div>
-  <div class="live-strip" id="liveStrip">
-    <span class="live-strip-txt" id="liveStripTxt"></span>
-    <button class="live-strip-stop" id="btnLiveStop" type="button">중지</button>
-  </div>
 
   <!-- Tab 1: 제어 (Pure Muji Home) -->
   <section class="tab-pane active" id="pane-control">
@@ -807,7 +775,7 @@
   <!-- Tab 4: 기기 -->
   <section class="tab-pane" id="pane-device">
     <div class="card">
-      <div class="card-title"><span>배터리 · 상태</span><span>v1.2</span></div>
+      <div class="card-title"><span>배터리 · 상태</span><span>v1.3</span></div>
       <div class="info-grid">
         <div class="info-tile"><div class="info-k">내 폰 배터리</div><div class="info-v" id="infoPhoneBat">-</div></div>
         <div class="info-tile"><div class="info-k">스톤 배터리*</div><div class="info-v" id="infoStoneBat">-</div></div>
@@ -1169,16 +1137,16 @@
   document.querySelectorAll('[data-welcome]').forEach(b => b.addEventListener('click', () => sendCmd(`WELCOME_${b.dataset.welcome}`, 0x0242, [Number(b.dataset.welcome)])));
   document.querySelectorAll('[data-alert]').forEach(b => b.addEventListener('click', () => sendCmd(`ALERT_${b.dataset.alert}`, 0x0222, [2, Number(b.dataset.alert)])));
 
-  // Rituals (STONE hardware lamp ONLY — no black screen overlay)
+  // Independent Sleep Dimming & Sunrise Wake (both can run simultaneously; zero layout shift)
   document.querySelectorAll('#sleepChips .chip').forEach(c => c.addEventListener('click', () => { state.sleepMin=Number(c.dataset.min); applyUI(); savePrefs(); }));
   document.querySelectorAll('#wakeChips .chip').forEach(c => c.addEventListener('click', () => { state.wakeRamp=Number(c.dataset.ramp); applyUI(); savePrefs(); }));
   $('wakeTime').addEventListener('change', () => { if (/^\d{2}:\d{2}$/.test($('wakeTime').value)) { state.wakeTime=$('wakeTime').value; applyUI(); savePrefs(); } });
   $('pillWakeChime').addEventListener('click', () => { state.wakeChime = !(state.wakeChime !== false); applyUI(); savePrefs(); });
 
-  let ritualTimer = null, ritualKind = null, audioCtx = null;
+  let sleepTimer = null, wakeTimer = null, audioCtx = null;
   function updateRitualButtons() {
-    const sOn = ritualKind === 'sleep';
-    const wOn = ritualKind === 'wake';
+    const sOn = Boolean(sleepTimer);
+    const wOn = Boolean(wakeTimer);
     $('pillSleep').classList.toggle('on', sOn);
     $('pillSleep').setAttribute('aria-pressed', String(sOn));
     $('cardSleepQuick').classList.toggle('is-active', sOn);
@@ -1187,12 +1155,17 @@
     $('cardWakeQuick').classList.toggle('is-active', wOn);
     $('btnSleepStart').textContent = sOn ? '수면 디밍 중지' : '수면 디밍 시작';
     $('btnWakeStart').textContent = wOn ? '일출 기상 예약 취소' : '일출 기상 예약 켜기';
-    $('liveStrip').classList.toggle('show', Boolean(ritualKind));
+    if (!sOn) $('subSleep').textContent = `${state.sleepMin}분 · 서서히 소등`;
+    if (!wOn) $('subWake').textContent = `${state.wakeTime} · ${state.wakeRamp}분 전`;
   }
-  function stopRitual(logMsg = '') {
-    if (ritualTimer) { clearInterval(ritualTimer); ritualTimer = null; }
+  function stopSleep(logMsg = '') {
+    if (sleepTimer) { clearInterval(sleepTimer); sleepTimer = null; }
+    updateRitualButtons();
+    if (logMsg) log(logMsg);
+  }
+  function stopWake(logMsg = '') {
+    if (wakeTimer) { clearInterval(wakeTimer); wakeTimer = null; }
     if (audioCtx) { try { audioCtx.close(); } catch {} audioCtx = null; }
-    ritualKind = null;
     updateRitualButtons();
     if (logMsg) log(logMsg);
   }
@@ -1209,10 +1182,8 @@
   }
 
   function startSleep() {
-    stopRitual();
-    ritualKind = 'sleep';
+    stopSleep();
     const totalMs = state.sleepMin * 60000, start = Date.now(), startBr = state.brightness;
-    updateRitualButtons();
     log(`수면 디밍 시작 (${state.sleepMin}분, 스톤 밝기 ${startBr}% → 0%)`);
     const step = () => {
       const elapsed = Date.now() - start;
@@ -1222,33 +1193,36 @@
       if (p >= 1) {
         if (writer) sendStopMood();
         state.power = false; applyUI();
-        stopRitual('수면 디밍 완료 · 스톤 소등');
+        stopSleep('수면 디밍 완료 · 스톤 소등');
         return;
       }
-      $('liveStripTxt').textContent = `🌙 수면 디밍 · ${left}분 남음 · 스톤 ${br}%`;
+      $('subSleep').textContent = `${left}분 남음 · 스톤 ${br}%`;
+      $('btnSleepStart').textContent = `수면 디밍 중지 (${left}분 남음)`;
       const r=Math.round(255-p*45), g=Math.round(145*Math.pow(1-p,1.4)), b=Math.round(52*Math.pow(1-p,2));
       if (writer) sendCmd('DIM', 0x0212, [br,1,r,g,b], true);
     };
-    step(); ritualTimer = setInterval(step, 4000);
+    sleepTimer = setInterval(step, 4000);
+    updateRitualButtons();
+    step();
   }
 
   function startWake() {
-    stopRitual();
-    ritualKind = 'wake';
+    stopWake();
     const [hh,mm] = state.wakeTime.split(':').map(Number);
     const target = new Date(); target.setHours(hh, mm, 0, 0);
     if (target.getTime() <= Date.now()) target.setDate(target.getDate()+1);
     const rampMs = state.wakeRamp * 60000; let chimed = false;
-    updateRitualButtons();
     log(`일출 기상 예약 (${state.wakeTime}, ${state.wakeRamp}분 전부터 스톤 점등)`);
     const step = () => {
       const remain = target.getTime() - Date.now();
       if (remain > rampMs) {
-        $('liveStripTxt').textContent = `🌅 일출 기상 대기 · ${state.wakeTime} (${state.wakeRamp}분 전 스톤 점등)`;
+        $('subWake').textContent = `${state.wakeTime} 대기 중`;
+        $('btnWakeStart').textContent = `일출 기상 예약 취소 (${state.wakeTime})`;
       } else {
         const p = Math.min(1, Math.max(0, 1 - remain/rampMs));
         const br=Math.max(3,Math.round(p*100)), r=255, g=Math.round(90+p*145), b=Math.round(35+p*165);
-        $('liveStripTxt').textContent = remain<=0 ? `🌅 일출 기상 완료 · 스톤 100%` : `🌅 스톤 일출 중 · ${br}%`;
+        $('subWake').textContent = remain<=0 ? '일출 완료 · 스톤 100%' : `일출 중 · 스톤 ${br}%`;
+        $('btnWakeStart').textContent = remain<=0 ? '일출 기상 완료 (닫기)' : `일출 중 · 취소 (${br}%)`;
         if (writer) sendCmd('SUNRISE', 0x0212, [br,1,r,g,b], true);
         if (p>=0.98 && !chimed) {
           chimed = true;
@@ -1257,31 +1231,32 @@
         }
       }
     };
-    step(); ritualTimer = setInterval(step, 5000);
+    wakeTimer = setInterval(step, 5000);
+    updateRitualButtons();
+    step();
   }
 
-  // Brass toggle switches toggle immediately; card bodies navigate to Timer tab
+  // Brass toggle switches toggle independently; card bodies navigate to Timer tab
   $('pillSleep').addEventListener('click', e => {
     e.stopPropagation();
-    if (ritualKind === 'sleep') stopRitual('수면 디밍 중지');
+    if (sleepTimer) stopSleep('수면 디밍 중지');
     else startSleep();
   });
   $('pillWake').addEventListener('click', e => {
     e.stopPropagation();
-    if (ritualKind === 'wake') stopRitual('일출 기상 예약 취소');
+    if (wakeTimer) stopWake('일출 기상 예약 취소');
     else startWake();
   });
   $('cardSleepQuick').addEventListener('click', () => switchTab('timer'));
   $('cardWakeQuick').addEventListener('click', () => switchTab('timer'));
   $('btnSleepStart').addEventListener('click', () => {
-    if (ritualKind === 'sleep') stopRitual('수면 디밍 중지');
+    if (sleepTimer) stopSleep('수면 디밍 중지');
     else startSleep();
   });
   $('btnWakeStart').addEventListener('click', () => {
-    if (ritualKind === 'wake') stopRitual('일출 기상 예약 취소');
+    if (wakeTimer) stopWake('일출 기상 예약 취소');
     else startWake();
   });
-  $('btnLiveStop').addEventListener('click', () => stopRitual('예약 중지'));
 
   window.addEventListener('beforeunload', () => {
     keepReading = false;
