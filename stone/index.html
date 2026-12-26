@@ -435,10 +435,79 @@
     transform: translate(-50%, -50%);
     pointer-events: none;
   }
-  .swatches { display: flex; gap: 9px; flex-wrap: wrap; justify-content: center; }
-  .sw-btn {
-    width: 28px; height: 28px; border-radius: 50%;
-    border: 1.5px solid rgba(38,33,28,.2); cursor: pointer; padding: 0;
+  /* 6 editable saved color slots (below the wheel) */
+  .slot-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 296px;
+  }
+  .slots {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    max-width: 232px;
+  }
+  .slot-btn {
+    appearance: none;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 34px;
+    justify-self: center;
+    border-radius: 50%;
+    border: 1.5px solid rgba(38,33,28,.22);
+    padding: 0;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--muted);
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    transition: transform .12s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .slot-btn:active { transform: scale(.94); }
+  .slot-btn.empty {
+    background: transparent;
+    border-style: dashed;
+    border-color: var(--hair-strong);
+  }
+  .slot-btn.sel {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px var(--ink);
+  }
+  .slot-tools { display: flex; gap: 6px; flex: none; }
+  .slot-tool {
+    appearance: none;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--hair-strong);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    padding: 0 0 2px;
+    cursor: pointer;
+  }
+  .slot-tool:active { transform: scale(.94); }
+  .slot-hint {
+    margin: -6px 0 0;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.5;
   }
 
   .mode-row {
@@ -615,6 +684,139 @@
     margin: 10px 0 0;
     line-height: 1.5;
   }
+  .timer-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin: -4px 0 12px;
+    line-height: 1.5;
+  }
+
+  /* Device tab: info rows, FAQ, support & toast */
+  .link-list { display: flex; flex-direction: column; }
+  .link-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 2px;
+    border: 0;
+    border-top: 1px solid var(--hair);
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .link-list > .link-row:first-child { border-top: 0; }
+  .link-row .arrow { color: var(--muted); font-size: 12px; font-weight: 500; flex: none; transition: transform .18s ease; }
+  details.faq { border-top: 1px solid var(--hair); }
+  details.faq > summary { list-style: none; border-top: 0; }
+  details.faq > summary::-webkit-details-marker { display: none; }
+  details.faq[open] > summary { padding-bottom: 6px; }
+  details.faq[open] > summary .arrow { transform: rotate(180deg); }
+  .faq-body { display: flex; flex-direction: column; gap: 8px; padding: 2px 0 12px; }
+  .faq-item {
+    background: var(--paper);
+    border: 1px solid var(--hair);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .faq-item h4 { margin: 0 0 4px; font-size: 12.5px; font-weight: 700; }
+  .faq-item p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+  .conn-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 10px 0 0;
+    line-height: 1.5;
+  }
+  .support-btn {
+    appearance: none;
+    width: 100%;
+    border: 1px solid rgba(140,107,50,.45);
+    background: linear-gradient(180deg, rgba(194,155,86,.16), rgba(194,155,86,.05));
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 13px 14px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .support-btn:active { transform: scale(.99); }
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(38,33,28,.42);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+  .sheet-backdrop[hidden] { display: none; }
+  .sheet-backdrop.show { opacity: 1; }
+  .sheet {
+    width: 100%;
+    max-width: 520px;
+    background: var(--card);
+    border: 1px solid var(--hair-strong);
+    border-radius: 22px;
+    padding: 20px 18px 18px;
+    box-shadow: 0 -10px 34px rgba(38,33,28,.22);
+    transform: translateY(14px);
+    transition: transform .22s ease;
+  }
+  .sheet-backdrop.show .sheet { transform: translateY(0); }
+  .sheet-grip { width: 38px; height: 4px; border-radius: 999px; background: var(--hair-strong); margin: 0 auto 16px; }
+  .sheet h3 { margin: 0; text-align: center; font-size: 1.05rem; font-weight: 700; }
+  .sheet-sub { margin: 8px 0 16px; text-align: center; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .acct-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: var(--paper);
+    border: 1px solid var(--hair);
+    border-radius: 14px;
+    padding: 14px 12px;
+    margin-bottom: 14px;
+  }
+  .acct-bank { font-size: 11.5px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
+  .acct-num { font-size: 1.08rem; font-weight: 700; letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+  .sheet-actions { display: grid; gap: 8px; }
+  .sheet-actions .action-btn { margin-top: 0; }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 16px);
+    transform: translate(-50%, 8px);
+    z-index: 70;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 999px;
+    box-shadow: 0 8px 22px rgba(38,33,28,.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    max-width: calc(100vw - 32px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
 </head>
 <body>
@@ -724,14 +926,14 @@
         </div>
         <div class="wheel-thumb" id="wheelThumb"></div>
       </div>
-      <div class="swatches">
-        <button class="sw-btn" type="button" data-rgb="255,190,115" style="background:#FFBE73"></button>
-        <button class="sw-btn" type="button" data-rgb="255,232,200" style="background:#FFE8C8"></button>
-        <button class="sw-btn" type="button" data-rgb="240,126,104" style="background:#F07E68"></button>
-        <button class="sw-btn" type="button" data-rgb="126,192,168" style="background:#7EC0A8"></button>
-        <button class="sw-btn" type="button" data-rgb="118,162,238" style="background:#76A2EE"></button>
-        <button class="sw-btn" type="button" data-rgb="178,142,226" style="background:#B28EE2"></button>
+      <div class="slot-bar">
+        <div class="slots" id="colorSlots" role="group" aria-label="저장한 컬러 슬롯 6개"></div>
+        <div class="slot-tools">
+          <button class="slot-tool" id="btnSlotSave" type="button" aria-label="지금 색을 선택한 슬롯에 저장" title="지금 색을 선택한 슬롯에 저장">+</button>
+          <button class="slot-tool" id="btnSlotClear" type="button" aria-label="선택한 슬롯 비우기" title="선택한 슬롯 비우기">−</button>
+        </div>
       </div>
+      <p class="slot-hint" id="slotHint">슬롯을 누르면 바로 적용 · 길게 누르거나 + / − 로 저장 · 비우기</p>
     </div>
 
     <div class="card">
@@ -771,19 +973,20 @@
   <!-- Tab 3: 타이머 (스톤 본체 밝기만 조절) -->
   <section class="tab-pane" id="pane-timer">
     <div class="card">
-      <div class="card-title"><span>🌙 수면 디밍</span><span>스톤 조명만 서서히 소등</span></div>
+      <div class="card-title"><span>🌙 수면 디밍</span><span>스톤 조명만</span></div>
+      <p class="timer-desc">스톤 조명을 서서히 끄는 취침 타이머</p>
       <div class="chip-row" id="sleepChips">
         <button class="chip" type="button" data-min="15" aria-pressed="false">15분</button>
         <button class="chip" type="button" data-min="30" aria-pressed="true">30분</button>
         <button class="chip" type="button" data-min="45" aria-pressed="false">45분</button>
         <button class="chip" type="button" data-min="60" aria-pressed="false">60분</button>
       </div>
-      <p class="timer-note">이 기기 화면은 그대로 두고, 실제 스톤 무드등만 호박빛 → 딥레드 → 꺼짐 순서로 내려가요.</p>
       <button class="action-btn" id="btnSleepStart" type="button">수면 디밍 시작</button>
     </div>
 
     <div class="card">
-      <div class="card-title"><span>🌅 일출 기상</span><span>스톤 조명만 서서히 점등</span></div>
+      <div class="card-title"><span>🌅 일출 기상</span><span>스톤 조명만</span></div>
+      <p class="timer-desc">설정 시각 전부터 빛을 서서히 올리는 기상 알람</p>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
         <span style="font-size:14px;font-weight:600;">기상 시각</span>
         <input class="time-input" id="wakeTime" type="time" value="07:00">
@@ -797,7 +1000,7 @@
         <span style="font-size:13.5px;font-weight:600;">기본 알람소리 (차임벨)</span>
         <button class="mini-pill on" id="pillWakeChime" type="button" aria-label="기본 알람소리 켜기/끄기" aria-pressed="true"></button>
       </div>
-      <p class="timer-note">기상 전부터 스톤 무드등만 0% → 100% 따뜻한 아침빛으로 켜져요. (탭을 열어 두시면 작동해요)</p>
+      <p class="timer-note" style="margin-bottom:2px;">탭을 열어 둔 동안에만 작동해요.</p>
       <button class="action-btn alt" id="btnWakeStart" type="button">일출 기상 예약 켜기</button>
     </div>
   </section>
@@ -805,7 +1008,7 @@
   <!-- Tab 4: 기기 -->
   <section class="tab-pane" id="pane-device">
     <div class="card">
-      <div class="card-title"><span>배터리 · 상태</span><span>v1.5</span></div>
+      <div class="card-title"><span>배터리 · 상태</span><span>v2.2.1</span></div>
       <div class="info-grid">
         <div class="info-tile"><div class="info-k">내 폰 배터리</div><div class="info-v" id="infoPhoneBat">-</div></div>
         <div class="info-tile"><div class="info-k">스톤 배터리*</div><div class="info-v" id="infoStoneBat">-</div></div>
@@ -818,15 +1021,70 @@
       <div class="btn-wrap">
         <button class="soft-btn" id="btnConnectDev" type="button">스톤 연결</button>
         <button class="soft-btn" id="btnRefreshInfo" type="button">상태 새로 읽기</button>
-        <button class="soft-btn danger" id="btnDisconnect" type="button">연결 해제</button>
+        <button class="soft-btn danger" id="btnDisconnect" type="button">제어 해제</button>
       </div>
+      <p class="conn-note">제어 해제 = 조명 제어(GAIA)만 해제 · 스피커 오디오(A2DP)는 유지</p>
     </div>
 
     <div class="card">
       <div class="card-title"><span>연결 로그</span><button class="soft-btn" id="btnCopyLog" type="button" style="padding:3px 9px;font-size:11px;border-radius:8px;">복사</button></div>
       <pre class="log" id="logBox">대기 중...</pre>
     </div>
+
+    <div class="card">
+      <div class="card-title"><span>정보 · 도움말</span></div>
+      <div class="link-list">
+        <a class="link-row" href="https://github.com/marcopark703/stone_manager/releases" target="_blank" rel="noopener noreferrer">
+          <span>업데이트 · 릴리스</span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-row" href="https://novabossa.co.kr/" target="_blank" rel="noopener noreferrer">
+          <span>만든 곳 · NOvaBOssA</span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-row" href="mailto:marco@novabossa.co.kr?subject=%5BSTONE%20Manager%20Web%5D%20%EC%98%A4%EB%A5%98%20%EC%8B%A0%EA%B3%A0">
+          <span>오류 신고하기</span><span class="arrow" aria-hidden="true">✉</span>
+        </a>
+        <details class="faq">
+          <summary class="link-row"><span>자주 묻는 질문</span><span class="arrow" aria-hidden="true">⌄</span></summary>
+          <div class="faq-body">
+            <div class="faq-item">
+              <h4>제어 해제와 스피커 오디오</h4>
+              <p>‘제어 해제’는 조명을 다루는 제어 연결(GAIA)만 끊어요. 블루투스 스피커 오디오(A2DP)는 그대로 이어져서 음악이 끊기지 않아요.</p>
+            </div>
+            <div class="faq-item">
+              <h4>일출 기상과 브라우저 탭</h4>
+              <p>웹앱의 수면 디밍·일출 기상은 이 탭을 열어 둔 동안에만 동작해요. 화면이 꺼지거나 탭이 닫히면 멈출 수 있어요. 폰이 꺼져 있어도 도는 예약은 안드로이드 APK로 써요.</p>
+            </div>
+            <div class="faq-item">
+              <h4>안드로이드 APK</h4>
+              <p>같은 기능을 앱으로도 쓸 수 있어요. 릴리스 페이지에서 APK를 내려받고, 설치할 때 ‘출처를 알 수 없는 앱 설치’를 허용해 주세요.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="card">
+      <button class="support-btn" id="btnSupport" type="button">개발자 응원하기 <span aria-hidden="true">☕</span></button>
+    </div>
   </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="sheet-backdrop" id="supportSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="supportTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <h3 id="supportTitle">커피 한 잔으로 개발을 응원해 주세요</h3>
+    <p class="sheet-sub">작은 응원이 다음 업데이트에 큰 힘이 돼요.</p>
+    <div class="acct-box">
+      <span class="acct-bank">토스뱅크</span>
+      <span class="acct-num">1002-1217-2223</span>
+    </div>
+    <div class="sheet-actions">
+      <button class="action-btn" id="btnCopyAcct" type="button">계좌번호 복사</button>
+      <button class="soft-btn" id="btnCloseSheet" type="button" style="width:100%;padding:11px 16px;">닫기</button>
+    </div>
+  </div>
 </div>
 
 <!-- Bottom 4-Tab Bar -->
@@ -875,6 +1133,13 @@
   try { Object.assign(state, JSON.parse(localStorage.getItem(PREF_KEY) || '{}')); } catch {}
   const savePrefs = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify(state)); } catch {} };
 
+  // 6 editable saved colour slots (first install = the six curated swatches)
+  const DEFAULT_SLOTS = ['FFBE73','FFE8C8','F07E68','7EC0A8','76A2EE','B28EE2'];
+  const normHex = h => { const c = String(h == null ? '' : h).trim().replace(/^#/, '').toUpperCase(); return /^[0-9A-F]{6}$/.test(c) ? c : ''; };
+  if (!Array.isArray(state.slots)) state.slots = DEFAULT_SLOTS.slice();
+  state.slots = Array.from({ length: 6 }, (_, i) => state.slots[i] === undefined ? DEFAULT_SLOTS[i] : normHex(state.slots[i]));
+  if (!Number.isInteger(state.slotIndex) || state.slotIndex < 0 || state.slotIndex > 5) state.slotIndex = 0;
+
   // Tab switching
   function switchTab(name) {
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + name));
@@ -898,6 +1163,27 @@
     if (!msg) { el.className = 'notice'; el.textContent = ''; return; }
     el.className = 'notice show' + (kind ? ' ' + kind : '');
     el.textContent = msg;
+  }
+  let toastTimer = 0;
+  function showToast(msg) {
+    const el = $('toast');
+    if (!el || !msg) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
+    } catch {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); return ok;
+    } catch { return false; }
   }
   const hex = arr => Array.from(arr).map(b => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
   function frame(vendor, cmd, payload = []) {
@@ -949,6 +1235,7 @@
     document.querySelectorAll('#sleepChips .chip').forEach(c => c.setAttribute('aria-pressed', String(Number(c.dataset.min) === state.sleepMin)));
     document.querySelectorAll('#wakeChips .chip').forEach(c => c.setAttribute('aria-pressed', String(Number(c.dataset.ramp) === state.wakeRamp)));
     positionThumb();
+    renderSlots();
   }
 
   // Color Wheel
@@ -996,7 +1283,7 @@
     $('connDot').className = 'dot' + (status ? ' ' + status : '');
     $('connLabel').textContent = label;
     const top = $('btnConnectTop');
-    if (status === 'ok') { top.textContent = '연결됨'; top.classList.add('connected'); top.disabled = false; }
+    if (status === 'ok') { top.textContent = '제어 연결됨'; top.classList.add('connected'); top.disabled = false; }
     else if (status === 'busy') { top.textContent = '연결 중'; top.classList.remove('connected'); top.disabled = true; }
     else { top.textContent = '연결하기'; top.classList.remove('connected'); top.disabled = false; }
   }
@@ -1093,7 +1380,7 @@
       ]);
       port = nextPort;
       writer = port.writable.getWriter();
-      setConnUI('ok', '스톤 연결됨');
+      setConnUI('ok', '조명 제어 연결됨');
       log('port.open() 성공 ✅');
       readLoop();
       refreshInfo();
@@ -1145,7 +1432,12 @@
   $('btnConnectTop').addEventListener('click', connectUser);
   $('btnConnectDev').addEventListener('click', connectUser);
   $('btnRefreshInfo').addEventListener('click', refreshInfo);
-  $('btnDisconnect').addEventListener('click', async () => { await disconnect(); log('연결 해제 완료'); });
+  $('btnDisconnect').addEventListener('click', async () => {
+    const wasConnected = Boolean(port);
+    await disconnect();
+    log(wasConnected ? '제어 해제 완료 · 조명 제어만 해제 (스피커 오디오 유지)' : '제어 해제 · 이미 해제된 상태');
+    showToast(wasConnected ? '조명 제어만 해제했어요 · 스피커 오디오는 그대로 유지돼요' : '이미 해제된 상태예요');
+  });
   $('btnCopyLog').addEventListener('click', () => {
     const text = $('logBox').textContent || '';
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1159,13 +1451,75 @@
   document.querySelectorAll('#modeRow .mode-btn').forEach(btn => {
     btn.addEventListener('click', () => { state.mode = Number(btn.dataset.mode); state.power = true; applyUI(); savePrefs(); sendRunMood(); });
   });
-  document.querySelectorAll('.sw-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.rgb = btn.dataset.rgb.split(',').map(Number);
-      state.hue = rgbToHue(state.rgb); state.mode = 1; state.power = true;
-      applyUI(); savePrefs(); sendRunMood();
+  // 6 editable saved colour slots
+  const slotBtns = [];
+  function renderSlots() {
+    slotBtns.forEach((btn, i) => {
+      const h = state.slots[i];
+      const filled = Boolean(h);
+      const sel = state.slotIndex === i;
+      btn.className = 'slot-btn' + (filled ? '' : ' empty') + (sel ? ' sel' : '');
+      btn.style.background = filled ? '#' + h : '';
+      btn.textContent = filled ? '' : '+';
+      btn.setAttribute('aria-label', filled ? `슬롯 ${i + 1} · #${h}${sel ? ' (선택됨)' : ''}` : `슬롯 ${i + 1} · 비어 있음${sel ? ' (선택됨)' : ''}`);
+      btn.setAttribute('aria-pressed', String(sel));
     });
-  });
+  }
+  function applySlotColor(hexStr) {
+    const c = normHex(hexStr); if (!c) return;
+    state.rgb = [0, 2, 4].map(o => parseInt(c.slice(o, o + 2), 16));
+    state.hue = rgbToHue(state.rgb); state.mode = 1; state.power = true;
+    applyUI(); savePrefs(); sendRunMood();
+  }
+  function saveSlot(i) {
+    state.slots[i] = normHex(rgbToHex(state.rgb));
+    state.slotIndex = i;
+    renderSlots(); savePrefs();
+    showToast(`슬롯 ${i + 1}에 지금 색을 저장했어요`);
+  }
+  function clearSlot(i) {
+    state.slotIndex = i;
+    if (!state.slots[i]) { renderSlots(); savePrefs(); showToast(`슬롯 ${i + 1}은 이미 비어 있어요`); return; }
+    state.slots[i] = '';
+    renderSlots(); savePrefs();
+    showToast(`슬롯 ${i + 1}을 비웠어요`);
+  }
+  function initSlots() {
+    const box = $('colorSlots');
+    for (let i = 0; i < 6; i++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.slot = String(i);
+      let lpTimer = 0, lpFired = false;
+      btn.addEventListener('pointerdown', e => {
+        if (e.button !== undefined && e.button !== 0) return;
+        lpFired = false;
+        clearTimeout(lpTimer);
+        lpTimer = setTimeout(() => {
+          lpFired = true;
+          saveSlot(i);
+          if (navigator.vibrate) { try { navigator.vibrate(12); } catch {} }
+        }, 600);
+      });
+      const cancelLp = () => clearTimeout(lpTimer);
+      btn.addEventListener('pointerup', cancelLp);
+      btn.addEventListener('pointerleave', cancelLp);
+      btn.addEventListener('pointercancel', cancelLp);
+      btn.addEventListener('contextmenu', e => e.preventDefault());
+      btn.addEventListener('click', () => {
+        if (lpFired) { lpFired = false; return; }
+        state.slotIndex = i;
+        if (state.slots[i]) applySlotColor(state.slots[i]);
+        else { renderSlots(); savePrefs(); showToast('빈 슬롯이에요 · + 를 누르면 지금 색이 저장돼요'); }
+      });
+      box.appendChild(btn);
+      slotBtns.push(btn);
+    }
+    renderSlots();
+  }
+  initSlots();
+  $('btnSlotSave').addEventListener('click', () => saveSlot(state.slotIndex));
+  $('btnSlotClear').addEventListener('click', () => clearSlot(state.slotIndex));
   let bTimer=0, vTimer=0;
   $('rngBright').addEventListener('input', e => {
     state.brightness = Number(e.target.value); state.power = true;
@@ -1180,8 +1534,36 @@
     $('fillVol').style.width = `${(state.volume / 30) * 100}%`;
     savePrefs(); clearTimeout(vTimer); vTimer = setTimeout(() => sendCmd(`VOL(${state.volume})`, 0x0201, [state.volume], true), 60);
   });
-  document.querySelectorAll('[data-welcome]').forEach(b => b.addEventListener('click', () => sendCmd(`WELCOME_${b.dataset.welcome}`, 0x0242, [Number(b.dataset.welcome)])));
-  document.querySelectorAll('[data-alert]').forEach(b => b.addEventListener('click', () => sendCmd(`ALERT_${b.dataset.alert}`, 0x0222, [2, Number(b.dataset.alert)])));
+  document.querySelectorAll('[data-welcome]').forEach(b => b.addEventListener('click', () => {
+    if (!writer) { showToast('스톤이 연결된 상태에서만 미리 볼 수 있어요'); return; }
+    sendCmd(`WELCOME_${b.dataset.welcome}`, 0x0242, [Number(b.dataset.welcome)]);
+  }));
+  document.querySelectorAll('[data-alert]').forEach(b => b.addEventListener('click', () => {
+    if (!writer) { showToast('스톤이 연결된 상태에서만 보낼 수 있어요'); return; }
+    sendCmd(`ALERT_${b.dataset.alert}`, 0x0222, [2, Number(b.dataset.alert)]);
+  }));
+
+  // 개발자 응원하기 sheet + copy account
+  const supportSheet = $('supportSheet');
+  function openSupportSheet() {
+    supportSheet.hidden = false;
+    document.documentElement.classList.add('is-overlay');
+    requestAnimationFrame(() => supportSheet.classList.add('show'));
+    $('btnCloseSheet').focus();
+  }
+  function closeSupportSheet() {
+    supportSheet.classList.remove('show');
+    document.documentElement.classList.remove('is-overlay');
+    setTimeout(() => { if (!supportSheet.classList.contains('show')) supportSheet.hidden = true; }, 220);
+  }
+  $('btnSupport').addEventListener('click', openSupportSheet);
+  $('btnCloseSheet').addEventListener('click', closeSupportSheet);
+  supportSheet.addEventListener('click', e => { if (e.target === supportSheet) closeSupportSheet(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !supportSheet.hidden) closeSupportSheet(); });
+  $('btnCopyAcct').addEventListener('click', async () => {
+    const ok = await copyText('1002-1217-2223');
+    showToast(ok ? '계좌번호가 복사됐어요!' : '직접 길게 눌러 복사해 주세요');
+  });
 
   // Independent Sleep Dimming & Sunrise Wake (both can run simultaneously; zero layout shift)
   document.querySelectorAll('#sleepChips .chip').forEach(c => c.addEventListener('click', () => { state.sleepMin=Number(c.dataset.min); applyUI(); savePrefs(); }));
