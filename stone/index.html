@@ -427,30 +427,26 @@
     touch-action: none;
     user-select: none;
   }
-  .wheel-canvas { width: 100%; height: 100%; display: block; border-radius: 50%; cursor: crosshair; }
-  .wheel-inner {
-    position: absolute;
-    width: 64%; height: 64%;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle, rgba(var(--lamp-rgb), 0.44) 0%, rgba(var(--lamp-rgb), 0.1) 60%, transparent 78%),
-      var(--paper);
-    border: 1px solid var(--hair);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 4px;
-    pointer-events: none;
+  .wheel-canvas {
+    width: 100%; height: 100%; display: block; border-radius: 50%; cursor: crosshair;
+    box-shadow: 0 8px 20px rgba(38,33,28,.10), 0 1px 3px rgba(38,33,28,.12);
   }
-  .wheel-hex { font-size: 1.05rem; font-weight: 700; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
-  .wheel-mode { font-size: 12px; color: var(--muted); }
+  .wheel-canvas:focus-visible { outline: 2px solid var(--sage); outline-offset: 4px; }
+  /* full HSV disk: no center text — only the tactile colour thumb with a crisp ring */
   .wheel-thumb {
     position: absolute;
-    width: 28px; height: 28px;
+    left: 50%; top: 50%;
+    width: 30px; height: 30px;
     border-radius: 50%;
     background: var(--lamp);
     border: 3px solid #FFFDF9;
-    box-shadow: 0 2px 10px rgba(38,33,28,.35), 0 0 0 1px rgba(38,33,28,.2);
+    box-shadow:
+      0 0 0 1px rgba(38,33,28,.55),
+      0 3px 9px rgba(38,33,28,.38),
+      inset 0 1px 2px rgba(255,255,255,.45);
     transform: translate(-50%, -50%);
     pointer-events: none;
+    will-change: left, top;
   }
   /* 6 editable saved color slots (below the wheel) */
   .slot-bar {
@@ -975,15 +971,11 @@
     </div>
   </section>
 
-  <!-- Tab 2: 조명 (Hue Color Wheel + Modes + Effects) -->
+  <!-- Tab 2: 조명 (full HSV Color Disk + Modes + Effects) -->
   <section class="tab-pane" id="pane-ambient">
     <div class="card wheel-card">
       <div class="wheel-wrap" id="wheelWrap">
-        <canvas class="wheel-canvas" id="wheelCanvas" width="360" height="360"></canvas>
-        <div class="wheel-inner">
-          <div class="wheel-hex" id="hexOut">#F5B257</div>
-          <div class="wheel-mode" id="wheelMode">캔들</div>
-        </div>
+        <canvas class="wheel-canvas" id="wheelCanvas" width="720" height="720" tabindex="0" role="img" aria-label="조명 색상 원판"></canvas>
         <div class="wheel-thumb" id="wheelThumb"></div>
       </div>
       <div class="slot-bar">
@@ -1115,6 +1107,10 @@
           <summary class="link-row"><span>자주 묻는 질문</span><span class="arrow" aria-hidden="true">⌄</span></summary>
           <div class="faq-body">
             <div class="faq-item">
+              <h4>웹앱 연결 순서</h4>
+              <p>먼저 폰·PC 블루투스 설정에서 스톤(SL-100)을 페어링·연결한 뒤, 웹앱에서 '연결' 버튼을 눌러 주세요.</p>
+            </div>
+            <div class="faq-item">
               <h4>제어 해제와 스피커 오디오</h4>
               <p>‘제어 해제’는 조명을 다루는 제어 연결(GAIA)만 끊어요. 블루투스 스피커 오디오(A2DP)는 그대로 이어져서 음악이 끊기지 않아요.</p>
             </div>
@@ -1193,12 +1189,18 @@
     volume: 15,
     rgb: [245, 178, 87],
     hue: 35,
+    sat: 0.65,
     sleepMin: 30,
     wakeTime: '07:00',
     wakeRamp: 10,
     wakeChime: true
   };
   try { Object.assign(state, JSON.parse(localStorage.getItem(PREF_KEY) || '{}')); } catch {}
+  // v1.8: the full HSV disk persists saturation too; older saved prefs (hue only) re-derive (hue, sat) from rgb
+  if (typeof state.sat !== 'number' || !isFinite(state.sat) || state.sat < 0 || state.sat > 1) {
+    const hs = rgbToHueSat(state.rgb);
+    state.hue = hs.h; state.sat = hs.s;
+  }
   const savePrefs = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify(state)); } catch {} };
 
   // 6 editable saved colour slots (first install = the six curated swatches)
@@ -1263,19 +1265,22 @@
     return out;
   }
   const rgbToHex = ([r,g,b]) => '#' + [r,g,b].map(v => Math.max(0,Math.min(255,Math.round(v))).toString(16).toUpperCase().padStart(2,'0')).join('');
-  function hslToRgb(h, s, l) {
-    const c=(1-Math.abs(2*l-1))*s, x=c*(1-Math.abs((h/60)%2-1)), m=l-c/2;
-    let r=0,g=0,b=0;
-    if (h<60){r=c;g=x;} else if (h<120){r=x;g=c;} else if (h<180){g=c;b=x;}
-    else if (h<240){g=x;b=c;} else if (h<300){r=x;b=c;} else {r=c;b=x;}
-    return [Math.round((r+m)*255), Math.round((g+m)*255), Math.round((b+m)*255)];
+  // HSV (V=1) is what the full colour disk shows: rim = pure vivid hue (S=1), centre = white (S=0)
+  function hsvToRgb(h, s, v = 1) {
+    h = ((h % 360) + 360) % 360;
+    const c = v * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = v - c;
+    let r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; } else if (h < 180) { g = c; b = x; }
+    else if (h < 240) { g = x; b = c; } else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
+    return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
   }
-  function rgbToHue([r,g,b]) {
-    r/=255; g/=255; b/=255;
-    const max=Math.max(r,g,b), min=Math.min(r,g,b), d=max-min;
-    if (!d) return 35;
-    let h = max===r ? ((g-b)/d)%6 : max===g ? (b-r)/d+2 : (r-g)/d+4;
-    return (h*60+360)%360;
+  function rgbToHueSat([r, g, b]) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+    const s = max ? d / max : 0;
+    if (!d) return { h: state.hue || 0, s };
+    let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return { h: (h * 60 + 360) % 360, s };
   }
 
   function applyUI() {
@@ -1283,8 +1288,7 @@
     const hx = rgbToHex(state.rgb);
     document.documentElement.style.setProperty('--lamp', hx);
     document.documentElement.style.setProperty('--lamp-rgb', `${r}, ${g}, ${b}`);
-    $('hexOut').textContent = hx;
-    $('wheelMode').textContent = state.power ? (MODE_NAMES[state.mode] || '단색') : '꺼짐';
+    $('wheelCanvas').setAttribute('aria-label', `조명 색상 원판 · 현재 색 ${hx}${state.power ? '' : ' · 꺼짐'}`);
     $('hero').classList.toggle('is-off', !state.power);
     const photo = $('heroPhoto');
     if (photo) {
@@ -1309,25 +1313,45 @@
     renderSlots();
   }
 
-  // Color Wheel
+  // Color Disk — full HSV (V=1): conic hue ring filling the whole disc + radial white→transparent overlay
   const canvas = $('wheelCanvas'), ctx = canvas.getContext('2d');
+  const DISK_RATIO = 0.485; // visual radius as a fraction of the wrap / canvas size
   (function drawWheel() {
-    const size = canvas.width, cx = size/2, cy = size/2;
-    const outer = size*0.485, inner = size*0.365;
-    for (let deg=0; deg<360; deg++) {
-      ctx.beginPath();
-      ctx.arc(cx, cy, (outer+inner)/2, (deg-0.8)*Math.PI/180, (deg+0.8)*Math.PI/180);
-      ctx.strokeStyle = `hsl(${deg}, 88%, 63%)`;
-      ctx.lineWidth = outer-inner;
-      ctx.stroke();
+    const size = canvas.width, cx = size / 2, cy = size / 2, R = size * DISK_RATIO;
+    ctx.clearRect(0, 0, size, size);
+    // 1) hue sweep around the full disc (angle 0 = right = hue 0°, clockwise like atan2(dy, dx))
+    if (ctx.createConicGradient) {
+      const hues = ctx.createConicGradient(0, cx, cy);
+      for (let a = 0; a <= 360; a += 30) hues.addColorStop(a / 360, `hsl(${a}, 100%, 50%)`);
+      ctx.fillStyle = hues;
+    } else {
+      for (let deg = 0; deg < 360; deg += 1.5) {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, R, (deg - 1.5) * Math.PI / 180, (deg + 1.5) * Math.PI / 180);
+        ctx.closePath();
+        ctx.fillStyle = `hsl(${deg}, 100%, 50%)`;
+        ctx.fill();
+      }
     }
-    ctx.beginPath(); ctx.arc(cx,cy,outer,0,Math.PI*2); ctx.strokeStyle='rgba(38,33,28,0.22)'; ctx.lineWidth=2; ctx.stroke();
-    ctx.beginPath(); ctx.arc(cx,cy,inner,0,Math.PI*2); ctx.strokeStyle='rgba(38,33,28,0.22)'; ctx.lineWidth=2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+    // 2) white at the centre → transparent at the rim = HSV saturation ramp (centre S=0, rim S=1)
+    const fade = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+    fade.addColorStop(0, 'rgba(255,255,255,1)');
+    fade.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = fade;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+    // 3) crisp rim
+    ctx.beginPath(); ctx.arc(cx, cy, R - size * 0.002, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(38,33,28,0.22)';
+    ctx.lineWidth = size * 0.005;
+    ctx.stroke();
   })();
   function positionThumb() {
     const rect = $('wheelWrap').getBoundingClientRect();
     if (!rect.width) return;
-    const r = rect.width * 0.425;
+    const sat = Math.max(0, Math.min(1, Number(state.sat) || 0));
+    const r = rect.width * DISK_RATIO * sat;
     const rad = state.hue * Math.PI / 180;
     $('wheelThumb').style.left = `${50 + (r * Math.cos(rad) / rect.width) * 100}%`;
     $('wheelThumb').style.top = `${50 + (r * Math.sin(rad) / rect.width) * 100}%`;
@@ -1335,11 +1359,14 @@
   let dragging = false, lastColorSend = 0;
   function pickWheel(e) {
     const rect = $('wheelWrap').getBoundingClientRect();
-    const dx = e.clientX - (rect.left + rect.width/2);
-    const dy = e.clientY - (rect.top + rect.height/2);
+    const dx = e.clientX - (rect.left + rect.width / 2);
+    const dy = e.clientY - (rect.top + rect.height / 2);
+    const radius = rect.width * DISK_RATIO;
     let deg = Math.atan2(dy, dx) * 180 / Math.PI;
     if (deg < 0) deg += 360;
-    state.hue = deg; state.rgb = hslToRgb(deg, 0.85, 0.62); state.mode = 1; state.power = true;
+    const sat = Math.max(0, Math.min(1, Math.hypot(dx, dy) / radius));
+    state.hue = deg; state.sat = sat;
+    state.rgb = hsvToRgb(deg, sat, 1.0); state.mode = 1; state.power = true;
     applyUI(); savePrefs();
     const now = Date.now();
     if (now - lastColorSend >= 90) { lastColorSend = now; sendRunMood(true); }
@@ -1347,6 +1374,18 @@
   canvas.addEventListener('pointerdown', e => { dragging=true; canvas.setPointerCapture(e.pointerId); pickWheel(e); });
   canvas.addEventListener('pointermove', e => { if (dragging) pickWheel(e); });
   canvas.addEventListener('pointerup', e => { if (!dragging) return; dragging=false; pickWheel(e); sendRunMood(); });
+  canvas.addEventListener('pointercancel', () => { dragging = false; });
+  canvas.addEventListener('keydown', e => {
+    const step = e.shiftKey ? 10 : 3;
+    if (e.key === 'ArrowLeft') state.hue = (state.hue - step + 360) % 360;
+    else if (e.key === 'ArrowRight') state.hue = (state.hue + step) % 360;
+    else if (e.key === 'ArrowUp') state.sat = Math.min(1, state.sat + 0.04);
+    else if (e.key === 'ArrowDown') state.sat = Math.max(0, state.sat - 0.04);
+    else return;
+    e.preventDefault();
+    state.rgb = hsvToRgb(state.hue, state.sat, 1.0); state.mode = 1; state.power = true;
+    applyUI(); savePrefs(); sendRunMood();
+  });
   window.addEventListener('resize', positionThumb);
 
   // Bluetooth Web Serial
@@ -1586,7 +1625,8 @@
   function applySlotColor(hexStr) {
     const c = normHex(hexStr); if (!c) return;
     state.rgb = [0, 2, 4].map(o => parseInt(c.slice(o, o + 2), 16));
-    state.hue = rgbToHue(state.rgb); state.mode = 1; state.power = true;
+    const hs = rgbToHueSat(state.rgb);
+    state.hue = hs.h; state.sat = hs.s; state.mode = 1; state.power = true;
     applyUI(); savePrefs(); sendRunMood();
   }
   function saveSlot(i) {
