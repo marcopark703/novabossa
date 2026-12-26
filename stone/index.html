@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F5F1E8">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>STONE Manager — SL-100</title>
+<title>STONE</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -25,7 +25,9 @@
     --sage-track: #BDC8B7;
     --sage-track-deep: #9CB094;
     --sage-soft: rgba(122, 138, 114, 0.16);
+    --brass: #B99452;
     --brass-deep: #8C6B32;
+    --border: #E3DCCD;
     --lamp: #F5B257;
     --lamp-rgb: 245, 178, 87;
     --ok: #5B7A5E;
@@ -50,34 +52,29 @@
   .shell {
     max-width: 520px;
     margin: 0 auto;
+    min-height: calc(100dvh - max(16px, env(safe-area-inset-top)) - var(--tab-h) - max(20px, env(safe-area-inset-bottom)));
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
 
-  /* Header */
+  /* Header — one row: serif SKY STONE left, ● status pill right */
   .topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 4px 2px 10px;
+    padding: 2px 2px 6px;
   }
-  .brand { min-width: 0; }
-  .brand h1 {
+  .brand-title {
     margin: 0;
-    font-size: 1.32rem;
-    font-weight: 600;
+    font-family: Georgia, "Times New Roman", "Nanum Myeongjo", serif;
+    font-size: 20px;
+    font-weight: 500;
     letter-spacing: 0.12em;
     line-height: 1.1;
-  }
-  .brand-sub {
-    margin-top: 4px;
-    font-size: 11.5px;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    color: var(--ink);
+    white-space: nowrap;
   }
   .dot {
     width: 6.5px; height: 6.5px; border-radius: 50%;
@@ -87,43 +84,27 @@
   .dot.busy { background: #C29B56; animation: pulse 1s infinite alternate; }
   @keyframes pulse { from { opacity: .4; } to { opacity: 1; } }
 
-  .top-actions { display: flex; align-items: center; gap: 8px; }
-  .power-btn {
-    appearance: none;
-    width: 40px; height: 40px;
-    border-radius: 50%;
-    border: 1.3px solid var(--hair-strong);
-    background: var(--card);
-    color: var(--muted);
-    cursor: pointer;
-    display: grid; place-items: center;
-    transition: all .2s ease;
-    box-shadow: 0 2px 6px rgba(38,33,28,.06);
-  }
-  .power-btn.on {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: #F4D899;
-    box-shadow: 0 4px 12px rgba(38,33,28,.2);
-  }
-  .power-btn svg { width: 18px; height: 18px; }
-
   .connect-pill {
     appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     border: 1px solid var(--hair-strong);
     background: var(--card);
-    color: var(--ink);
+    color: var(--muted);
     border-radius: 999px;
-    height: 36px;
+    height: 34px;
     padding: 0 13px;
     font-family: inherit;
     font-size: 12px;
     font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
     transition: all .18s ease;
   }
-  .connect-pill.connected { border-color: var(--ok); color: #365038; background: rgba(91,122,94,.1); }
-  .connect-pill:disabled { opacity: .45; cursor: not-allowed; }
+  .connect-pill.connected { border-color: rgba(91,122,94,.55); color: #365038; background: rgba(91,122,94,.1); }
+  .connect-pill.busy { color: var(--brass-deep); border-color: rgba(185,148,82,.55); }
+  .connect-pill:disabled { cursor: default; }
 
   .notice {
     display: none;
@@ -141,19 +122,22 @@
   /* Tabs */
   .tab-pane { display: none; flex-direction: column; gap: 18px; }
   .tab-pane.active { display: flex; }
+  /* Home: three groups (photo + mini player / brass sliders / ritual cards) share the viewport height */
+  #pane-home.active { flex: 1; justify-content: space-between; gap: 18px; }
+  #pane-home > .sliders { padding-bottom: 4px; }
 
   /* Hero Real SL-100 (Tab 1) */
   .hero {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 14px 8px 6px;
+    padding: 12px 8px 0;
     text-align: center;
     position: relative;
   }
   .hero-stage {
     position: relative;
-    width: min(240px, 68vw);
+    width: min(240px, 68vw, max(170px, 36dvh));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -206,23 +190,56 @@
     height: auto;
     display: block;
     border-radius: 12px;
-    filter: drop-shadow(0 18px 22px rgba(38, 33, 28, 0.24));
-    transition: opacity .3s ease, filter .3s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    filter: saturate(1) drop-shadow(0 18px 22px rgba(38, 33, 28, 0.24));
+    transition: opacity .45s ease, filter .45s ease, transform .12s ease;
   }
+  .hero-img:active { transform: scale(.97); }
+  .hero-img:focus-visible { outline: 2px solid var(--sage); outline-offset: 4px; }
   .hero.is-off .hero-glow { opacity: 0.08; }
-  .hero.is-off .hero-img { opacity: 0.62; filter: grayscale(0.45) drop-shadow(0 12px 16px rgba(38,33,28,.16)); }
-  .hero-title {
-    margin: 2px 0 0;
-    font-size: 1.25rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
+  .hero.is-off .hero-img { opacity: 0.62; filter: saturate(.55) drop-shadow(0 12px 16px rgba(38,33,28,.16)); }
+  .hero.is-off .hero-img:active { transform: scale(.97); }
+
+  /* Compact Hanji/Ink/Brass mini media player (GAIA 0x021F) */
+  .mini-player {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    height: 50px;
+    margin-top: 2px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 0 rgba(255,255,255,.6), 0 4px 10px rgba(38,33,28,.05);
   }
-  .hero-sub {
-    margin: 4px 0 0;
-    font-size: 12.5px;
-    color: var(--muted);
-    font-style: italic;
+  .mp-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform .12s ease, background .22s ease, color .22s ease;
   }
+  .mp-btn:active { transform: scale(.92); }
+  .mp-btn:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+  .mp-btn svg { width: 23px; height: 23px; display: block; opacity: .72; }
+  .mp-play { background: var(--brass); color: var(--card); }
+  .mp-play svg { width: 21px; height: 21px; opacity: 1; }
+  .mp-play .ic-pause { display: none; }
+  .mp-play.is-playing { background: var(--ink); color: #D4B06A; }
+  .mp-play.is-playing .ic-play { display: none; }
+  .mp-play.is-playing .ic-pause { display: block; }
 
   /* Detailed Tactile Sliders with REAL SL-100 Brass Knob */
   .sliders {
@@ -624,6 +641,46 @@
     word-break: break-all;
   }
 
+  /* 설정 tab: compact Hanji/Ink APK banner */
+  .apk-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: linear-gradient(135deg, #2E2822 0%, #26211C 58%, #352B1F 100%);
+    border: 1px solid rgba(185,148,82,.42);
+    border-radius: 18px;
+    padding: 15px 16px;
+    color: var(--paper);
+    box-shadow: 0 8px 20px rgba(38,33,28,.16);
+  }
+  .apk-banner-text { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .apk-banner-title { font-size: 14px; font-weight: 700; letter-spacing: .01em; color: #F7EFDF; }
+  .apk-banner-sub { font-size: 11.5px; color: rgba(245,241,232,.68); line-height: 1.45; }
+  .apk-banner-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    border: 1px solid rgba(212,176,106,.6);
+    background: linear-gradient(180deg, #CDA960, #B99452);
+    color: #221C14;
+    font-size: 12.5px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 9px 14px;
+    white-space: nowrap;
+    box-shadow: 0 3px 8px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,245,214,.5);
+    transition: transform .12s ease, filter .18s ease;
+  }
+  .apk-banner-btn:active { transform: scale(.96); }
+  .apk-banner-btn:focus-visible { outline: 2px solid #E4C688; outline-offset: 2px; }
+  @media (max-width: 340px) {
+    .apk-banner { flex-direction: column; align-items: stretch; }
+    .apk-banner-btn { justify-content: center; }
+  }
+
   /* Bottom Navigation Bar (Matching 05-muji-quiet.png!) */
   .tabbar {
     position: fixed;
@@ -648,7 +705,8 @@
     appearance: none;
     border: 0;
     background: transparent;
-    color: var(--muted);
+    color: var(--ink);
+    opacity: .42;
     font-family: inherit;
     font-size: 11px;
     font-weight: 500;
@@ -659,15 +717,16 @@
     justify-content: center;
     gap: 4px;
     position: relative;
+    transition: opacity .18s ease;
   }
-  .tab-btn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.7; }
-  .tab-btn[aria-selected="true"] { color: #3D4A35; font-weight: 700; }
+  .tab-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+  .tab-btn[aria-selected="true"] { opacity: 1; font-weight: 700; }
   .tab-btn[aria-selected="true"]::before {
     content: "";
     position: absolute;
-    top: 4px;
-    width: 5px; height: 5px;
-    border-radius: 50%;
+    top: 7px;
+    width: 20px; height: 3px;
+    border-radius: 999px;
     background: var(--sage);
   }
 
@@ -821,37 +880,38 @@
 </head>
 <body>
 <div class="shell">
-  <!-- Header -->
+  <!-- Header (1-row: serif SKY STONE + status/connect pill) -->
   <header class="topbar">
-    <div class="brand">
-      <h1>STONE</h1>
-      <div class="brand-sub">
-        <span class="dot" id="connDot"></span>
-        <span id="connLabel">연결 안 됨</span>
-      </div>
-    </div>
-    <div class="top-actions">
-      <button class="connect-pill" id="btnConnectTop" type="button">연결하기</button>
-      <button class="power-btn on" id="btnPower" type="button" aria-label="무드등 전원">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="M12 3v8"/><path d="M6.8 6.8a8 8 0 1 0 10.4 0"/>
-        </svg>
-      </button>
-    </div>
+    <h1 class="brand-title">SKY STONE</h1>
+    <button class="connect-pill" id="btnConnectTop" type="button" aria-label="스톤 제어 연결하기">
+      <span class="dot" id="connDot"></span>
+      <span id="connLabel">연결 끊김</span>
+    </button>
   </header>
 
   <div class="notice" id="notice"></div>
 
-  <!-- Tab 1: 제어 (Pure Muji Home) -->
-  <section class="tab-pane active" id="pane-control">
+  <!-- Tab 1: 홈 (Pure Muji Home) -->
+  <section class="tab-pane active" id="pane-home">
     <div class="hero" id="hero">
       <div class="hero-stage">
         <div class="charge-badge" id="chargeBadge"></div>
         <div class="hero-glow"></div>
-        <img class="hero-img" src="./stone_speaker.png?v=1" alt="팬택 스카이 스톤 SL-100">
+        <img class="hero-img" id="heroPhoto" src="./stone_speaker.png?v=1" alt="팬택 스카이 스톤 SL-100" role="button" tabindex="0" aria-label="무드등 켜짐 · 눌러서 끄기" aria-pressed="true">
       </div>
-      <div class="hero-title">SKY STONE</div>
-      <div class="hero-sub" id="heroSub">캔들 · 밝기 80%</div>
+      <!-- Compact mini media player · CSR GAIA AV_REMOTE_CONTROL (vendor 0x000A, cmd 0x021F) -->
+      <div class="mini-player" id="miniPlayer" role="group" aria-label="미디어 재생 제어">
+        <button class="mp-btn" id="mpPrev" type="button" aria-label="이전 곡" title="이전 곡 (0x4C)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2.2v12H6zM20 6v12l-9-6z"/></svg>
+        </button>
+        <button class="mp-btn mp-play" id="mpPlay" type="button" aria-label="재생" aria-pressed="false" title="재생 (0x44)">
+          <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5h3.4v13H7zM13.6 5.5H17v13h-3.4z"/></svg>
+        </button>
+        <button class="mp-btn" id="mpNext" type="button" aria-label="다음 곡" title="다음 곡 (0x4B)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.8 6H18v12h-2.2zM4 6v12l9-6z"/></svg>
+        </button>
+      </div>
     </div>
 
     <div class="sliders">
@@ -1005,8 +1065,16 @@
     </div>
   </section>
 
-  <!-- Tab 4: 기기 -->
-  <section class="tab-pane" id="pane-device">
+  <!-- Tab 4: 설정 -->
+  <section class="tab-pane" id="pane-settings">
+    <div class="apk-banner">
+      <div class="apk-banner-text">
+        <div class="apk-banner-title">안드로이드 앱(APK) 받기</div>
+        <div class="apk-banner-sub">화면 꺼진 채 일출 기상 · 자동 재연결은 APK 추천</div>
+      </div>
+      <a class="apk-banner-btn" href="https://github.com/marcopark703/stone_manager/releases/latest" target="_blank" rel="noopener">받기 <span aria-hidden="true">↗</span></a>
+    </div>
+
     <div class="card">
       <div class="card-title"><span>배터리 · 상태</span><span>v2.2.1</span></div>
       <div class="info-grid">
@@ -1090,21 +1158,21 @@
 <!-- Bottom 4-Tab Bar -->
 <nav class="tabbar" aria-label="하단 탭">
   <div class="tabbar-inner">
-    <button class="tab-btn" type="button" data-tab="control" aria-selected="true">
-      <svg viewBox="0 0 24 24" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><circle cx="9" cy="8" r="2.2"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="15" cy="16" r="2.2"/></svg>
-      <span>제어</span>
+    <button class="tab-btn" type="button" data-tab="home" aria-selected="true">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
+      <span>홈</span>
     </button>
     <button class="tab-btn" type="button" data-tab="ambient" aria-selected="false">
-      <svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/></svg>
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3Z"/></svg>
       <span>조명</span>
     </button>
     <button class="tab-btn" type="button" data-tab="timer" aria-selected="false">
       <svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.6 1.6M9 3h6"/></svg>
       <span>타이머</span>
     </button>
-    <button class="tab-btn" type="button" data-tab="device" aria-selected="false">
-      <svg viewBox="0 0 24 24" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><circle cx="12" cy="14" r="3"/><circle cx="12" cy="7.5" r="0.8"/></svg>
-      <span>기기</span>
+    <button class="tab-btn" type="button" data-tab="settings" aria-selected="false">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+      <span>설정</span>
     </button>
   </div>
 </nav>
@@ -1218,8 +1286,11 @@
     $('hexOut').textContent = hx;
     $('wheelMode').textContent = state.power ? (MODE_NAMES[state.mode] || '단색') : '꺼짐';
     $('hero').classList.toggle('is-off', !state.power);
-    $('btnPower').classList.toggle('on', state.power);
-    $('heroSub').textContent = state.power ? `${MODE_NAMES[state.mode] || '단색'} · 밝기 ${state.brightness}%` : '무드등 꺼짐';
+    const photo = $('heroPhoto');
+    if (photo) {
+      photo.setAttribute('aria-label', state.power ? '무드등 켜짐 · 눌러서 끄기' : '무드등 꺼짐 · 눌러서 켜기');
+      photo.setAttribute('aria-pressed', String(state.power));
+    }
     $('rngBright').value = state.brightness;
     $('valBright').textContent = `${state.brightness}%`;
     $('fillBright').style.width = `${state.brightness}%`;
@@ -1280,12 +1351,13 @@
 
   // Bluetooth Web Serial
   function setConnUI(status, label) {
-    $('connDot').className = 'dot' + (status ? ' ' + status : '');
-    $('connLabel').textContent = label;
-    const top = $('btnConnectTop');
-    if (status === 'ok') { top.textContent = '제어 연결됨'; top.classList.add('connected'); top.disabled = false; }
-    else if (status === 'busy') { top.textContent = '연결 중'; top.classList.remove('connected'); top.disabled = true; }
-    else { top.textContent = '연결하기'; top.classList.remove('connected'); top.disabled = false; }
+    $('connDot').className = 'dot' + (status === 'ok' ? ' ok' : status === 'busy' ? ' busy' : '');
+    $('connLabel').textContent = status === 'ok' ? '제어 연결됨' : status === 'busy' ? '연결 중…' : '연결 끊김';
+    const pill = $('btnConnectTop');
+    pill.classList.toggle('connected', status === 'ok');
+    pill.classList.toggle('busy', status === 'busy');
+    pill.disabled = status === 'busy';
+    pill.setAttribute('aria-label', status === 'ok' ? '제어 연결됨 · 설정 열기' : '스톤 제어 연결하기');
   }
   async function sendCmd(label, cmd, payload = [], quiet = false) {
     if (!writer) return false;
@@ -1306,6 +1378,17 @@
     const payload = isAck ? raw.slice(1) : raw;
     // Log incoming event & info packets for wireless charging / protocol debugging
     log(`RX v=0x${vendor.toString(16).toUpperCase().padStart(4,'0')} cmd=0x${cmdId.toString(16).toUpperCase().padStart(4,'0')}: ${hex(pkt)}`);
+    // CSR GAIA AV_REMOTE_CONTROL (0x021F) — ack comes back as 0x821F with a 1-byte status
+    if (vendor === AV_VENDOR && cmd === 0x021F) {
+      if (isAck) {
+        const st = raw.length ? raw[0] : -1;
+        const stHex = st < 0 ? '--' : st.toString(16).toUpperCase().padStart(2, '0');
+        log(st === 0 ? `RX AV_REMOTE ACK (0x821F) status=0x${stHex} ✅ 펌웨어 실행됨` : `RX AV_REMOTE ACK (0x821F) status=0x${stHex} ⚠️ 거부/미지원 의심`);
+      } else {
+        log('RX AV_REMOTE 이벤트 (0x021F)');
+      }
+      return;
+    }
     if (vendor !== VENDOR_PT || (isAck && raw[0] !== 0)) return;
     const str = () => new TextDecoder().decode(payload).replace(/\0+$/, '').trim();
     if (cmd===0x0451 && payload.length) $('infoName').textContent = str() || 'STONE';
@@ -1358,7 +1441,7 @@
       showNotice('이 브라우저는 Web Serial(Bluetooth)을 지원하지 않아요. 안드로이드·PC 크롬 또는 엣지를 사용해 주세요.', 'warn');
       return;
     }
-    if (port) { switchTab('device'); return; }
+    if (port) { switchTab('settings'); return; }
     let nextPort = null;
     try {
       nextPort = await navigator.serial.requestPort({
@@ -1444,10 +1527,45 @@
       navigator.clipboard.writeText(text).then(() => { $('btnCopyLog').textContent = '복사됨'; setTimeout(() => { $('btnCopyLog').textContent = '복사'; }, 1400); }).catch(() => {});
     }
   });
-  $('btnPower').addEventListener('click', () => {
+  function toggleLampPower() {
     state.power = !state.power; applyUI(); savePrefs();
     if (state.power) sendRunMood(); else sendStopMood();
+    if (navigator.vibrate) { try { navigator.vibrate(8); } catch {} }
+  }
+  $('heroPhoto').addEventListener('click', toggleLampPower);
+  $('heroPhoto').addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleLampPower(); }
   });
+
+  // Mini media player — CSR GAIA AV_REMOTE_CONTROL (vendor 0x000A, command 0x021F)
+  // Payload = 1-byte Bluetooth AVRCP Pass-Through operation id: 0x44 PLAY · 0x46 PAUSE · 0x4B FORWARD · 0x4C BACKWARD
+  const AV_VENDOR = 0x000A, AV_CMD = 0x021F;
+  const AV_OP = { PLAY: 0x44, PAUSE: 0x46, FORWARD: 0x4B, BACKWARD: 0x4C };
+  let mediaPlaying = false;
+  function renderMiniPlayer() {
+    const btn = $('mpPlay');
+    btn.classList.toggle('is-playing', mediaPlaying);
+    btn.setAttribute('aria-label', mediaPlaying ? '일시정지' : '재생');
+    btn.setAttribute('aria-pressed', String(mediaPlaying));
+    btn.title = mediaPlaying ? '일시정지 (0x46)' : '재생 (0x44)';
+  }
+  async function sendAvRemote(name, op) {
+    if (!writer) { showToast('스톤이 연결된 상태에서만 사용할 수 있어요'); return false; }
+    const pkt = frame(AV_VENDOR, AV_CMD, [op]);
+    try {
+      await writer.write(pkt);
+      log(`TX AV_REMOTE ${name} (0x021F): ${hex(pkt)}`);
+      return true;
+    } catch (e) { log(`TX 오류 [AV_REMOTE ${name}]: ${e.message || e}`); return false; }
+  }
+  $('mpPrev').addEventListener('click', () => { sendAvRemote('BACKWARD(0x4C)', AV_OP.BACKWARD); });
+  $('mpNext').addEventListener('click', () => { sendAvRemote('FORWARD(0x4B)', AV_OP.FORWARD); });
+  $('mpPlay').addEventListener('click', async () => {
+    const op = mediaPlaying ? AV_OP.PAUSE : AV_OP.PLAY;
+    const ok = await sendAvRemote(mediaPlaying ? 'PAUSE(0x46)' : 'PLAY(0x44)', op);
+    if (ok) { mediaPlaying = !mediaPlaying; renderMiniPlayer(); }
+  });
+  renderMiniPlayer();
   document.querySelectorAll('#modeRow .mode-btn').forEach(btn => {
     btn.addEventListener('click', () => { state.mode = Number(btn.dataset.mode); state.power = true; applyUI(); savePrefs(); sendRunMood(); });
   });
@@ -1525,7 +1643,6 @@
     state.brightness = Number(e.target.value); state.power = true;
     $('valBright').textContent = `${state.brightness}%`;
     $('fillBright').style.width = `${state.brightness}%`;
-    $('heroSub').textContent = `${MODE_NAMES[state.mode] || '단색'} · 밝기 ${state.brightness}%`;
     savePrefs(); clearTimeout(bTimer); bTimer = setTimeout(() => sendRunMood(true), 60);
   });
   $('rngVol').addEventListener('input', e => {
