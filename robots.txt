@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://novabossa.co.kr/sitemap.xml
