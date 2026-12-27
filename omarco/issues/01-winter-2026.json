@@ -1,0 +1,220 @@
+{
+  "id": "01-winter-2026",
+  "number": "01",
+  "title": "Issue No. 01 · Winter 2026",
+  "issueLabel": "Issue No. 01 — Winter 2026",
+  "issueNo": "Issue No. 01",
+  "season": "Winter 2026",
+  "subtitle": "Issue No. 01 · Winter 2026",
+  "specLine": "Real Fit Lookbook (178cm / 110kg)",
+  "metaRight": "Real Fit Lookbook · 178cm / 110kg",
+  "manifesto": {
+    "lines": [
+      "185cm 모델 핏 말고,",
+      "뚱뚱이 리얼 아저씨의 SPA 브랜드 착장 노트."
+    ],
+    "tail": "조합만 잘 하면 충분히 괜찮다."
+  },
+  "specs": [
+    { "label": "Height", "value": "178 cm" },
+    { "label": "Weight", "value": "110 kg" },
+    { "label": "Chest", "value": "가슴 130–140 cm" },
+    { "label": "Proportion", "value": "짧은 상체 / 긴 다리" },
+    { "label": "Size", "value": "XXL–4XL" }
+  ],
+  "looks": [
+    {
+      "id": "look-01",
+      "no": "01",
+      "label": "LOOK 01",
+      "name": "Olive Utility Work",
+      "tocTitle": "올리브 유틸리티 워크",
+      "tocSub": "올리브 쇼트 블루종 · 맨머리 모히칸",
+      "title": ["허리선을 살린 올리브,", "주말 낮의 기본기"],
+      "note": "화이트 크루넥 위에 카키빛 올리브를 얹고 베이지 카고로 마무리했다. 짧은 블루종 기장이 허리선을 올려 다리가 길어 보인다.",
+      "image": "assets/o-marco-01-olive.jpg",
+      "width": 864,
+      "height": 1152,
+      "alt": "LOOK 01 — 올리브 쇼트 블루종, 화이트 크루넥 티, 베이지 와이드 카고 팬츠 차림으로 서 있는 178cm·110kg 남성",
+      "cropShift": "-22.40%",
+      "cropRatio": "864 / 892",
+      "photoSide": "left",
+      "items": [
+        {
+          "cat": "아우터",
+          "name": "남성 패디드 쇼트 블루종",
+          "meta": "유니클로 · E487689 · XXL~4XL 온라인 전용",
+          "swatch": "olive",
+          "href": "https://www.uniqlo.com/kr/ko/products/E487689-000/00",
+          "linkLabel": "상품 보기"
+        },
+        {
+          "cat": "이너",
+          "name": "헤비웨이트 크루넥 T",
+          "meta": "유니클로 · 화이트 / 오프화이트 · 상품 검색",
+          "swatch": "white",
+          "href": "https://www.uniqlo.com/kr/ko/search?q=%ED%81%AC%EB%A3%A8%EB%84%A5T",
+          "linkLabel": "검색하기"
+        },
+        {
+          "cat": "하의",
+          "name": "젠더리스 와이드 카고 팬츠",
+          "meta": "유니클로 · E482883 · XXL~4XL 온라인 전용",
+          "swatch": "khaki",
+          "href": "https://www.uniqlo.com/kr/ko/products/E482883-000/00",
+          "linkLabel": "상품 보기"
+        }
+      ],
+      "sizeTip": "가슴둘레 130~140cm면 실측 가슴너비 단면 65~70cm 이상을 기준으로 본다. 안에 크루넥 티를 한 장 더 받칠 테니 한 사이즈 위를 잡아도 좋다."
+    },
+    {
+      "id": "look-02",
+      "no": "02",
+      "label": "LOOK 02",
+      "name": "Brown Corduroy Collar & Knit",
+      "tocTitle": "브라운 코듀로이 & 니트",
+      "tocSub": "코듀로이 칼라 블루종 · 네이비 볼캡",
+      "title": ["브라운 코듀로이 칼라,", "가을 골목의 단골 조합"],
+      "note": "카멜빛 브라운 블루종에 차콜 크루넥 니트, 올리브 카고. 네이비 볼캡 하나로 전체가 한 톤 가벼워진다.",
+      "image": "assets/o-marco-02-corduroy.jpg",
+      "width": 864,
+      "height": 1152,
+      "alt": "LOOK 02 — 브라운 코듀로이 칼라 쇼트 블루종, 차콜 크루넥 스웨터, 올리브 와이드 카고 팬츠, 네이비 볼캡 차림의 178cm·110kg 남성",
+      "cropShift": "-23.44%",
+      "cropRatio": "864 / 880",
+      "photoSide": "right",
+      "items": [
+        {
+          "cat": "아우터",
+          "name": "남성 패디드 쇼트 블루종",
+          "meta": "유니클로 · E487689 · 브라운 코듀로이 칼라",
+          "swatch": "brown",
+          "href": "https://www.uniqlo.com/kr/ko/products/E487689-000/00",
+          "linkLabel": "상품 보기"
+        },
+        {
+          "cat": "이너",
+          "name": "젠더리스 미들게이지 크루넥 스웨터",
+          "meta": "유니클로 · E490526 · XXL~4XL 온라인 전용",
+          "swatch": "charcoal",
+          "href": "https://www.uniqlo.com/kr/ko/products/E490526-000/00",
+          "linkLabel": "상품 보기"
+        },
+        {
+          "cat": "하의",
+          "name": "젠더리스 와이드 카고 팬츠",
+          "meta": "유니클로 · E482883 · 올리브",
+          "swatch": "olive2",
+          "href": "https://www.uniqlo.com/kr/ko/products/E482883-000/00",
+          "linkLabel": "상품 보기"
+        }
+      ],
+      "sizeTip": "미들게이지 스웨터는 두께가 있어서, 니트 위에 블루종까지 닫고 입으려면 한 사이즈 위가 낫다. 목선은 여유 있게 크루넥으로."
+    },
+    {
+      "id": "look-03",
+      "no": "03",
+      "label": "LOOK 03",
+      "name": "Navy Denim Work & Selvage",
+      "tocTitle": "네이비 데님 워크 & 셀비지",
+      "tocSub": "데님 트러커 재킷 · 타탄체크 플란넬",
+      "title": ["데님 온 데님,", "색이 아니라 결로 맞춘다"],
+      "note": "짙은 네이비 트러커 재킷 안에 타탄체크 플란넬을 겹치고, 롤업한 셀비지 진을 브라운 부츠로 받쳤다.",
+      "image": "assets/o-marco-03-navy-denim.jpg",
+      "width": 864,
+      "height": 1152,
+      "alt": "LOOK 03 — 네이비 데님 트러커 재킷, 타탄체크 플란넬 셔츠, 셀비지 스트레이트 진 차림의 178cm·110kg 남성",
+      "cropShift": "-21.53%",
+      "cropRatio": "864 / 902",
+      "photoSide": "left",
+      "items": [
+        {
+          "cat": "아우터",
+          "name": "젠더리스 데님 트러커 재킷",
+          "meta": "유니클로 · E488726 · XXL~4XL 온라인 전용",
+          "swatch": "indigo",
+          "href": "https://www.uniqlo.com/kr/ko/products/E488726-000/00",
+          "linkLabel": "상품 보기"
+        },
+        {
+          "cat": "이너",
+          "name": "남성 플란넬 셔츠(타탄체크) E",
+          "meta": "유니클로 · E486604 · XXL~4XL 온라인 전용",
+          "swatch": "tartan",
+          "href": "https://www.uniqlo.com/kr/ko/products/E486604-000/00",
+          "linkLabel": "상품 보기"
+        },
+        {
+          "cat": "하의",
+          "name": "남성 스트레이트 진(셀비지)",
+          "meta": "유니클로 · E485737 · 38·40·42인치 온라인 전용",
+          "swatch": "selvage",
+          "href": "https://www.uniqlo.com/kr/ko/products/E485737-000/00",
+          "linkLabel": "상품 보기"
+        }
+      ],
+      "sizeTip": "스트레이트 진은 38·40·42인치 온라인 전용. 트러커 재킷은 안에 플란넬 셔츠를 입을 만큼 여유를 두고, 소매는 한 번 접어 입으면 균형이 좋다."
+    },
+    {
+      "id": "look-04",
+      "no": "04",
+      "label": "LOOK 04",
+      "name": "Real Off-Duty Layering",
+      "tocTitle": "겨자색 필드 재킷 & 후드",
+      "tocSub": "머스터드 유틸리티 자켓 · 블랙 후드티",
+      "title": ["겨자색 외투에 후드 하나,", "동네에서 제일 묻는 조합"],
+      "note": "실제 마르코의 단골 외출 룩. 검정 후드 위에 머스터드 유틸리티 자켓을 걸치고, 지오다노 오트밀 와이드 슬랙스와 써코니 재즈 오리지널로 힘을 뺐다.",
+      "image": "assets/o-marco-04-mustard-hoodie.jpg",
+      "width": 864,
+      "height": 1152,
+      "alt": "LOOK 04 — 초록 볼캡과 검정 후드티, 머스터드 유틸리티 자켓, 오트밀 와이드 슬랙스, 화이트·블랙·블루 재즈 오리지널 스니커즈 차림으로 골목을 걷는 178cm·110kg 남성",
+      "cropShift": "-20.75%",
+      "cropRatio": "864 / 911",
+      "photoSide": "right",
+      "items": [
+        {
+          "cat": "아우터",
+          "name": "유틸리티 필드 재킷",
+          "meta": "유니클로 · 워크쇼트재킷(E490440) · 참고용",
+          "swatch": "mustard",
+          "href": "https://www.uniqlo.com/kr/ko/products/E490440-000/00",
+          "linkLabel": "상품 보기"
+        },
+        {
+          "cat": "이너",
+          "name": "블랙 헤비 후드티",
+          "meta": "데우스 엑스 마키나 · Defacto Hoodie_Black",
+          "swatch": "black",
+          "href": "https://deuskorea.com/product/defacto-hoodieblack/1542/",
+          "linkLabel": "상품 보기"
+        },
+        {
+          "cat": "하의",
+          "name": "오트밀 와이드 슬랙스",
+          "meta": "지오다노 · 와이드 밴딩 기모 슬랙스(샌드)",
+          "swatch": "oat",
+          "href": "https://www.giordano.co.kr/shop/detail.php?pno=31999D59665F265CC850F031C61CF584",
+          "linkLabel": "상품 보기"
+        },
+        {
+          "cat": "신발",
+          "name": "재즈 오리지널 45",
+          "meta": "써코니 · DARK NAVY (화이트·네이비·블랙)",
+          "swatch": "jazz",
+          "href": "https://saucony.co.kr/product/detail.html?product_no=526",
+          "linkLabel": "상품 보기"
+        }
+      ],
+      "sizeTip": "얇은 아우터 안에 도톰한 후드티를 입을 때는 후드가 목에 걸리지 않게 지퍼를 열어 입으면 상체가 답답하지 않다. 슬랙스는 발등을 살짝 덮는 와이드 핏에 레트로 러닝화를 매치하면 다리가 길고 편하다."
+    }
+  ],
+  "footer": {
+    "shoppingLabel": "Shopping Note",
+    "shoppingNote": "유니클로·지오다노·스파오 등 SPA 브랜드는 브랜드마다 실측 사이즈표가 다르니, 가슴너비 단면 65~70cm 이상을 기준으로 각 브랜드 실측표를 확인하세요. 시즌·재고에 따라 온라인 전용 3XL·4XL은 품절될 수 있습니다.",
+    "brand": "O! MARCO",
+    "issue": "Issue No. 01 · Winter 2026",
+    "copyright": "© 2026 O! MARCO · NOvaBOssA",
+    "linkText": "novabossa.co.kr",
+    "linkHref": "https://novabossa.co.kr/"
+  }
+}

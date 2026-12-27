@@ -1,0 +1,16 @@
+{
+  "magazine": "O! MARCO",
+  "archiveNote": "8~10룩 단위로 호수가 마감되고 다음 시즌으로 넘어갑니다.",
+  "issues": [
+    {
+      "id": "01-winter-2026",
+      "number": "01",
+      "title": "Issue No. 01 · Winter 2026",
+      "season": "Winter 2026",
+      "lookCount": 4,
+      "spec": "178cm / 110kg",
+      "cover": "assets/o-marco-01-olive.jpg",
+      "coverAlt": "O! MARCO Issue No. 01 표지 — 올리브 쇼트 블루종을 입고 선 178cm·110kg 남성"
+    }
+  ]
+}
