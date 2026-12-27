@@ -7,6 +7,13 @@
       "number": "01",
       "title": "Issue No. 01 · Winter 2026",
       "season": "Winter 2026",
+      "shortLabel": "VOL.01 · 2026 AW",
+      "theme": {
+        "bg": "#F7F5F0",
+        "page": "#FDFCF9",
+        "accent": "#B84422",
+        "tipBg": "#F0EDE5"
+      },
       "lookCount": 4,
       "spec": "178cm / 110kg",
       "cover": "assets/o-marco-01-olive.jpg",

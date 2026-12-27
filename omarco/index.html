@@ -27,15 +27,19 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  --paper:#F7F5F0;
-  --paper-2:#F0EDE5;
-  --desk:#EFECE4;
+  /* 호별 무드 토큰 — issues/*.json 의 theme 값으로 런타임 주입된다 */
+  --bg:#F7F5F0;        /* 바깥 바탕 */
+  --page:#FDFCF9;      /* 종이 면 */
+  --tip-bg:#F0EDE5;    /* SIZE TIP 바탕 */
+  --accent:#B84422;
+  --paper:var(--page);
+  --paper-2:var(--tip-bg);
+  --desk:var(--bg);
   --ink:#171614;
   --ink-2:#39352E;
   --muted:#6B665D;
   --line:#DDD8CE;
   --line-2:#C9C3B6;
-  --accent:#B84422;
   --brass:#9E7C48;
   --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --serif:"Playfair Display",Georgia,"Times New Roman",serif;
@@ -56,7 +60,8 @@ img{max-width:100%}
 /* ── 상단 고정 미니 헤더 ─────────────────────────────── */
 .topbar{
   position:sticky;top:0;z-index:60;height:46px;
-  background:rgba(247,245,240,.92);
+  background:var(--bg);
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
   -webkit-backdrop-filter:saturate(1.1) blur(10px);backdrop-filter:saturate(1.1) blur(10px);
   border-bottom:1px solid var(--line);
 }
@@ -64,10 +69,18 @@ img{max-width:100%}
   max-width:calc(var(--max) + 52px);height:100%;margin:0 auto;padding:0 26px;
   display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:12px;
 }
+.topbar-left{justify-self:start;display:flex;align-items:center;gap:12px;min-width:0}
 .topbar-brand{
-  justify-self:start;font-family:var(--serif);font-weight:900;font-size:19px;
+  font-family:var(--serif);font-weight:900;font-size:19px;
   letter-spacing:.01em;line-height:1;text-decoration:none;color:var(--ink);white-space:nowrap;
 }
+.topbar-season{
+  display:inline-flex;align-items:center;gap:6px;height:21px;padding:0 9px 0 8px;
+  border:1px solid var(--line-2);border-radius:999px;
+  font-family:var(--serif);font-weight:700;font-size:9px;letter-spacing:.15em;line-height:1;
+  text-transform:uppercase;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.topbar-season::before{content:"";flex:none;width:4px;height:4px;border-radius:50%;background:var(--accent)}
 .topbar-nav{display:flex;align-items:center;gap:2px}
 .topbar-nav a{
   position:relative;padding:6px 8px;font-family:var(--serif);font-weight:700;font-size:12.5px;
@@ -203,6 +216,15 @@ img{max-width:100%}
 .mast-sub .sub2{display:inline}
 .mast-sub .sep{display:inline}
 .manifesto .tail{color:var(--muted);font-weight:400}
+.cover-lead{min-width:0}
+.keywords{
+  list-style:none;display:flex;flex-wrap:wrap;align-items:center;
+  margin:30px 0 0;padding:14px 0 0;border-top:1px solid var(--line);
+  font-family:var(--serif);font-weight:700;font-size:10.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted);
+}
+.keywords li{display:inline-flex;align-items:center;white-space:nowrap}
+.keywords li + li::before{content:"·";margin:0 11px;font-weight:400;letter-spacing:0;color:var(--line-2)}
 .toc-label{
   padding-bottom:10px;border-bottom:1px solid var(--ink);
   font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);
@@ -285,15 +307,25 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
 }
 .look-kicker::after{content:"";flex:1;min-width:16px;height:1px;background:var(--line)}
 .look-title{
-  margin:16px 0 0;font-family:var(--krserif);font-weight:600;
+  margin:18px 0 0;font-family:var(--krserif);font-weight:600;
   font-size:clamp(27px,2.9vw,41px);line-height:1.34;letter-spacing:-.025em;
   color:var(--ink);word-break:keep-all;
 }
 .look-note{
-  margin:22px 0 0;max-width:44ch;font-size:15.5px;line-height:1.92;
+  margin:24px 0 0;max-width:44ch;font-size:15.5px;line-height:1.92;
   letter-spacing:-.005em;color:var(--ink-2);word-break:keep-all;
 }
-.block-head{margin-top:30px}
+.fit-check{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;
+  margin:24px 0 0;padding:14px 0 0;border-top:1px solid var(--line);
+  font-size:13.5px;font-weight:500;line-height:1.62;letter-spacing:-.005em;
+  color:var(--ink);word-break:keep-all;
+}
+.fit-check .fit-label{
+  flex:none;font-family:var(--serif);font-weight:700;font-size:10.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--accent);
+}
+.block-head{margin-top:34px}
 .sec-label{
   display:flex;justify-content:space-between;align-items:baseline;gap:10px;
   margin-bottom:8px;font-size:10.5px;font-weight:600;letter-spacing:.2em;
@@ -303,7 +335,7 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
 .wardrobe{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .wardrobe li{
   display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;column-gap:14px;
-  padding:13px 0;border-bottom:1px solid var(--line);
+  padding:14px 0;border-bottom:1px solid var(--line);
 }
 .cat{font-size:11px;font-weight:500;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
 .item-name{
@@ -351,7 +383,7 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
   font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--muted);
 }
 .tip{
-  margin-top:26px;padding:15px 18px 16px;background:var(--paper-2);border-left:2px solid var(--accent);
+  margin-top:32px;padding:15px 18px 16px;background:var(--paper-2);border-left:2px solid var(--accent);
 }
 .tip-label{
   margin-bottom:5px;font-size:10px;font-weight:600;letter-spacing:.2em;
@@ -395,7 +427,9 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
 @media (max-width:899px){
   .issue{padding:12px 12px 0}
   .topbar-in{padding:0 14px;column-gap:8px}
+  .topbar-left{gap:8px}
   .topbar-brand{font-size:17px}
+  .topbar-season{height:19px;padding:0 7px;font-size:8px;letter-spacing:.12em;gap:5px}
   .topbar-nav{gap:0}
   .topbar-nav a{padding:6px 5px;font-size:12px}
   .topbar-nav a[aria-current="true"]::after{left:5px;right:5px}
@@ -415,6 +449,8 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
   .mast-sub .sub2{display:block}
   .cover-body{grid-template-columns:1fr;gap:28px;padding:24px 0 26px;margin-top:18px}
   .manifesto{font-size:20.5px;line-height:1.62}
+  .keywords{margin-top:22px;padding-top:12px;font-size:10px;letter-spacing:.16em}
+  .keywords li + li::before{margin:0 8px}
   .toc-txt strong{font-size:15.5px}
   .specbar{margin:0 -22px;padding:0 22px;grid-template-columns:repeat(2,minmax(0,1fr))}
   .spec{padding:12px 0 12px}
@@ -436,7 +472,9 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
   .look-kicker .k-name{font-size:12px}
   .look-title{margin-top:12px;font-size:26px}
   .look-note{margin-top:16px;font-size:14.5px;line-height:1.85;max-width:none}
-  .block-head{margin-top:24px}
+  .fit-check{margin-top:18px;padding-top:12px;gap:2px 10px;font-size:12.5px;line-height:1.6}
+  .fit-check .fit-label{font-size:9.5px;letter-spacing:.18em}
+  .block-head{margin-top:26px}
   .wardrobe li{
     grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:2px;padding:12px 0;
   }
@@ -444,7 +482,7 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
   .item-name{font-size:14.5px}
   .item-link{padding:6px 10px;font-size:11px}
   .item-tag{padding:6px 10px;font-size:11px}
-  .tip{margin-top:22px;padding:14px 16px}
+  .tip{margin-top:24px;padding:14px 16px}
   .tip p{font-size:12.5px;line-height:1.75}
 
   .colophon{margin-top:44px;padding:20px 0 40px}
@@ -453,10 +491,13 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
   .colophon-meta{font-size:10.5px;letter-spacing:.04em}
 }
 
-/* 좁은 폰: 크롭 토글 라벨을 숨겨 상단 바 한 줄 유지 */
+/* 좁은 폰: 크롭 토글 라벨을 숨기고, 시즌 칩은 브랜드 아래 작은 캡션으로 내려 가로 넘침 방지 */
 @media (max-width:560px){
   .crop-toggle-label{display:none}
+  .topbar-left{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
   .topbar-brand{font-size:16px}
+  .topbar-season{height:auto;padding:0;border:0;border-radius:0;gap:4px;font-size:8px;letter-spacing:.13em}
+  .topbar-season::before{width:3px;height:3px}
   .topbar-nav a{padding:6px 4px;font-size:11.5px;letter-spacing:.05em}
   .topbar-nav a[aria-current="true"]::after{left:4px;right:4px}
 }
@@ -471,7 +512,10 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="topbar-brand" href="#cover" aria-label="O! MARCO — 맨 위로">O! MARCO</a>
+    <div class="topbar-left">
+      <a class="topbar-brand" href="#cover" aria-label="O! MARCO — 맨 위로">O! MARCO</a>
+      <span class="topbar-season" id="topbarSeason">VOL.01 · 2026 AW</span>
+    </div>
     <nav class="topbar-nav" id="topNav" aria-label="룩 바로가기"></nav>
     <div class="topbar-right">
       <button type="button" class="archive-btn" id="archiveBtn" aria-expanded="false" aria-controls="archiveSheet">ARCHIVE</button>
@@ -528,6 +572,7 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
   var archiveCount = document.getElementById('archiveCount');
   var archiveNote = document.getElementById('archiveNote');
   var toggle = document.getElementById('cropToggle');
+  var topbarSeason = document.getElementById('topbarSeason');
   var KEY = 'omarco-crop-v1';
 
   var state = { index:null, currentId:null, issue:null };
@@ -549,6 +594,23 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
       if(state.index.issues[i].id === id) return state.index.issues[i];
     }
     return null;
+  }
+
+  /* ── 호별 시즌·무드 테마 (JSON theme → CSS custom properties) ── */
+  var HEX = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
+  function applyTheme(t){
+    if(!t || typeof t !== 'object') return;
+    var rs = document.documentElement.style;
+    var map = { bg:'--bg', page:'--page', accent:'--accent', tipBg:'--tip-bg' };
+    Object.keys(map).forEach(function(k){
+      var v = t[k] == null ? '' : String(t[k]).trim();
+      if(HEX.test(v)) rs.setProperty(map[k], v);
+    });
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(meta && typeof t.bg === 'string' && HEX.test(t.bg.trim())) meta.setAttribute('content', t.bg.trim());
+  }
+  function applyShortLabel(label){
+    if(topbarSeason && label) topbarSeason.textContent = label;
   }
 
   /* ── 코 아래 크롭 토글 ───────────────────────────── */
@@ -633,6 +695,8 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
     var specs = (issue.specs || []).map(function(s){
       return '<div class="spec"><dt>' + esc(s.label) + '</dt><dd>' + esc(s.value) + '</dd></div>';
     }).join('');
+    var kw = (issue.keywords || []).length ?
+      '<ul class="keywords" aria-label="이번 호 키워드">' + issue.keywords.map(function(k){ return '<li>' + esc(k) + '</li>'; }).join('') + '</ul>' : '';
     return '<section class="cover sheet" id="cover" aria-label="표지">' +
       '<div class="cover-meta">' +
         '<span class="issue-no"><b>' + esc(issue.issueNo || '') + '</b> — ' + esc(issue.season || '') + '</span>' +
@@ -642,7 +706,10 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
       '<p class="mast-sub"><span>' + esc(issue.subtitle || issue.title || '') + '</span>' +
         (issue.specLine ? '<span class="sep"> · </span><span class="sub2">' + esc(issue.specLine) + '</span>' : '') + '</p>' +
       '<div class="cover-body">' +
-        '<p class="manifesto">' + lines + (m.tail ? '<br><span class="tail">' + esc(m.tail) + '</span>' : '') + '</p>' +
+        '<div class="cover-lead">' +
+          '<p class="manifesto">' + lines + (m.tail ? '<br><span class="tail">' + esc(m.tail) + '</span>' : '') + '</p>' +
+          kw +
+        '</div>' +
         '<nav class="toc" aria-label="이번 호 목차"><div class="toc-label">In This Issue</div>' + toc + '</nav>' +
       '</div>' +
       '<dl class="specbar" aria-label="체형 스펙">' + specs + '</dl>' +
@@ -676,6 +743,7 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
       '<div class="look-kicker"><span class="k-no">Look ' + esc(look.no) + '</span><span class="k-name">' + esc(look.name) + '</span></div>' +
       '<h2 class="look-title" id="' + esc(look.id) + '-title">' + (look.title || []).map(esc).join('<br>') + '</h2>' +
       '<p class="look-note">' + esc(look.note) + '</p>' +
+      (look.fitCheck ? '<p class="fit-check"><span class="fit-label">Fit Check</span><span class="fit-text">' + esc(look.fitCheck) + '</span></p>' : '') +
       '<div class="block-head">' +
         '<div class="sec-label"><span><b>착장 리스트</b></span><span>The Outfit</span></div>' +
         '<ul class="wardrobe">' + (look.items || []).map(itemHTML).join('') + '</ul>' +
@@ -752,6 +820,8 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
     return fetchJSON('issues/' + encodeURIComponent(id) + '.json').then(function(issue){
       state.currentId = id;
       state.issue = issue;
+      applyTheme(issue.theme);
+      applyShortLabel(issue.shortLabel);
       renderIssue(issue);
       syncTitle(issue);
       renderArchiveList();
@@ -794,6 +864,8 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
   /* ── 시작 ───────────────────────────────────────── */
   fetchJSON('issues/index.json').then(function(index){
     state.index = index;
+    var first = findIssue(requestedIssueId() || '') || (index.issues && index.issues[0]) || null;
+    if(first){ applyTheme(first.theme); applyShortLabel(first.shortLabel); }
     renderArchiveList();
     routeFromLocation();
   }).catch(showError);

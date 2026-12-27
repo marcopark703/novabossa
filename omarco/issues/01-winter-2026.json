@@ -5,6 +5,13 @@
   "issueLabel": "Issue No. 01 — Winter 2026",
   "issueNo": "Issue No. 01",
   "season": "Winter 2026",
+  "shortLabel": "VOL.01 · 2026 AW",
+  "theme": {
+    "bg": "#F7F5F0",
+    "page": "#FDFCF9",
+    "accent": "#B84422",
+    "tipBg": "#F0EDE5"
+  },
   "subtitle": "Issue No. 01 · Winter 2026",
   "specLine": "Real Fit Lookbook (178cm / 110kg)",
   "metaRight": "Real Fit Lookbook · 178cm / 110kg",
@@ -15,6 +22,7 @@
     ],
     "tail": "조합만 잘 하면 충분히 괜찮다."
   },
+  "keywords": ["WORKWEAR", "DENIM", "CORDUROY", "OFF-DUTY"],
   "specs": [
     { "label": "Height", "value": "178 cm" },
     { "label": "Weight", "value": "110 kg" },
@@ -32,6 +40,7 @@
       "tocSub": "올리브 쇼트 블루종 · 맨머리 모히칸",
       "title": ["허리선을 살린 올리브,", "주말 낮의 기본기"],
       "note": "화이트 크루넥 위에 카키빛 올리브를 얹고 베이지 카고로 마무리했다. 짧은 블루종 기장이 허리선을 올려 다리가 길어 보인다.",
+      "fitCheck": "권장 3XL 기준 · 크루넥 T 단품 위 박시한 여유 핏",
       "image": "assets/o-marco-01-olive.jpg",
       "width": 864,
       "height": 1152,
@@ -76,6 +85,7 @@
       "tocSub": "코듀로이 칼라 블루종 · 네이비 볼캡",
       "title": ["브라운 코듀로이 칼라,", "가을 골목의 단골 조합"],
       "note": "카멜빛 브라운 블루종에 차콜 크루넥 니트, 올리브 카고. 네이비 볼캡 하나로 전체가 한 톤 가벼워진다.",
+      "fitCheck": "권장 3XL~4XL 기준 · 미들게이지 니트 레이어드, 잠금 시 한 사이즈 업",
       "image": "assets/o-marco-02-corduroy.jpg",
       "width": 864,
       "height": 1152,
@@ -120,6 +130,7 @@
       "tocSub": "데님 트러커 재킷 · 타탄체크 플란넬",
       "title": ["데님 온 데님,", "색이 아니라 결로 맞춘다"],
       "note": "짙은 네이비 트러커 재킷 안에 타탄체크 플란넬을 겹치고, 롤업한 셀비지 진을 브라운 부츠로 받쳤다.",
+      "fitCheck": "재킷 3XL~4XL · 진 40–42인치 · 플란넬 셔츠 위 여유 핏",
       "image": "assets/o-marco-03-navy-denim.jpg",
       "width": 864,
       "height": 1152,
@@ -164,6 +175,7 @@
       "tocSub": "머스터드 유틸리티 자켓 · 블랙 후드티",
       "title": ["겨자색 외투에 후드 하나,", "동네에서 제일 묻는 조합"],
       "note": "실제 마르코의 단골 외출 룩. 검정 후드 위에 머스터드 유틸리티 자켓을 걸치고, 지오다노 오트밀 와이드 슬랙스와 써코니 재즈 오리지널로 힘을 뺐다.",
+      "fitCheck": "아우터/후드 3XL 기준 · 후드 레이어드 시 지퍼 오픈 추천",
       "image": "assets/o-marco-04-mustard-hoodie.jpg",
       "width": 864,
       "height": 1152,
