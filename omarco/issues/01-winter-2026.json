@@ -174,18 +174,17 @@
       "items": [
         {
           "cat": "아우터",
-          "name": "유틸리티 필드 재킷",
-          "meta": "유니클로 · 워크쇼트재킷(E490440) · 참고용",
+          "name": "유틸리티 필드 재킷 (구모델 · 단종/개인 소장)",
+          "meta": "유니클로",
           "swatch": "mustard",
-          "href": "https://www.uniqlo.com/kr/ko/products/E490440-000/00",
-          "linkLabel": "상품 보기"
+          "badge": "개인 소장"
         },
         {
           "cat": "이너",
-          "name": "블랙 헤비 후드티",
-          "meta": "데우스 엑스 마키나 · Defacto Hoodie_Black",
+          "name": "Seoul College Address Hoodie_Black",
+          "meta": "데우스 엑스 마키나 · 공식몰 품절",
           "swatch": "black",
-          "href": "https://deuskorea.com/product/defacto-hoodieblack/1542/",
+          "href": "https://deuskorea.com/product/seoul-college-address-hoodieblack/171/category/130/display/1/",
           "linkLabel": "상품 보기"
         },
         {
