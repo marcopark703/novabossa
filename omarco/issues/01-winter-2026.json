@@ -26,7 +26,7 @@
   "specs": [
     { "label": "Height", "value": "178 cm" },
     { "label": "Weight", "value": "110 kg" },
-    { "label": "Chest", "value": "가슴 130–140 cm" },
+    { "label": "Garment Width", "value": "단면 65–75 cm" },
     { "label": "Proportion", "value": "짧은 상체 / 긴 다리" },
     { "label": "Size", "value": "XXL–4XL" }
   ],
@@ -72,7 +72,7 @@
           "linkLabel": "상품 보기"
         }
       ],
-      "sizeTip": "가슴둘레 130~140cm면 실측 가슴너비 단면 65~70cm 이상을 기준으로 본다. 안에 크루넥 티를 한 장 더 받칠 테니 한 사이즈 위를 잡아도 좋다."
+      "sizeTip": "옷 실측 가슴단면(폭) 65~75cm(둘레 130~140cm대)를 기준으로 본다. 안에 크루넥 티를 한 장 더 받칠 테니 한 사이즈 위를 잡아도 좋다."
     },
     {
       "id": "look-02",
@@ -213,7 +213,7 @@
   ],
   "footer": {
     "shoppingLabel": "Shopping Note",
-    "shoppingNote": "유니클로·지오다노·스파오 등 SPA 브랜드는 브랜드마다 실측 사이즈표가 다르니, 가슴너비 단면 65~70cm 이상을 기준으로 각 브랜드 실측표를 확인하세요. 시즌·재고에 따라 온라인 전용 3XL·4XL은 품절될 수 있습니다.",
+    "shoppingNote": "유니클로·지오다노·스파오 등 SPA 브랜드는 브랜드마다 실측 사이즈표가 다르니, 옷 실측 가슴단면(폭) 65~75cm를 기준으로 각 브랜드 실측표를 확인하세요. 시즌·재고에 따라 온라인 전용 3XL·4XL은 품절될 수 있습니다.",
     "brand": "O! MARCO",
     "issue": "Issue No. 01 · Winter 2026",
     "copyright": "© 2026 O! MARCO · NOvaBOssA",
