@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://novabossa.co.kr/omarco/">
 <meta property="og:image" content="https://novabossa.co.kr/omarco/assets/o-marco-01-olive.jpg">
 <meta property="og:image:width" content="864">
-<meta property="og:image:height" content="1152">
+<meta property="og:image:height" content="899">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="O! MARCO — Issue No. 01">
 <meta name="twitter:description" content="185cm 모델 핏 말고, 뚱뚱이 리얼 아저씨의 SPA 브랜드 착장 노트. 조합만 잘 하면 충분히 괜찮다.">
@@ -103,27 +103,6 @@ img{max-width:100%}
 .archive-btn:hover,.archive-btn:focus-visible{border-color:var(--ink)}
 .archive-btn[aria-expanded="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .archive-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.crop-toggle{
-  justify-self:end;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 2px;
-  border:0;background:none;cursor:pointer;font:inherit;color:var(--ink);white-space:nowrap;
-  -webkit-tap-highlight-color:transparent;
-}
-.crop-toggle-label{font-size:11.5px;font-weight:500;letter-spacing:.02em;color:var(--muted);transition:color .2s}
-.crop-toggle[aria-checked="true"] .crop-toggle-label{color:var(--ink)}
-.crop-toggle-track{
-  position:relative;flex:none;width:32px;height:18px;border-radius:999px;
-  background:#E4E0D6;border:1px solid var(--line-2);
-  transition:background .25s,border-color .25s;
-}
-.crop-toggle-knob{
-  position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;
-  background:#fff;box-shadow:0 1px 2px rgba(23,22,20,.3);
-  transition:transform .25s cubic-bezier(.3,.7,.3,1),background .25s;
-}
-.crop-toggle[aria-checked="true"] .crop-toggle-track{background:var(--accent);border-color:var(--accent)}
-.crop-toggle[aria-checked="true"] .crop-toggle-knob{transform:translateX(14px);background:var(--paper)}
-.crop-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.crop-toggle:hover .crop-toggle-track{border-color:var(--ink)}
 
 /* ── 아카이브 시트 (ARCHIVE 버튼) ─────────────────────── */
 .archive-sheet{
@@ -155,7 +134,7 @@ img{max-width:100%}
   padding:12px 0;text-decoration:none;color:var(--ink);
 }
 .archive-thumb{display:block;width:44px;aspect-ratio:3 / 4;overflow:hidden;background:#E7E2D8;border:1px solid var(--line)}
-.archive-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.archive-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
 .archive-info{display:block;min-width:0}
 .archive-num{display:block;font-family:var(--serif);font-weight:700;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
 .archive-info strong{display:block;margin-top:2px;font-family:var(--krserif);font-weight:600;font-size:15px;letter-spacing:-.01em;line-height:1.4;transition:color .2s}
@@ -276,24 +255,16 @@ img{max-width:100%}
   padding:34px 40px 26px;
 }
 .frame{
-  --crop-shift:-22.40%;--crop-ratio:864 / 892;
-  position:relative;width:100%;max-width:600px;aspect-ratio:3 / 4;
+  position:relative;width:100%;max-width:600px;
   overflow:hidden;background:#E7E2D8;
 }
-.frame img{
-  position:absolute;left:0;top:0;width:100%;height:100%;display:block;
-  object-fit:cover;object-position:50% 45%;
-  transition:transform .55s cubic-bezier(.22,.7,.2,1);
-}
+.frame img{display:block;width:100%;height:auto}
 .photo-cap{
   width:100%;max-width:600px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;
   margin-top:12px;font-family:var(--serif);font-weight:700;font-size:10.5px;
   letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
 }
 .photo-cap .cap-no{color:var(--accent)}
-/* 코 아래 크롭 모드: 각 사진의 코끝 바로 아래(눈·안경 가림)부터 발끝까지 */
-body.is-cropped .frame{aspect-ratio:var(--crop-ratio)}
-body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initial;transform:translateY(var(--crop-shift))}
 
 /* 글 면 */
 .page--text{display:flex;flex-direction:column;justify-content:center;padding:56px 60px 48px}
@@ -435,8 +406,6 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
   .topbar-nav a[aria-current="true"]::after{left:5px;right:5px}
   .topbar-right{gap:8px}
   .archive-btn{padding:0 9px;font-size:9.5px;letter-spacing:.12em;height:28px}
-  .crop-toggle{gap:6px}
-  .crop-toggle-label{font-size:11px}
 
   .archive-sheet{top:50px;left:12px;right:12px;width:auto;max-height:calc(100vh - 70px);overflow:auto;padding:16px 16px 16px}
 
@@ -491,9 +460,8 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
   .colophon-meta{font-size:10.5px;letter-spacing:.04em}
 }
 
-/* 좁은 폰: 크롭 토글 라벨을 숨기고, 시즌 칩은 브랜드 아래 작은 캡션으로 내려 가로 넘침 방지 */
+/* 좁은 폰: 시즌 칩은 브랜드 아래 작은 캡션으로 내려 가로 넘침 방지 */
 @media (max-width:560px){
-  .crop-toggle-label{display:none}
   .topbar-left{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
   .topbar-brand{font-size:16px}
   .topbar-season{height:auto;padding:0;border:0;border-radius:0;gap:4px;font-size:8px;letter-spacing:.13em}
@@ -519,10 +487,6 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
     <nav class="topbar-nav" id="topNav" aria-label="룩 바로가기"></nav>
     <div class="topbar-right">
       <button type="button" class="archive-btn" id="archiveBtn" aria-expanded="false" aria-controls="archiveSheet">ARCHIVE</button>
-      <button type="button" class="crop-toggle" id="cropToggle" role="switch" aria-checked="false" aria-label="코 아래 크롭 보기">
-        <span class="crop-toggle-label">코 아래 크롭</span>
-        <span class="crop-toggle-track" aria-hidden="true"><span class="crop-toggle-knob"></span></span>
-      </button>
     </div>
   </div>
 </header>
@@ -563,7 +527,6 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
 
 <script>
 (function(){
-  var body = document.body;
   var root = document.getElementById('issueRoot');
   var topNav = document.getElementById('topNav');
   var archiveBtn = document.getElementById('archiveBtn');
@@ -571,9 +534,7 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
   var archiveList = document.getElementById('archiveList');
   var archiveCount = document.getElementById('archiveCount');
   var archiveNote = document.getElementById('archiveNote');
-  var toggle = document.getElementById('cropToggle');
   var topbarSeason = document.getElementById('topbarSeason');
-  var KEY = 'omarco-crop-v1';
 
   var state = { index:null, currentId:null, issue:null };
 
@@ -612,20 +573,6 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
   function applyShortLabel(label){
     if(topbarSeason && label) topbarSeason.textContent = label;
   }
-
-  /* ── 코 아래 크롭 토글 ───────────────────────────── */
-  function setCrop(on){
-    toggle.setAttribute('aria-checked', on ? 'true' : 'false');
-    body.classList.toggle('is-cropped', on);
-  }
-  var saved = false;
-  try { saved = window.localStorage.getItem(KEY) === '1'; } catch(e){}
-  setCrop(saved);
-  toggle.addEventListener('click', function(){
-    var on = toggle.getAttribute('aria-checked') !== 'true';
-    setCrop(on);
-    try { window.localStorage.setItem(KEY, on ? '1' : '0'); } catch(e){}
-  });
 
   /* ── 아카이브 시트 ───────────────────────────────── */
   function setArchiveOpen(open){
@@ -733,8 +680,8 @@ body.is-cropped .frame img{height:auto;object-fit:initial;object-position:initia
 
   function lookHTML(look, idx){
     var photo = '<div class="page page--photo">' +
-      '<figure class="frame" style="--crop-shift:' + esc(look.cropShift) + ';--crop-ratio:' + esc(look.cropRatio) + ';margin:0">' +
-        '<img src="' + esc(look.image) + '" width="' + esc(look.width || 864) + '" height="' + esc(look.height || 1152) + '"' +
+      '<figure class="frame" style="margin:0">' +
+        '<img src="' + esc(look.image) + '" width="' + esc(look.width || 864) + '" height="' + esc(look.height || 899) + '"' +
           ' alt="' + esc(look.alt) + '"' + (idx === 0 ? '' : ' loading="lazy"') + '>' +
       '</figure>' +
       '<figcaption class="photo-cap"><span class="cap-no">' + esc(look.label) + '</span><span>' + esc(look.name) + '</span></figcaption>' +
