@@ -13,13 +13,13 @@
 <meta property="og:title" content="O! MARCO — Issue No. 01">
 <meta property="og:description" content="185cm 모델 핏 말고, 뚱뚱이 리얼 아저씨의 SPA 브랜드 착장 노트. 조합만 잘 하면 충분히 괜찮다.">
 <meta property="og:url" content="https://novabossa.co.kr/omarco/">
-<meta property="og:image" content="https://novabossa.co.kr/omarco/assets/o-marco-01-olive.jpg">
+<meta property="og:image" content="https://novabossa.co.kr/omarco/assets/o-marco-05-cable-knit.jpg">
 <meta property="og:image:width" content="864">
-<meta property="og:image:height" content="899">
+<meta property="og:image:height" content="898">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="O! MARCO — Issue No. 01">
 <meta name="twitter:description" content="185cm 모델 핏 말고, 뚱뚱이 리얼 아저씨의 SPA 브랜드 착장 노트. 조합만 잘 하면 충분히 괜찮다.">
-<meta name="twitter:image" content="https://novabossa.co.kr/omarco/assets/o-marco-01-olive.jpg">
+<meta name="twitter:image" content="https://novabossa.co.kr/omarco/assets/o-marco-05-cable-knit.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -308,6 +308,7 @@ img{max-width:100%}
   display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;column-gap:14px;
   padding:14px 0;border-bottom:1px solid var(--line);
 }
+.wardrobe li.no-action{grid-template-columns:44px minmax(0,1fr)}
 .cat{font-size:11px;font-weight:500;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
 .item-name{
   display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;
@@ -334,6 +335,7 @@ img{max-width:100%}
 .sw--mustard{background:#D3A13F}
 .sw--black{background:#1E1D1C}
 .sw--oat{background:#C8B89B}
+.sw--taupe{background:#8D7A68}
 .sw--jazz{background:linear-gradient(135deg,#F2EEE3 0 44%,#2F5DA8 44% 62%,#1E1D1C 62% 100%)}
 .item-meta{
   display:block;margin-top:3px;font-size:11.5px;letter-spacing:.01em;
@@ -387,6 +389,7 @@ img{max-width:100%}
   .page--photo{padding:26px 26px 20px}
   .look-note{font-size:14.5px}
   .wardrobe li{grid-template-columns:40px minmax(0,1fr) auto;column-gap:10px}
+  .wardrobe li.no-action{grid-template-columns:40px minmax(0,1fr)}
   .item-name{font-size:14px}
   .item-link{padding:6px 9px;font-size:10.5px;letter-spacing:.02em}
   .item-tag{padding:6px 9px;font-size:10.5px;letter-spacing:.02em}
@@ -447,6 +450,7 @@ img{max-width:100%}
   .wardrobe li{
     grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:2px;padding:12px 0;
   }
+  .wardrobe li.no-action{grid-template-columns:minmax(0,1fr)}
   .cat{grid-column:1 / -1;font-size:10.5px;letter-spacing:.1em}
   .item-name{font-size:14.5px}
   .item-link{padding:6px 10px;font-size:11px}
@@ -513,8 +517,9 @@ img{max-width:100%}
       <p style="margin:10px 0 0;font-size:13px;color:#6B665D">Issue No. 01 · Winter 2026 · Real Fit Lookbook (178cm / 110kg)</p>
       <p style="margin:24px 0 0;font-size:20px;font-weight:700;line-height:1.5">185cm 모델 핏 말고,<br>뚱뚱이 리얼 아저씨의 SPA 브랜드 착장 노트.</p>
       <p style="margin:6px 0 0;font-size:15px">조합만 잘 하면 충분히 괜찮다.</p>
-      <h2 style="margin:28px 0 0;font-size:12px;letter-spacing:.2em;color:#B84422">In This Issue — 4 Looks</h2>
+      <h2 style="margin:28px 0 0;font-size:12px;letter-spacing:.2em;color:#B84422">In This Issue — 5 Looks</h2>
       <ol style="margin:12px 0 0;padding-left:20px;font-size:15px;line-height:1.9">
+        <li><strong>LOOK 05 · 토프 케이블 니트 &amp; 샴브레이</strong> — 토프 니트 아래 데님 칼라, 밝은 바지로 힘 뺀 아메카지</li>
         <li><strong>LOOK 01 · 올리브 유틸리티 워크</strong> — 허리선을 살린 올리브, 주말 낮의 기본기</li>
         <li><strong>LOOK 02 · 브라운 코듀로이 &amp; 니트</strong> — 브라운 코듀로이 칼라, 가을 골목의 단골 조합</li>
         <li><strong>LOOK 03 · 네이비 데님 워크 &amp; 셀비지</strong> — 데님 온 데님, 색이 아니라 결로 맞춘다</li>
@@ -663,12 +668,20 @@ img{max-width:100%}
     '</section>';
   }
 
+  /* 상품 외부 링크 버튼 표시 토글 — false면 .item-link를 렌더링하지 않는다 (JSON의 href는 보존) */
+  var SHOW_ITEM_LINKS = false;
+
   function itemHTML(it){
-    var action = (it.href && String(it.href).trim()) ?
-      '<a class="item-link" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer">' +
-        esc(it.linkLabel || '상품 보기') + ' <span class="arr" aria-hidden="true">↗</span></a>' :
-      '<span class="item-tag">' + esc(it.badge || '개인 소장') + '</span>';
-    return '<li>' +
+    var hasHref = !!(it.href && String(it.href).trim());
+    var action = '';
+    if(SHOW_ITEM_LINKS && hasHref){
+      action = '<a class="item-link" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer">' +
+        esc(it.linkLabel || '상품 보기') + ' <span class="arr" aria-hidden="true">↗</span></a>';
+    } else if(it.badge || SHOW_ITEM_LINKS){
+      action = '<span class="item-tag">' + esc(it.badge || '개인 소장') + '</span>';
+    }
+    var liClass = action ? '' : ' class="no-action"';
+    return '<li' + liClass + '>' +
       '<span class="cat">' + esc(it.cat) + '</span>' +
       '<div class="item-main">' +
         '<span class="item-name"><i class="sw sw--' + esc(it.swatch || 'olive') + '" aria-hidden="true"></i>' + esc(it.name) + '</span>' +

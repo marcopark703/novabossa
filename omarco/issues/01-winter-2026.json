@@ -22,7 +22,7 @@
     ],
     "tail": "조합만 잘 하면 충분히 괜찮다."
   },
-  "keywords": ["WORKWEAR", "DENIM", "CORDUROY", "OFF-DUTY"],
+  "keywords": ["WORKWEAR", "DENIM", "KNITWEAR", "OFF-DUTY"],
   "specs": [
     { "label": "Height", "value": "178 cm" },
     { "label": "Weight", "value": "110 kg" },
@@ -31,6 +31,56 @@
     { "label": "Size", "value": "XXL–4XL" }
   ],
   "looks": [
+    {
+      "id": "look-05",
+      "no": "05",
+      "label": "LOOK 05",
+      "name": "Taupe Cable Knit & Chambray",
+      "tocTitle": "토프 케이블 니트 & 샴브레이",
+      "tocSub": "로우게이지 케이블 니트 · 데님 셔츠 · 크림 와이드 치노",
+      "title": ["토프 니트 아래 데님 칼라,", "밝은 바지로 힘 뺀 아메카지"],
+      "note": "채도 낮은 토프 케이블 니트에 워싱 블루 샴브레이 셔츠의 칼라·소매·밑단을 살짝씩 빼고, 크림 와이드 투턱 치노로 아래를 밝게 열었다. 목 안쪽 브릭레드 반다나 포인트가 전체를 경쾌하게 묶어 준다.",
+      "fitCheck": "니트 3XL~4XL · 셔츠 XXL~3XL 기준 · 밑단 2–3cm 레이어드",
+      "image": "assets/o-marco-05-cable-knit.jpg",
+      "width": 864,
+      "height": 898,
+      "alt": "LOOK 05 — 토프 케이블 니트 스웨터, 워싱 블루 샴브레이 셔츠, 브릭레드 반다나 포인트, 크림 와이드 투턱 치노 팬츠, 화이트 캔버스 로우 스니커즈 차림의 178cm·110kg 남성",
+      "photoSide": "left",
+      "items": [
+        {
+          "cat": "니트",
+          "name": "젠더리스 로우게이지 케이블 크루넥 스웨터",
+          "meta": "유니클로 · E487943 · 다크 브라운 · 3XL 단면 66 / 4XL 70cm · 온라인 전용",
+          "swatch": "brown",
+          "href": "https://www.uniqlo.com/kr/ko/products/E487943-000/00",
+          "linkLabel": "상품 보기"
+        },
+        {
+          "cat": "셔츠",
+          "name": "남성 데님셔츠 (샴브레이 대체 가능)",
+          "meta": "유니클로 · E492654 · 61 BLUE · XXL 단면 70 / 3XL 74cm · 샴브레이 E492657 대체 가능",
+          "swatch": "indigo",
+          "href": "https://www.uniqlo.com/kr/ko/products/E492654-000/00",
+          "linkLabel": "상품 보기"
+        },
+        {
+          "cat": "하의",
+          "name": "투턱 와이드 치노 팬츠",
+          "meta": "스파오 · SPTCG23G04 · 아이보리 (유니클로 와이드 치노 대체 가능)",
+          "swatch": "white",
+          "href": "https://www.spao.com/i/item?itemNo=2605001402&lowerVendNo=LV26000002",
+          "linkLabel": "상품 보기"
+        },
+        {
+          "cat": "소품",
+          "name": "화이트 캔버스 로우 · 반다나 · 가죽 시계",
+          "meta": "브릭레드 반다나 포인트 · 브라운 레더 스트랩",
+          "swatch": "oat",
+          "badge": "취향 매치"
+        }
+      ],
+      "sizeTip": "짧은 상체·긴 다리 비율엔 니트 기장이 골반 위로 살짝 올라오고 밝은 하이웨이스트 투턱 바지가 떨어질 때 다리가 제일 길어 보인다. 셔츠를 다 넣지 말고 밑단만 2~3cm 보이게 빼면 두툼한 흉통도 자연스럽게 정리된다."
+    },
     {
       "id": "look-01",
       "no": "01",
@@ -45,7 +95,7 @@
       "width": 864,
       "height": 899,
       "alt": "LOOK 01 — 올리브 쇼트 블루종, 화이트 크루넥 티, 베이지 와이드 카고 팬츠 차림으로 서 있는 178cm·110kg 남성",
-      "photoSide": "left",
+      "photoSide": "right",
       "items": [
         {
           "cat": "아우터",
@@ -88,7 +138,7 @@
       "width": 864,
       "height": 885,
       "alt": "LOOK 02 — 브라운 코듀로이 칼라 쇼트 블루종, 차콜 크루넥 스웨터, 올리브 와이드 카고 팬츠, 네이비 볼캡 차림의 178cm·110kg 남성",
-      "photoSide": "right",
+      "photoSide": "left",
       "items": [
         {
           "cat": "아우터",
@@ -131,7 +181,7 @@
       "width": 864,
       "height": 905,
       "alt": "LOOK 03 — 네이비 데님 트러커 재킷, 타탄체크 플란넬 셔츠, 셀비지 스트레이트 진 차림의 178cm·110kg 남성",
-      "photoSide": "left",
+      "photoSide": "right",
       "items": [
         {
           "cat": "아우터",
@@ -174,7 +224,7 @@
       "width": 864,
       "height": 916,
       "alt": "LOOK 04 — 초록 볼캡과 검정 후드티, 머스터드 유틸리티 자켓, 오트밀 와이드 슬랙스, 화이트·블랙·블루 재즈 오리지널 스니커즈 차림으로 골목을 걷는 178cm·110kg 남성",
-      "photoSide": "right",
+      "photoSide": "left",
       "items": [
         {
           "cat": "아우터",
